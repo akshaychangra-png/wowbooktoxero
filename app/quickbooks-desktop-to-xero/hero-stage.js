@@ -65,11 +65,9 @@ function useHeroScroll() {
 // scroll speed), stays open, and then the live screen, panels and stream fade in. Everything after the
 // first render is driven by refs and CSS, so React does not re-render while it animates.
 const FRAMES = 48;
-const OPEN_MS = 1050;
-const FRAME_INDEXES = [...Array.from({ length: 23 }, (_, i) => i * 2 + 1)];
+const FRAME_MS = 1000 / 24;
 const frameSrc = i => `/laptop/l${String(i).padStart(2, '0')}.webp`;
 const STREAM = 'M445 505C610 600 800 585 980 540S1130 470 1175 455';
-const easeInOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
   useEffect(() => {
@@ -86,8 +84,8 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
       ctx.canvas.width = width;
       ctx.canvas.height = height;
     }
-    let alive = true, shown = -1, raf = 0, loop = 0, started = false, opened = false, inView = false;
-    let finalReady = false;
+    let alive = true, raf = 0, loop = 0, started = false, opened = false, inView = false;
+    let finalReady = false, sequenceReady = false;
 
     const releaseFrames = () => {
       bitmaps.forEach(bitmap => bitmap?.close?.());
@@ -96,12 +94,9 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
 
     const draw = i => {
       if (!ctx) return;
-      // Hold the last frame when a download is late so the hinge never jumps backward.
-      while (i > shown && !bitmaps[i]) i--;
-      if (i <= shown) return;
+      if (!bitmaps[i]) return;
       ctx.clearRect(0, 0, width, height);
       ctx.drawImage(bitmaps[i], 0, 0, width, height);
-      shown = i;
       node.dataset.ready = '1';
     };
 
@@ -135,16 +130,24 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
       if (inView) runLoop();
     };
 
+    const canAnimate = !reduce && ctx && typeof window.createImageBitmap === 'function';
     const play = () => {
-      if (started) return;
+      if (started || !inView || !sequenceReady || !finalReady) return;
       started = true;
-      if (reduce || !ctx || !window.createImageBitmap) { finish(); return; }
-      const start = performance.now();
+      if (!canAnimate) { finish(); return; }
+
+      // The source frames already ease the hinge. Advance in order at a steady rate.
+      // If the browser misses a paint, extend playback instead of skipping ahead.
+      let index = 1;
+      let nextFrame;
       const step = now => {
-        const progress = Math.min(1, (now - start) / OPEN_MS);
-        draw(Math.round(easeInOut(progress) * (FRAMES - 1)));
-        if (progress < 1) raf = requestAnimationFrame(step);
-        else { raf = 0; finish(); }
+        nextFrame ??= now + FRAME_MS;
+        if (now >= nextFrame) {
+          if (index === FRAMES - 1) { finish(); return; }
+          draw(index++);
+          nextFrame = Math.max(nextFrame + FRAME_MS, now + FRAME_MS / 2);
+        }
+        raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);
     };
@@ -155,34 +158,38 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
       if (loading) return;
       loading = true;
       poster.src = frameSrc(FRAMES - 1);
-      poster.decode().then(() => {
-        if (!alive) return;
+      const decodeFinal = poster.decode().then(() => {
         finalReady = true;
-        if (started && (reduce || !ctx || !window.createImageBitmap || !raf)) finish();
       }).catch(() => {});
-      if (reduce || !ctx || !window.createImageBitmap) return;
 
-      const load = async i => {
-        try {
-          const response = await fetch(frameSrc(i), { signal: controller.signal });
-          if (!response.ok) return;
-          const bitmap = await createImageBitmap(await response.blob(), { resizeWidth: width, resizeHeight: height });
-          if (alive && !opened) bitmaps[i] = bitmap;
-          else bitmap.close();
-        } catch {
-          // A missing intermediate frame can be skipped.
+      if (canAnimate) {
+        const load = async i => {
+          try {
+            const response = await fetch(frameSrc(i), { signal: controller.signal });
+            if (!response.ok) return;
+            const bitmap = await createImageBitmap(await response.blob(), { resizeWidth: width, resizeHeight: height });
+            if (alive) bitmaps[i] = bitmap;
+            else bitmap.close();
+          } catch {
+            // Hold the preceding frame if a single image is unavailable.
+          }
+        };
+        const indexes = Array.from({ length: FRAMES - 2 }, (_, i) => i + 1);
+        for (let i = 0; alive && i < indexes.length; i += 8) {
+          await Promise.all(indexes.slice(i, i + 8).map(load));
         }
-      };
-      for (let i = 0; alive && !opened && i < FRAME_INDEXES.length; i += 6) {
-        await Promise.all(FRAME_INDEXES.slice(i, i + 6).map(load));
       }
+      await decodeFinal;
+      if (!alive) return;
+      sequenceReady = true;
+      play();
     };
 
     const preload = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       preload.disconnect();
       beginLoading();
-    }, { rootMargin: '0px 0px 75% 0px' });
+    }, { rootMargin: '0px 0px 125% 0px' });
     const visibility = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       if (!inView) {

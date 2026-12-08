@@ -4,6 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 import { customer, testimonials, story } from './content';
 import { RevealText } from './reveal';
 
+const storyIconPaths = [
+  'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M12 8v4m0 2h.01',
+  'M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4',
+  'M6 3h8l4 4v14H6z M14 3v5h4 M9 14l2 2 4-4',
+  'M4 5h16v11H9l-5 4z M9 10l2 2 4-4',
+];
+
 // Customer story carousel: video on the left, route, quote and name on the right.
 // Each card's player is standalone: muted autoplay is attempted in view and paused out of view.
 function CardVideo({ file, orientation, label }) {
@@ -63,8 +70,8 @@ export default function Testimonials() {
     </div>
     <div className="wrap tstory">
       <h3>Joni’s story, in Joni’s own words</h3>
-      <ol className="tstory-grid mobile-swipe" role="region" aria-label="Joni’s story in four steps" tabIndex={0}>{story.map(([label, summary, quote]) => <li key={label}>
-        <span>{label}</span><h4>{summary}</h4><p>“{quote}”</p>
+      <ol className="tstory-grid mobile-swipe" role="region" aria-label="Joni’s story in four steps" tabIndex={0}>{story.map(([label, summary, quote], index) => <li key={label}>
+        <div className="tstory-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={storyIconPaths[index]} /></svg><span>{label}</span></div><h4>{summary}</h4><p>“{quote}”</p>
       </li>)}</ol>
     </div>
   </section>;

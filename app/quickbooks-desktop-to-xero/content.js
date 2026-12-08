@@ -8,9 +8,7 @@ export const route = {
   source: 'QuickBooks Desktop',
   target: 'Xero',
   url: 'https://wowbookswitch.com/quickbooks-desktop-to-xero',
-  // Keep false while this is a review draft. Setting it to true removes noindex
-  // and outputs Service and FAQPage structured data.
-  indexable: false,
+  indexable: process.env.WOW_ENABLE_INDEXING === 'true',
 };
 
 // REVIEW: the live service page says $399 covers the current fiscal year plus

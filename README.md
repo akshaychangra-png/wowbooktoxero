@@ -18,3 +18,9 @@ The estimator follows the live service page: $399 USD per file including the cur
 Round 3 adds the "Migrate." scroll story (pinned horizontal card row on desktop, swipe row on mobile), word-by-word headline reveals (`reveal.js`), and the customer story carousel with text testimonials (`testimonials.js`, quotes in `content.js`). Reduced-motion users get static layouts.
 
 See REVIEW-NOTES.md for items that need business confirmation before publishing.
+
+### Search indexing
+The review build defaults to noindex. On the production deployment of this route, set
+`WOW_ENABLE_INDEXING=true` at build time to enable indexing, the canonical service
+URL in the sitemap, and Service/FAQ structured data. The personalized planner stays
+noindex in every environment.

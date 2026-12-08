@@ -1,4 +1,5 @@
 import MigrationGuide from './migration-guide';
+import PlanEntry from './plan-entry';
 import Estimate from './estimate';
 import { MigrationWalkthrough } from './migration-hero';
 import HeroStage, { Icon } from './hero-stage';
@@ -24,6 +25,12 @@ export const metadata = {
   title: 'QuickBooks Desktop to Xero Migration | WOW BookSwitch',
   description: 'AI-validated, CPA-reviewed QuickBooks Desktop to Xero conversion from $399 per file, with a 95% accuracy guarantee and 1–3 business day turnaround.',
   alternates: { canonical: route.url },
+  openGraph: {
+    type: 'website', url: route.url, siteName: 'WOW BookSwitch',
+    title: 'QuickBooks Desktop to Xero Migration | WOW BookSwitch',
+    description: 'See what transfers, plan your cutover, and estimate your QuickBooks Desktop to Xero migration.',
+  },
+  twitter: { card: 'summary', title: 'QuickBooks Desktop to Xero Migration | WOW BookSwitch' },
   robots: route.indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
 
@@ -42,7 +49,7 @@ export default function Page() {
         <div className="hx-route"><span className="hx-route-qb" aria-hidden="true"><img src="/quickbooks-brand.svg" alt="" /></span><b>QuickBooks Desktop</b><svg className="hx-route-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" /></svg><img className="hx-route-xero" src="/xero-brand.svg" alt="" /><b>Xero</b></div>
         <h1 className="hx-title"><span className="hx-line">QuickBooks to <em>Xero</em></span> <span className="hx-line">Migration</span></h1>
         <p className="hx-lead">QuickBooks Desktop to Xero, done for you. AI-validated and CPA-reviewed, with your accounts and transaction history carried across.</p>
-        <div className="hx-actions"><a className="hx-btn hx-btn-primary" href={quoteUrl}>Get a quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" /></svg></a><a className="hx-btn hx-btn-ghost" href={callUrl}><span className="hx-cal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h16V20H4zM4 10.5h16M8.5 3.5v5M15.5 3.5v5M8.5 14h2M13.5 14h2M8.5 17h2" /></svg></span>Book a strategy call</a></div>
+        <PlanEntry callUrl={callUrl} />
         <dl className="hx-stats">
           <div><span className="hx-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 12.6 11.4 4.7a2 2 0 0 1 1.4-.6h5.1a2 2 0 0 1 2 2v5.1a2 2 0 0 1-.6 1.4l-7.9 7.9a2 2 0 0 1-2.8 0l-5.1-5.1a2 2 0 0 1 0-2.8zM15.5 8.5h.01" /></svg></span><dt>From $399</dt><dd>USD per file</dd></div>
           <div><span className="hx-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z" /></svg></span><dt>1–3 days</dt><dd>Typical turnaround*</dd></div>

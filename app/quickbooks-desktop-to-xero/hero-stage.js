@@ -127,24 +127,40 @@ function useLaptop(figure, canvas, ring, label, status, steps) {
     };
 
     // load every frame as a decoded bitmap first, so playback never waits on image decoding
-    const load = i => fetch(frameSrc(i)).then(r => r.blob()).then(b => createImageBitmap(b)).then(bmp => {
-      if (!alive) return;
+    const controller = new AbortController();
+    const load = i => fetch(frameSrc(i), { signal: controller.signal, priority: 'low' }).then(r => {
+      if (!r.ok) throw new Error('Frame unavailable');
+      return r.blob();
+    }).then(b => createImageBitmap(b)).then(bmp => {
+      if (!alive) { bmp.close(); return; }
       bitmaps[i] = bmp;
       if (shown < 0 && (i === 0 || reduce)) { draw(reduce ? FRAMES - 1 : 0); node.dataset.ready = '1'; }
     }).catch(() => {});
     const indexes = reduce ? [FRAMES - 1] : Array.from({ length: FRAMES }, (_, i) => i);
-    const loaded = load(indexes[0]).then(() => Promise.all(indexes.slice(1).map(load)));
-    let ready = false;
-    loaded.then(() => { ready = true; if (inView) play(); });
-    setTimeout(() => { ready = true; if (inView) play(); }, 4000);
+    let ready = false, scheduled = false, idleId, fallback;
+    function beginLoading() {
+      if (scheduled) return;
+      scheduled = true;
+      const start = async () => {
+        for (let i = 0; alive && i < indexes.length; i += 4) {
+          await Promise.all(indexes.slice(i, i + 4).map(load));
+        }
+        if (!alive) return;
+        ready = true;
+        if (inView) play();
+      };
+      if ('requestIdleCallback' in window) idleId = requestIdleCallback(start, { timeout: 1000 });
+      else fallback = setTimeout(start, 0);
+    }
 
     const io = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
+      if (inView) beginLoading();
       if (inView && ready) play();
       if (inView && opened) runLoop();
     }, { threshold: 0.45 });
     io.observe(node);
-    return () => { alive = false; io.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(loop); bitmaps.forEach(b => b?.close?.()); };
+    return () => { alive = false; controller.abort(); if (idleId !== undefined) cancelIdleCallback(idleId); clearTimeout(fallback); io.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(loop); bitmaps.forEach(b => b?.close?.()); };
   }, [figure, canvas, ring, label, status, steps]);
 }
 
@@ -159,7 +175,7 @@ function Laptop() {
   return <figure ref={figure} className="l3" aria-label="Illustration: QuickBooks Desktop data moving into Xero">
     <div className="l3-stage" aria-hidden="true">
       <span className="l3-shadow" />
-      <img className="l3-poster" src={frameSrc(0)} alt="" width="1600" height="1000" />
+      <img className="l3-poster" fetchPriority="high" src={frameSrc(0)} alt="" width="1600" height="1000" />
       <canvas ref={canvas} className="l3-canvas" width="1600" height="1000" />
       <div className="l3-screen">
         <span ref={status} className="l3-status">Migrating your data…</span>

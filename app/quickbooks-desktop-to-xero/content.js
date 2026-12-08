@@ -8,7 +8,9 @@ export const route = {
   source: 'QuickBooks Desktop',
   target: 'Xero',
   url: 'https://wowbookswitch.com/quickbooks-desktop-to-xero',
-  indexable: process.env.WOW_ENABLE_INDEXING === 'true',
+  indexable: process.env.WOW_ENABLE_INDEXING === undefined
+    ? (process.env.VERCEL_ENV ?? process.env.NODE_ENV) === 'production'
+    : process.env.WOW_ENABLE_INDEXING === 'true',
 };
 
 // REVIEW: the live service page says $399 covers the current fiscal year plus

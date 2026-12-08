@@ -1,6 +1,5 @@
 import { route, faqs, pricing } from './content';
 
-// Rendered only when route.indexable is true, so the review draft stays out of search.
 export default function StructuredData() {
   if (!route.indexable) return null;
   const data = [

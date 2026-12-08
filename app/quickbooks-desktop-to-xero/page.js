@@ -1,0 +1,74 @@
+import MigrationGuide from './migration-guide';
+import Estimate from './estimate';
+import { MigrationWalkthrough } from './migration-hero';
+import HeroStage, { Icon } from './hero-stage';
+import SiteHeader from './site-header';
+import ScrollReveal from './scroll-reveal';
+import SmoothScroll from './smooth-scroll';
+import Footer from './footer';
+import { route, exclusions, security, faqs, quoteUrl, callUrl, phone } from './content';
+import StructuredData from './structured-data';
+import ProcessStory from './process-story';
+import Testimonials from './testimonials';
+import Guarantee from './guarantee';
+import Compare from './compare';
+import { RevealText } from './reveal';
+
+export const metadata = {
+  title: 'QuickBooks Desktop to Xero Migration | WOW BookSwitch',
+  description: 'AI-validated, CPA-reviewed QuickBooks Desktop to Xero conversion from $399 per file, with a 95% accuracy guarantee and 1–3 business day turnaround.',
+  alternates: { canonical: route.url },
+  robots: route.indexable ? { index: true, follow: true } : { index: false, follow: false },
+};
+
+const steps = [
+  { title: 'Prepare your file', lead: 'A clean file migrates cleanly.', body: 'Reconcile bank and card accounts, clear duplicates, save your core reports, and lock the period.', ui: 'prepare' },
+  { title: 'Upload and map', lead: 'Secure upload, mapped by AI.', body: 'Upload your .QBW backup, or share a cloud link for files over 2 GB. Accounts, classes, and tax codes are mapped to Xero.', ui: 'upload' },
+  { title: 'Validate the figures', lead: 'Checked by AI and a CPA.', body: 'AI compares your trial balance, balance sheet, and P&L. An accountant reviews anomalies and applies correcting entries.', ui: 'validate' },
+  { title: 'Go live in Xero', lead: 'Pick up where you left off.', body: 'Log in to your balanced Xero organisation, then reconnect bank feeds and set up payroll and recurring transactions.', ui: 'golive' },
+];
+
+export default function Page() {
+  return <>
+    <SiteHeader />
+    <main>
+      <HeroStage>
+        <div className="hx-route"><span className="hx-route-qb" aria-hidden="true"><img src="/quickbooks-brand.svg" alt="" /></span><b>QuickBooks Desktop</b><svg className="hx-route-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" /></svg><img className="hx-route-xero" src="/xero-brand.svg" alt="" /><b>Xero</b></div>
+        <h1 className="hx-title"><span className="hx-line">QuickBooks to <em>Xero</em></span> <span className="hx-line">Migration</span></h1>
+        <p className="hx-lead">QuickBooks Desktop to Xero, done for you. AI-validated and CPA-reviewed, with your accounts and transaction history carried across.</p>
+        <div className="hx-actions"><a className="hx-btn hx-btn-primary" href={quoteUrl}>Get a quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" /></svg></a><a className="hx-btn hx-btn-ghost" href={callUrl}><span className="hx-cal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h16V20H4zM4 10.5h16M8.5 3.5v5M15.5 3.5v5M8.5 14h2M13.5 14h2M8.5 17h2" /></svg></span>Book a strategy call</a></div>
+        <dl className="hx-stats">
+          <div><span className="hx-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 12.6 11.4 4.7a2 2 0 0 1 1.4-.6h5.1a2 2 0 0 1 2 2v5.1a2 2 0 0 1-.6 1.4l-7.9 7.9a2 2 0 0 1-2.8 0l-5.1-5.1a2 2 0 0 1 0-2.8zM15.5 8.5h.01" /></svg></span><dt>From $399</dt><dd>USD per file</dd></div>
+          <div><span className="hx-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z" /></svg></span><dt>1–3 days</dt><dd>Typical turnaround*</dd></div>
+          <div><span className="hx-stat-icon hx-stat-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 19.5 6v6c0 4.6-3.2 8-7.5 9.5C7.7 20 4.5 16.6 4.5 12V6zM8.5 12l2.5 2.5 4.5-5" /></svg></span><dt>95% accuracy</dt><dd>Money-back guarantee*</dd></div>
+        </dl>
+        <small className="hx-note">*Business days from upload for most files. Accuracy is measured against your trial balance, balance sheet, and P&amp;L.</small>
+      </HeroStage>
+      <MigrationWalkthrough />
+      <Estimate />
+      <Compare />
+      <ProcessStory steps={steps} />
+      <section className="wrap section scope-limits" id="scope">
+        <div className="scope-head"><span className="eyebrow">Scope limits</span><RevealText text="What doesn’t transfer" /><p>No migration service can move everything. These six items need a follow-up step in Xero, so you can plan for them before cutover.</p></div>
+        <ol className="exclusion-grid mobile-swipe" role="region" aria-label="Data that does not transfer" tabIndex={0}>{exclusions.map(([title, text, icon], index) => <li key={title} className={'ex-tone-' + (index % 6)}><span className="ex-icon ex-icon-3d"><img src={'/icons3d/' + icon + '.webp'} alt="" width="120" height="120" loading="lazy" decoding="async" /></span><span className="ex-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+        <div className="security-panel" id="security">
+          <div className="sec-head"><span className="eyebrow">Secure upload</span><h3>Your file and credentials stay <em>protected</em></h3></div>
+          <div className="sec-shield" aria-hidden="true"><span className="sec-pedestal"><i /></span><img src="/icons3d/security-shield.webp" alt="" width="300" height="300" loading="lazy" decoding="async" /></div>
+          <ul>{security.map(([title, text, icon]) => <li key={title}><span className="sec-icon" aria-hidden="true"><img src={'/icons3d/' + icon + '.webp'} alt="" width="96" height="96" loading="lazy" decoding="async" /></span><strong>{title}</strong><span>{text}</span></li>)}</ul>
+        </div>
+      </section>
+      <MigrationGuide />
+      <Testimonials />
+      <Guarantee />
+      <section className="wrap section faq" id="faq"><span className="eyebrow">FAQ</span><RevealText text="Common questions" />
+        {faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+        <p className="faq-contact">Still deciding? Call <a href={phone.href}>{phone.label}</a> or <a href={callUrl}>book a strategy call</a>.</p>
+      </section>
+      <section className="closing"><div className="wrap section"><RevealText className="closing-title" lines={['Ready to move', 'your books to Xero?']} /><div className="actions"><a className="btn light" href="#estimate">Get an estimate</a><a className="btn inverse" href={callUrl}>Book a call ↗</a></div><p className="closing-note">No upload needed to ask about scope or price.</p></div></section>
+    </main>
+    <Footer />
+    <StructuredData />
+    <ScrollReveal />
+    <SmoothScroll />
+  </>;
+}

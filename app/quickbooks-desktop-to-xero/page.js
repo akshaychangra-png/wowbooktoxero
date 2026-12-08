@@ -7,6 +7,12 @@ import ScrollReveal from './scroll-reveal';
 import SmoothScroll from './smooth-scroll';
 import Footer from './footer';
 import { route, exclusions, security, faqs, quoteUrl, callUrl, phone } from './content';
+
+const securityIconPaths = {
+  'secure-upload': 'M7 18H6a4 4 0 0 1-.5-8A6.5 6.5 0 0 1 18 9a4.5 4.5 0 0 1 0 9h-1 M12 21v-9m-4 4 4-4 4 4',
+  'encryption-lock': 'M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z M12 14v3',
+  'credentials-deleted': 'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+};
 import StructuredData from './structured-data';
 import ProcessStory from './process-story';
 import Testimonials from './testimonials';
@@ -54,7 +60,7 @@ export default function Page() {
         <div className="security-panel" id="security">
           <div className="sec-head"><span className="eyebrow">Secure upload</span><h3>Your file and credentials stay <em>protected</em></h3></div>
           <div className="sec-shield" aria-hidden="true"><span className="sec-pedestal"><i /></span><img src="/icons3d/security-shield.webp" alt="" width="300" height="300" loading="lazy" decoding="async" /></div>
-          <ul>{security.map(([title, text, icon]) => <li key={title}><span className="sec-icon" aria-hidden="true"><img src={'/icons3d/' + icon + '.webp'} alt="" width="96" height="96" loading="lazy" decoding="async" /></span><strong>{title}</strong><span>{text}</span></li>)}</ul>
+          <ul>{security.map(([title, text, icon]) => <li key={title}><span className="sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d={securityIconPaths[icon]} /></svg></span><strong>{title}</strong><span>{text}</span></li>)}</ul>
         </div>
       </section>
       <MigrationGuide />

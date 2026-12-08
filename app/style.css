@@ -1095,6 +1095,8 @@ html.lenis{scroll-behavior:auto!important}
 .hx-stage{padding-bottom:clamp(20px,3vw,40px)}
 .l3{position:relative;width:min(1120px,100vw);margin:clamp(-60px,-4vw,-20px) auto 0;--o:0}
 .l3-stage{position:relative;aspect-ratio:1600/1000}
+/* Observe the closed lid below the transparent space at the top of the render. */
+.l3-lid-trigger{position:absolute;top:36%;bottom:20%;left:25%;right:25%;pointer-events:none}
 .l3-poster,.l3-canvas,.l3-final{position:absolute;inset:0;width:100%;height:100%}
 .l3-canvas,.l3-final{opacity:0}
 .l3[data-ready] .l3-canvas,.l3[data-open] .l3-final{opacity:1}

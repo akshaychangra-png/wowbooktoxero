@@ -65,8 +65,12 @@ function useHeroScroll() {
 // scroll speed), stays open, and then the live screen, panels and stream fade in. Everything after the
 // first render is driven by refs and CSS, so React does not re-render while it animates.
 const FRAMES = 48;
-const FRAME_MS = 1000 / 24;
+const OPEN_MS = 1700;
 const frameSrc = i => `/laptop/l${String(i).padStart(2, '0')}.webp`;
+function openingProgress(progress) {
+  const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+  return .85 * eased + .15 * progress;
+}
 const STREAM = 'M445 505C610 600 800 585 980 540S1130 470 1175 455';
 
 function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
@@ -76,27 +80,24 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
     if (!node) return;
     const stage = node.parentElement;
     const poster = finalImage.current;
+    const lid = node.querySelector('.l3-lid-trigger');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const bitmaps = [];
-    const width = Math.min(1120, Math.ceil(node.clientWidth * Math.min(devicePixelRatio, 1.5)));
-    const height = Math.round(width * 1000 / 1600);
+    const sprite = new Image();
+    const width = node.clientWidth <= 640 ? 384 : 576;
+    const height = width * 5 / 8;
     if (ctx) {
       ctx.canvas.width = width;
       ctx.canvas.height = height;
     }
     let alive = true, raf = 0, loop = 0, started = false, opened = false, inView = false;
-    let finalReady = false, sequenceReady = false;
+    let finalReady = false, sequenceReady = false, canAnimate = false;
+    let previousFrame = 0;
 
-    const releaseFrames = () => {
-      bitmaps.forEach(bitmap => bitmap?.close?.());
-      bitmaps.length = 0;
-    };
-
-    const draw = i => {
-      if (!ctx) return;
-      if (!bitmaps[i]) return;
+    const draw = index => {
+      if (index === previousFrame) return;
+      previousFrame = index;
       ctx.clearRect(0, 0, width, height);
-      ctx.drawImage(bitmaps[i], 0, 0, width, height);
+      ctx.drawImage(sprite, index % 7 * width, Math.floor(index / 7) * height, width, height, 0, 0, width, height);
       node.dataset.ready = '1';
     };
 
@@ -125,34 +126,28 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
       if (opened || !finalReady) return;
       opened = true;
       node.dataset.open = '1';
-      controller.abort();
-      releaseFrames();
+      sprite.removeAttribute('src');
       if (inView) runLoop();
     };
 
-    const canAnimate = !reduce && ctx && typeof window.createImageBitmap === 'function';
     const play = () => {
-      if (started || !inView || !sequenceReady || !finalReady) return;
+      if (started || !lidInView || !sequenceReady || !finalReady) return;
       started = true;
       if (!canAnimate) { finish(); return; }
 
-      // The source frames already ease the hinge. Advance in order at a steady rate.
-      // If the browser misses a paint, extend playback instead of skipping ahead.
-      let index = 1;
-      let nextFrame;
+      // Restore the uploaded animation's timing. Use elapsed time so slow paints
+      // cannot stretch the opening or stall the scroll.
+      let start;
       const step = now => {
-        nextFrame ??= now + FRAME_MS;
-        if (now >= nextFrame) {
-          if (index === FRAMES - 1) { finish(); return; }
-          draw(index++);
-          nextFrame = Math.max(nextFrame + FRAME_MS, now + FRAME_MS / 2);
-        }
+        start ??= now;
+        const progress = Math.min(1, (now - start) / OPEN_MS);
+        if (progress === 1) { finish(); return; }
+        draw(Math.min(FRAMES - 2, Math.round(openingProgress(progress) * (FRAMES - 1))));
         raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);
     };
 
-    const controller = new AbortController();
     let loading = false;
     const beginLoading = async () => {
       if (loading) return;
@@ -162,21 +157,12 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
         finalReady = true;
       }).catch(() => {});
 
-      if (canAnimate) {
-        const load = async i => {
-          try {
-            const response = await fetch(frameSrc(i), { signal: controller.signal });
-            if (!response.ok) return;
-            const bitmap = await createImageBitmap(await response.blob(), { resizeWidth: width, resizeHeight: height });
-            if (alive) bitmaps[i] = bitmap;
-            else bitmap.close();
-          } catch {
-            // Hold the preceding frame if a single image is unavailable.
-          }
-        };
-        const indexes = Array.from({ length: FRAMES - 2 }, (_, i) => i + 1);
-        for (let i = 0; alive && i < indexes.length; i += 8) {
-          await Promise.all(indexes.slice(i, i + 8).map(load));
+      if (!reduce && ctx) {
+        sprite.src = `/laptop/opening-${width}.webp`;
+        canAnimate = await sprite.decode().then(() => true, () => false);
+        if (alive && canAnimate) {
+          // Prepare the canvas before it is shown so the first visible frame can paint sooner.
+          ctx.drawImage(sprite, 0, 0, width, height, 0, 0, width, height);
         }
       }
       await decodeFinal;
@@ -190,6 +176,11 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
       preload.disconnect();
       beginLoading();
     }, { rootMargin: '0px 0px 125% 0px' });
+    let lidInView = false;
+    const opening = new IntersectionObserver(([entry]) => {
+      lidInView = entry.isIntersecting;
+      play();
+    });
     const visibility = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       if (!inView) {
@@ -198,19 +189,19 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
         return;
       }
       beginLoading();
-      play();
       if (opened) runLoop();
-    }, { rootMargin: '0px 0px -24px 0px' });
+    });
     preload.observe(stage);
     visibility.observe(stage);
+    opening.observe(lid);
     return () => {
       alive = false;
-      controller.abort();
+      sprite.removeAttribute('src');
       preload.disconnect();
       visibility.disconnect();
+      opening.disconnect();
       cancelAnimationFrame(raf);
       cancelAnimationFrame(loop);
-      releaseFrames();
     };
   }, [figure, canvas, finalImage, ring, label, status, steps]);
 }
@@ -227,6 +218,7 @@ function Laptop() {
   return <figure ref={figure} className="l3" aria-label="Illustration: QuickBooks Desktop data moving into Xero">
     <div className="l3-stage" aria-hidden="true">
       <span className="l3-shadow" />
+      <span className="l3-lid-trigger" />
       <img className="l3-poster" fetchPriority="high" src={frameSrc(0)} alt="" width="1600" height="1000" />
       <img ref={finalImage} className="l3-final" alt="" width="1600" height="1000" />
       <canvas ref={canvas} className="l3-canvas" width="1600" height="1000" />

@@ -5,7 +5,7 @@ import Lenis from 'lenis';
 
 // Lenis smooth scrolling. It moves the real window scroll position, so the page's scroll
 // listeners (hero, reveals, callouts, pinned story) keep receiving normal scroll events.
-// In-page links ease to their target below the sticky header. Off for reduced motion.
+// Leave browser scroll restoration instant. Only deliberate anchor clicks use Lenis easing.
 export default function SmoothScroll() {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

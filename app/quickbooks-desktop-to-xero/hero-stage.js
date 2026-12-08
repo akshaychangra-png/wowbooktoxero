@@ -35,8 +35,7 @@ const paths = {
 export const Icon = ({ name }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
 
 // --s: 0 to 1 over the first screen of scrolling (the headline block drifts up and the chips part).
-// --e on the laptop stage: 0 when its top reaches the bottom of the screen, 1 once it is 70% of a
-// screen further up, so the laptop rises and scales in after the first view.
+// Measure the stationary stage wrapper so the rise does not feed back into its own progress.
 function useHeroScroll() {
   const ref = useRef(null);
   useEffect(() => {
@@ -50,7 +49,7 @@ function useHeroScroll() {
       node.style.setProperty('--s', Math.min(1, scrollY / innerHeight).toFixed(4));
       if (stage) {
         const top = stage.getBoundingClientRect().top;
-        stage.style.setProperty('--e', Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight * .7))).toFixed(4));
+        stage.style.setProperty('--e', Math.min(1, Math.max(0, (innerHeight - top) / Math.min(240, innerHeight * .35))).toFixed(4));
       }
     };
     const onScroll = () => { frame ||= requestAnimationFrame(update); };
@@ -66,28 +65,44 @@ function useHeroScroll() {
 // scroll speed), stays open, and then the live screen, panels and stream fade in. Everything after the
 // first render is driven by refs and CSS, so React does not re-render while it animates.
 const FRAMES = 48;
-const OPEN_MS = 1700;
+const OPEN_MS = 1050;
+const FRAME_INDEXES = [...Array.from({ length: 23 }, (_, i) => i * 2 + 1)];
 const frameSrc = i => `/laptop/l${String(i).padStart(2, '0')}.webp`;
 const STREAM = 'M445 505C610 600 800 585 980 540S1130 470 1175 455';
 const easeInOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-function useLaptop(figure, canvas, ring, label, status, steps) {
+function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
   useEffect(() => {
     const node = figure.current;
     const ctx = canvas.current?.getContext('2d');
-    if (!node || !ctx) return;
+    if (!node) return;
+    const stage = node.parentElement;
+    const poster = finalImage.current;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bitmaps = [];
+    const width = Math.min(1120, Math.ceil(node.clientWidth * Math.min(devicePixelRatio, 1.5)));
+    const height = Math.round(width * 1000 / 1600);
+    if (ctx) {
+      ctx.canvas.width = width;
+      ctx.canvas.height = height;
+    }
     let alive = true, shown = -1, raf = 0, loop = 0, started = false, opened = false, inView = false;
+    let finalReady = false;
+
+    const releaseFrames = () => {
+      bitmaps.forEach(bitmap => bitmap?.close?.());
+      bitmaps.length = 0;
+    };
 
     const draw = i => {
-      for (let d = 0; d < FRAMES; d++) {
-        const j = i - d >= 0 && bitmaps[i - d] ? i - d : bitmaps[i + d] ? i + d : -1;
-        if (j < 0) continue;
-        if (j !== shown) { ctx.clearRect(0, 0, 1600, 1000); ctx.drawImage(bitmaps[j], 0, 0, 1600, 1000); shown = j; }
-        return true;
-      }
-      return false;
+      if (!ctx) return;
+      // Hold the last frame when a download is late so the hinge never jumps backward.
+      while (i > shown && !bitmaps[i]) i--;
+      if (i <= shown) return;
+      ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(bitmaps[i], 0, 0, width, height);
+      shown = i;
+      node.dataset.ready = '1';
     };
 
     // the migration loop: ring, percentage and the three steps, written straight to the DOM
@@ -111,71 +126,102 @@ function useLaptop(figure, canvas, ring, label, status, steps) {
       if (!loop) loop = requestAnimationFrame(tick);
     };
 
-    const finish = () => { opened = true; draw(FRAMES - 1); node.dataset.open = '1'; runLoop(); };
+    const finish = () => {
+      if (opened || !finalReady) return;
+      opened = true;
+      node.dataset.open = '1';
+      controller.abort();
+      releaseFrames();
+      if (inView) runLoop();
+    };
+
     const play = () => {
       if (started) return;
       started = true;
-      if (reduce) { finish(); return; }
-      let t0;
+      if (reduce || !ctx || !window.createImageBitmap) { finish(); return; }
+      const start = performance.now();
       const step = now => {
-        t0 ??= now;
-        const t = Math.min(1, (now - t0) / OPEN_MS);
-        draw(Math.round(easeInOut(t) * (FRAMES - 1)));
-        if (t < 1) raf = requestAnimationFrame(step); else finish();
+        const progress = Math.min(1, (now - start) / OPEN_MS);
+        draw(Math.round(easeInOut(progress) * (FRAMES - 1)));
+        if (progress < 1) raf = requestAnimationFrame(step);
+        else { raf = 0; finish(); }
       };
       raf = requestAnimationFrame(step);
     };
 
-    // load every frame as a decoded bitmap first, so playback never waits on image decoding
     const controller = new AbortController();
-    const load = i => fetch(frameSrc(i), { signal: controller.signal, priority: 'low' }).then(r => {
-      if (!r.ok) throw new Error('Frame unavailable');
-      return r.blob();
-    }).then(b => createImageBitmap(b)).then(bmp => {
-      if (!alive) { bmp.close(); return; }
-      bitmaps[i] = bmp;
-      if (shown < 0 && (i === 0 || reduce)) { draw(reduce ? FRAMES - 1 : 0); node.dataset.ready = '1'; }
-    }).catch(() => {});
-    const indexes = reduce ? [FRAMES - 1] : Array.from({ length: FRAMES }, (_, i) => i);
-    let ready = false, scheduled = false, idleId, fallback;
-    function beginLoading() {
-      if (scheduled) return;
-      scheduled = true;
-      const start = async () => {
-        for (let i = 0; alive && i < indexes.length; i += 4) {
-          await Promise.all(indexes.slice(i, i + 4).map(load));
-        }
+    let loading = false;
+    const beginLoading = async () => {
+      if (loading) return;
+      loading = true;
+      poster.src = frameSrc(FRAMES - 1);
+      poster.decode().then(() => {
         if (!alive) return;
-        ready = true;
-        if (inView) play();
-      };
-      if ('requestIdleCallback' in window) idleId = requestIdleCallback(start, { timeout: 1000 });
-      else fallback = setTimeout(start, 0);
-    }
+        finalReady = true;
+        if (started && (reduce || !ctx || !window.createImageBitmap || !raf)) finish();
+      }).catch(() => {});
+      if (reduce || !ctx || !window.createImageBitmap) return;
 
-    const io = new IntersectionObserver(([entry]) => {
+      const load = async i => {
+        try {
+          const response = await fetch(frameSrc(i), { signal: controller.signal });
+          if (!response.ok) return;
+          const bitmap = await createImageBitmap(await response.blob(), { resizeWidth: width, resizeHeight: height });
+          if (alive && !opened) bitmaps[i] = bitmap;
+          else bitmap.close();
+        } catch {
+          // A missing intermediate frame can be skipped.
+        }
+      };
+      for (let i = 0; alive && !opened && i < FRAME_INDEXES.length; i += 6) {
+        await Promise.all(FRAME_INDEXES.slice(i, i + 6).map(load));
+      }
+    };
+
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      preload.disconnect();
+      beginLoading();
+    }, { rootMargin: '0px 0px 75% 0px' });
+    const visibility = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
-      if (inView) beginLoading();
-      if (inView && ready) play();
-      if (inView && opened) runLoop();
-    }, { threshold: 0.45 });
-    io.observe(node);
-    return () => { alive = false; controller.abort(); if (idleId !== undefined) cancelIdleCallback(idleId); clearTimeout(fallback); io.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(loop); bitmaps.forEach(b => b?.close?.()); };
-  }, [figure, canvas, ring, label, status, steps]);
+      if (!inView) {
+        cancelAnimationFrame(loop);
+        loop = 0;
+        return;
+      }
+      beginLoading();
+      play();
+      if (opened) runLoop();
+    }, { rootMargin: '0px 0px -24px 0px' });
+    preload.observe(stage);
+    visibility.observe(stage);
+    return () => {
+      alive = false;
+      controller.abort();
+      preload.disconnect();
+      visibility.disconnect();
+      cancelAnimationFrame(raf);
+      cancelAnimationFrame(loop);
+      releaseFrames();
+    };
+  }, [figure, canvas, finalImage, ring, label, status, steps]);
 }
 
 function Laptop() {
   const figure = useRef(null);
   const canvas = useRef(null);
+  const finalImage = useRef(null);
   const ring = useRef(null);
   const label = useRef(null);
   const status = useRef(null);
   const steps = useRef(null);
-  useLaptop(figure, canvas, ring, label, status, steps);
+  useLaptop(figure, canvas, finalImage, ring, label, status, steps);
   return <figure ref={figure} className="l3" aria-label="Illustration: QuickBooks Desktop data moving into Xero">
     <div className="l3-stage" aria-hidden="true">
       <span className="l3-shadow" />
       <img className="l3-poster" fetchPriority="high" src={frameSrc(0)} alt="" width="1600" height="1000" />
+      <img ref={finalImage} className="l3-final" alt="" width="1600" height="1000" />
       <canvas ref={canvas} className="l3-canvas" width="1600" height="1000" />
       <div className="l3-screen">
         <span ref={status} className="l3-status">Migrating your data…</span>

@@ -1095,8 +1095,10 @@ html.lenis{scroll-behavior:auto!important}
 .hx-stage{padding-bottom:clamp(20px,3vw,40px)}
 .l3{position:relative;width:min(1120px,100vw);margin:clamp(-60px,-4vw,-20px) auto 0;--o:0}
 .l3-stage{position:relative;aspect-ratio:1600/1000}
-.l3-poster,.l3-canvas{position:absolute;inset:0;width:100%;height:100%}
-.l3-canvas{opacity:0}.l3[data-ready] .l3-canvas{opacity:1}.l3[data-ready] .l3-poster{opacity:0}
+.l3-poster,.l3-canvas,.l3-final{position:absolute;inset:0;width:100%;height:100%}
+.l3-canvas,.l3-final{opacity:0}
+.l3[data-ready] .l3-canvas,.l3[data-open] .l3-final{opacity:1}
+.l3[data-ready] .l3-poster,.l3[data-open] .l3-poster,.l3[data-open] .l3-canvas{opacity:0}
 .l3-screen{position:absolute;left:25.2%;width:49.6%;top:15.9%;height:49.2%;display:grid;place-content:center;justify-items:center;gap:1.4cqw;container-type:inline-size;opacity:clamp(0,calc((var(--o) - .9) * 10),1);transition:opacity .3s}
 .l3-status{font:700 clamp(12px,3.6cqw,22px)/1 "Plus Jakarta Sans",system-ui,sans-serif;color:#0d1b4c;margin-top:-6cqw}
 .l3-ring{width:26cqw;height:26cqw;filter:drop-shadow(0 8px 18px #2f6dff33)}
@@ -1142,10 +1144,16 @@ html.lenis{scroll-behavior:auto!important}
 .l3-check svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .l3-steps li.on .l3-check{background:#2f63e0;box-shadow:0 8px 18px #1f5fe855;transform:scale(1.06)}
 .l3 figcaption{text-align:center;margin-top:12px;font:500 13px/1.4 Inter,system-ui,sans-serif;color:#5b6886;opacity:clamp(0,calc((var(--o) - .9) * 10),1)}
-@media(max-width:640px){.l3{width:124vw;margin-left:-12vw}.l3-steps{width:100vw;margin-inline:auto;gap:6px}.l3-steps li{font-size:12.5px}.l3-check{width:30px;height:30px}}
+@media(max-width:640px){
+  .l3{width:100%;margin-inline:auto}
+  .l3-steps{margin-inline:12px;gap:8px}
+  .l3-steps li{font-size:12px;gap:8px}
+  .l3-check{width:30px;height:30px}
+  .l3-status{font-size:clamp(9px,6cqw,14px);white-space:nowrap}
+}
 @media(prefers-reduced-motion:reduce){.l3-stream-dash{animation:none}.l3-doc{display:none}}
 .l3-steps{margin-top:clamp(-96px,-6.4vw,-24px)}
-@media(max-width:640px){.l3-qb{left:10.5%;width:26%}.l3-xero{right:10.5%;width:26%}}
+
 .security-panel{grid-template-columns:minmax(0,1fr) minmax(150px,200px) minmax(0,2.7fr)}
 .security-panel ul{align-items:start}
 .security-panel li{align-content:start}
@@ -1155,7 +1163,9 @@ html.lenis{scroll-behavior:auto!important}
 @media(max-width:1000px){.security-panel{grid-template-columns:1fr 170px}}
 @media(max-width:640px){.security-panel{grid-template-columns:1fr}}
 /* Round 11: laptop opens on its own timer; overlays follow once it is open. Lighter effects for smooth scrolling. */
-.hx-stage{will-change:transform,opacity}
+.hx-stage{transform:none;opacity:1}
+.l3{transform:translateY(calc((1 - var(--e,1)) * 32px));opacity:calc(.65 + var(--e,1) * .35)}
+@media(max-width:640px),(prefers-reduced-motion:reduce){.l3{transform:none;opacity:1}}
 .l3-canvas{transition:none}
 .l3-screen,.l3-panel,.l3-stream,.l3-steps,.l3 figcaption{opacity:0;transition:opacity .6s ease,transform .8s cubic-bezier(.16,.84,.24,1)}
 .l3-panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,#fffffff2,#f0f6ffe6)}

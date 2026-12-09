@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { email, pricing } from '../content';
+import { plannerEmailKey } from './contact';
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
@@ -24,6 +25,10 @@ export function CountUp({ value, money = false }) {
 
 export default function QuoteSheet({ dialog, domain, files, setFiles, years, setYears, estimate }) {
   const [draft, setDraft] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  useEffect(() => {
+    try { setContactEmail(sessionStorage.getItem(plannerEmailKey(domain)) ?? ''); } catch {}
+  }, [domain]);
   function prepare(event) {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
@@ -45,7 +50,7 @@ export default function QuoteSheet({ dialog, domain, files, setFiles, years, set
       <div className="quote-sheet-grid">
         <div className="quote-sheet-fields">
           <label>Name<input name="name" autoComplete="name" placeholder="Your name" required maxLength={120}/></label>
-          <label>Email<input name="email" type="email" autoComplete="email" placeholder="you@company.com" required maxLength={180}/></label>
+          <label>Email<input name="email" type="email" value={contactEmail} onChange={event => setContactEmail(event.target.value)} autoComplete="email" placeholder="you@company.com" required maxLength={180}/></label>
           <label>Phone number<input name="phone" type="tel" autoComplete="tel" placeholder="+1 (555) 000-0000" required maxLength={40}/></label>
         </div>
         <div className="quote-sheet-price">

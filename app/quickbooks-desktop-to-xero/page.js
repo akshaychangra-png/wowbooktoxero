@@ -4,6 +4,7 @@ import Estimate from './estimate';
 import { MigrationWalkthrough } from './migration-hero';
 import HeroStage, { Icon } from './hero-stage';
 import SiteHeader from './site-header';
+import BookSwitchChat from './book-switch-chat';
 import ScrollReveal from './scroll-reveal';
 import SmoothScroll from './smooth-scroll';
 import Footer from './footer';
@@ -73,13 +74,35 @@ export default function Page() {
       <MigrationGuide />
       <Testimonials />
       <Guarantee />
-      <section className="wrap section faq" id="faq"><span className="eyebrow">FAQ</span><RevealText text="Common questions" />
-        {faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
-        <p className="faq-contact">Still deciding? Call <a href={phone.href}>{phone.label}</a> or <a href={callUrl}>book a strategy call</a>.</p>
+      <section className="faq section" id="faq" aria-labelledby="faq-title">
+        <div className="wrap faq-layout">
+          <div className="faq-intro">
+            <span className="eyebrow">FAQ</span>
+            <RevealText id="faq-title" text="Common questions" />
+            <p>What to expect when you move your QuickBooks Desktop books to Xero.</p>
+            <div className="faq-contact">
+              <span className="faq-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3.1a7.5 7.5 0 1 1 13.4-4.4Z"/><path d="M9 10h7m-7 3h4"/></svg>
+              </span>
+              <div>
+                <h3>Still deciding?</h3>
+                <a href={callUrl}>Book a strategy call <span aria-hidden="true">↗</span></a>
+                <a href={phone.href}>{phone.label}</a>
+              </div>
+            </div>
+          </div>
+          <div className="faq-list">
+            {faqs.map(([question, answer]) => <details key={question}>
+              <summary><span>{question}</span><span className="faq-toggle" aria-hidden="true" /></summary>
+              <p>{answer}</p>
+            </details>)}
+          </div>
+        </div>
       </section>
       <section className="closing"><div className="wrap section"><RevealText className="closing-title" lines={['Ready to move', 'your books to Xero?']} /><div className="actions"><a className="btn light" href="#estimate">Get an estimate</a><a className="btn inverse" href={callUrl}>Book a call ↗</a></div><p className="closing-note">No upload needed to ask about scope or price.</p></div></section>
     </main>
     <Footer />
+    <BookSwitchChat />
     <StructuredData />
     <ScrollReveal />
     <SmoothScroll />

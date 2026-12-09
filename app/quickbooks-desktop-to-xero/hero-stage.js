@@ -71,6 +71,12 @@ function openingProgress(progress) {
   const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
   return .85 * eased + .15 * progress;
 }
+// Screen center (% of the render) and vertical foreshortening at key lid frames.
+const screenPoses = [
+  [21, 54, 38, .32], [22, 54, 35, .52], [25, 53, 30, .86],
+  [28, 53.5, 31, 1], [31, 51.5, 33.5, 1],
+  [34, 52, 36, 1], [38, 51.5, 39, 1], [42, 51, 40, 1], [47, 50, 40.5, 1],
+];
 const STREAM = 'M445 505C610 600 800 585 980 540S1130 470 1175 455';
 
 function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
@@ -99,6 +105,7 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
       ctx.clearRect(0, 0, width, height);
       ctx.drawImage(sprite, index % 7 * width, Math.floor(index / 7) * height, width, height, 0, 0, width, height);
       node.dataset.ready = '1';
+      if (index >= screenPoses[0][0]) showScreen(index);
     };
 
     // the migration loop: ring, percentage and the three steps, written straight to the DOM
@@ -122,12 +129,27 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
       if (!loop) loop = requestAnimationFrame(tick);
     };
 
+    function showScreen(index) {
+      const nextIndex = screenPoses.findIndex(([frame]) => frame >= index);
+      const previous = screenPoses[Math.max(0, nextIndex - 1)];
+      const next = screenPoses[nextIndex];
+      const blend = previous === next ? 0 : (index - previous[0]) / (next[0] - previous[0]);
+      const interpolate = axis => previous[axis] + (next[axis] - previous[axis]) * blend;
+      node.style.setProperty('--screen-x', interpolate(1) + '%');
+      node.style.setProperty('--screen-y', interpolate(2) + '%');
+      node.style.setProperty('--screen-scale', interpolate(3));
+      if (!node.dataset.screen) {
+        node.dataset.screen = '1';
+        if (inView) runLoop();
+      }
+    }
+
     const finish = () => {
       if (opened || !finalReady) return;
       opened = true;
       node.dataset.open = '1';
       sprite.removeAttribute('src');
-      if (inView) runLoop();
+      showScreen(FRAMES - 1);
     };
 
     const play = () => {
@@ -189,7 +211,7 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
         return;
       }
       beginLoading();
-      if (opened) runLoop();
+      if (node.dataset.screen) runLoop();
     });
     preload.observe(stage);
     visibility.observe(stage);
@@ -267,7 +289,7 @@ function Waves() {
 
 export default function HeroStage({ children }) {
   const ref = useHeroScroll();
-  return <section ref={ref} className="hx">
+  return <section ref={ref} className="hx" id="migration-hero">
     <div className="hx-top">
       <svg className="hx-arcs" viewBox="0 0 1400 620" preserveAspectRatio="none" aria-hidden="true">
         <path d="M360 40C150 120 90 330 250 600" /><path d="M1040 40C1250 120 1310 330 1150 600" />

@@ -20,7 +20,7 @@ function CardVideo({ file, orientation, label }) {
     return () => observer.disconnect();
   }, []);
   return <div className={'tcard-media tcard-media-' + orientation}>
-    <video ref={ref} aria-label={label} controls playsInline preload="none" poster={'/' + file + '-poster.jpg'} src={'/' + file + '.mp4'} />
+    <video ref={ref} aria-label={label} controls playsInline loading="lazy" preload="none" poster={'/' + file + '-poster.webp'} src={'/' + file + '.mp4'} />
   </div>;
 }
 

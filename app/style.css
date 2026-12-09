@@ -1322,3 +1322,9 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
  .planner-timeline li[data-shown=false]{opacity:.62;transform:translateX(-7px)}
  .planner-timeline li[data-shown=true]{border-color:#a7c6fb}
 }
+
+
+/* Paint the mobile hero copy immediately while keeping the scroll-driven demo. */
+@media(max-width:768px){
+  .hx-route,.hx-title .hx-line,.hx-lead,.hx-stats>div,.hx-note{animation:none}
+}

@@ -71,7 +71,7 @@ export default function Guarantee() {
         <Callout icon="check" title="AI validation first">AI compares every account balance between QuickBooks and Xero.</Callout>
       </div>
       <div className="walkthrough-player g-player">
-        <video ref={video} aria-label="How the conversion guarantee works" controls playsInline muted preload="none" poster="/guarantee-poster.jpg" src="/guarantee.mp4" />
+        <video ref={video} aria-label="How the conversion guarantee works" controls playsInline muted loading="lazy" preload="none" poster="/guarantee-poster.webp" src="/guarantee.mp4" />
         <span className="g-badge" aria-hidden="true"><b>95%</b>or full refund</span>
       </div>
       <div className="walkthrough-notes">

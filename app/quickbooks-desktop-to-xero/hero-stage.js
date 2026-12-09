@@ -46,9 +46,9 @@ function useHeroScroll() {
     let frame = 0;
     const update = () => {
       frame = 0;
+      const top = stage?.getBoundingClientRect().top;
       node.style.setProperty('--s', Math.min(1, scrollY / innerHeight).toFixed(4));
-      if (stage) {
-        const top = stage.getBoundingClientRect().top;
+      if (top !== undefined) {
         stage.style.setProperty('--e', Math.min(1, Math.max(0, (innerHeight - top) / Math.min(240, innerHeight * .35))).toFixed(4));
       }
     };
@@ -89,7 +89,8 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
     const lid = node.querySelector('.l3-lid-trigger');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sprite = new Image();
-    const width = node.clientWidth <= 640 ? 384 : 576;
+    const mobile = matchMedia('(max-width: 640px)').matches;
+    const width = mobile ? 320 : 576;
     const height = width * 5 / 8;
     if (ctx) {
       ctx.canvas.width = width;
@@ -174,7 +175,7 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
     const beginLoading = async () => {
       if (loading) return;
       loading = true;
-      poster.src = frameSrc(FRAMES - 1);
+      poster.src = mobile ? '/laptop/l47-mobile.webp' : frameSrc(FRAMES - 1);
       const decodeFinal = poster.decode().then(() => {
         finalReady = true;
       }).catch(() => {});
@@ -193,14 +194,18 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
       play();
     };
 
+    // On mobile, start loading as a visitor approaches the illustration. A
+    // visible lid still loads immediately on short or restored page visits.
+    function watchApproach() { preload.observe(stage); }
     const preload = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       preload.disconnect();
       beginLoading();
-    }, { rootMargin: '0px 0px 125% 0px' });
+    }, { rootMargin: mobile ? '0px 0px 70% 0px' : '0px 0px 125% 0px' });
     let lidInView = false;
     const opening = new IntersectionObserver(([entry]) => {
       lidInView = entry.isIntersecting;
+      if (lidInView) beginLoading();
       play();
     });
     const visibility = new IntersectionObserver(([entry]) => {
@@ -210,16 +215,17 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
         loop = 0;
         return;
       }
-      beginLoading();
       if (node.dataset.screen) runLoop();
     });
-    preload.observe(stage);
+    if (mobile && scrollY === 0) addEventListener('scroll', watchApproach, { once: true, passive: true });
+    else watchApproach();
     visibility.observe(stage);
     opening.observe(lid);
     return () => {
       alive = false;
       sprite.removeAttribute('src');
       preload.disconnect();
+      removeEventListener('scroll', watchApproach);
       visibility.disconnect();
       opening.disconnect();
       cancelAnimationFrame(raf);
@@ -241,7 +247,10 @@ function Laptop() {
     <div className="l3-stage" aria-hidden="true">
       <span className="l3-shadow" />
       <span className="l3-lid-trigger" />
-      <img className="l3-poster" fetchPriority="high" src={frameSrc(0)} alt="" width="1600" height="1000" />
+      <picture>
+        <source media="(max-width: 640px)" srcSet="/laptop/l00-mobile.webp" />
+        <img className="l3-poster" loading="lazy" decoding="async" src={frameSrc(0)} alt="" width="1600" height="1000" />
+      </picture>
       <img ref={finalImage} className="l3-final" alt="" width="1600" height="1000" />
       <canvas ref={canvas} className="l3-canvas" width="1600" height="1000" />
       <div className="l3-screen">

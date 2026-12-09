@@ -3,7 +3,7 @@
 import CalendarIcon from './calendar-icon';
 import { useEffect, useRef, useState } from 'react';
 import { websiteDomain } from './plan/website';
-import './plan/planner.css';
+import './plan-entry.css';
 
 const planPath = '/quickbooks-desktop-to-xero/plan';
 

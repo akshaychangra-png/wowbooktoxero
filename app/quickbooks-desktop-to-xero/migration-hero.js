@@ -70,7 +70,7 @@ export function MigrationWalkthrough() {
         <Callout icon="transfer" title="Map your data to Xero">Carry supported accounts and transaction history across.</Callout>
       </div>
       <div className="walkthrough-player">
-      <video ref={video} aria-label="QuickBooks Desktop to Xero migration walkthrough" controls muted playsInline preload="none" poster="/migration-poster.jpg" src="/migration.mp4" onTimeUpdate={event => {
+      <video ref={video} aria-label="QuickBooks Desktop to Xero migration walkthrough" controls muted playsInline loading="lazy" preload="none" poster="/migration-poster.webp" src="/migration.mp4" onTimeUpdate={event => {
         const { currentTime, duration } = event.currentTarget;
         if (Number.isFinite(duration) && duration > 0) setProgress(currentTime / duration);
       }} />

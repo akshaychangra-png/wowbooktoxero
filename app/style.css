@@ -1320,3 +1320,11 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
  .planner-timeline li[data-shown=false]{opacity:.62;transform:translateX(-7px)}
  .planner-timeline li[data-shown=true]{border-color:#a7c6fb}
 }
+
+/* Keep the source frame visible when native fullscreen changes the player shape. */
+video:is(:fullscreen, :-webkit-full-screen) {
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
+  background: #000;
+}

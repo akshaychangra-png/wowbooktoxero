@@ -55,9 +55,9 @@ export default function QuoteSheet({ dialog, domain, files, setFiles, years, set
         </div>
         <div className="quote-sheet-price">
           <span>Estimated total · USD</span><strong><CountUp value={estimate} money /></strong>
-          <label>Company files<input type="number" min="1" max="29" required value={files} onChange={e => setFiles(e.target.value === '' ? '' : Math.min(29, Math.max(1, Math.trunc(Number(e.target.value)))))} onBlur={() => { if (files === '') setFiles(1); }}/></label>
+          <label>Company files<input type="number" min="1" max="99" required value={files} onChange={e => setFiles(e.target.value === '' ? '' : Math.min(99, Math.max(1, Math.trunc(Number(e.target.value)))))} onBlur={() => { if (files === '') setFiles(1); }}/></label>
           <label>Prior fiscal years<select value={years} onChange={e => setYears(Number(e.target.value))}>{Array.from({length: pricing.maxTotalYears}, (_, i) => <option key={i}>{i}</option>)}</select></label>
-          <small>From $399 per file. This estimate assumes the current fiscal year plus three prior years. Confirm scope and pricing with the team.</small>
+          <small>From $399 per file, including the current fiscal year plus three prior years. 30+ files get 15% off. Confirm scope and pricing with the team.</small>
         </div>
       </div>
       <div className="quote-sheet-actions">

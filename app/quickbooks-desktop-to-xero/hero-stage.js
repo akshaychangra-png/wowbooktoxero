@@ -194,14 +194,14 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
       play();
     };
 
-    // On mobile, start loading as a visitor approaches the illustration. A
-    // visible lid still loads immediately on short or restored page visits.
+    // Load the sprite as visitors approach the illustration. A lid already
+    // in view can start on tall viewports or restored visits.
     function watchApproach() { preload.observe(stage); }
     const preload = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       preload.disconnect();
       beginLoading();
-    }, { rootMargin: mobile ? '0px 0px 70% 0px' : '0px 0px 125% 0px' });
+    }, { rootMargin: '0px 0px 70% 0px' });
     let lidInView = false;
     const opening = new IntersectionObserver(([entry]) => {
       lidInView = entry.isIntersecting;
@@ -217,7 +217,7 @@ function useLaptop(figure, canvas, finalImage, ring, label, status, steps) {
       }
       if (node.dataset.screen) runLoop();
     });
-    if (mobile && scrollY === 0) addEventListener('scroll', watchApproach, { once: true, passive: true });
+    if (scrollY === 0) addEventListener('scroll', watchApproach, { once: true, passive: true });
     else watchApproach();
     visibility.observe(stage);
     opening.observe(lid);
@@ -249,7 +249,7 @@ function Laptop() {
       <span className="l3-lid-trigger" />
       <picture>
         <source media="(max-width: 640px)" srcSet="/laptop/l00-mobile.webp" />
-        <img className="l3-poster" loading="lazy" decoding="async" src={frameSrc(0)} alt="" width="1600" height="1000" />
+        <img className="l3-poster" fetchPriority="high" src={frameSrc(0)} alt="" width="1600" height="1000" />
       </picture>
       <img ref={finalImage} className="l3-final" alt="" width="1600" height="1000" />
       <canvas ref={canvas} className="l3-canvas" width="1600" height="1000" />

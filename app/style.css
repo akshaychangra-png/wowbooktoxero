@@ -860,9 +860,7 @@ html{scroll-padding-top:125px}
 .hx::after{content:'';position:absolute;left:0;right:0;bottom:0;height:34%;z-index:0;background:linear-gradient(transparent,#d6e6ff);pointer-events:none}
 
 @media(prefers-reduced-motion:no-preference){
-  .hx-route,.hx-title .hx-line,.hx-lead,.hx-actions,.hx-stats>div,.hx-note{animation:hx-up 1s cubic-bezier(.16,.84,.24,1) both}
-  .hx-title .hx-line:nth-child(1){animation-delay:.08s}.hx-title .hx-line:nth-child(2){animation-delay:.18s}
-  .hx-lead{animation-delay:.3s}.hx-actions{animation-delay:.4s}
+  .hx-actions{animation:hx-up 1s .4s cubic-bezier(.16,.84,.24,1) both}
   .hx-stats>div:nth-child(1){animation-delay:.5s}.hx-stats>div:nth-child(2){animation-delay:.58s}.hx-stats>div:nth-child(3){animation-delay:.66s}.hx-note{animation-delay:.75s}
   .hx-title em::after{animation:hx-underline 1s .7s cubic-bezier(.65,0,.35,1) both}
   .hx-arcs path{stroke-dasharray:900;animation:hx-draw 2.2s .3s ease-out both}
@@ -1321,10 +1319,4 @@ body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
  .planner-timeline li{transition:opacity .45s,transform .45s,border-color .45s}
  .planner-timeline li[data-shown=false]{opacity:.62;transform:translateX(-7px)}
  .planner-timeline li[data-shown=true]{border-color:#a7c6fb}
-}
-
-
-/* Paint the mobile hero copy immediately while keeping the scroll-driven demo. */
-@media(max-width:768px){
-  .hx-route,.hx-title .hx-line,.hx-lead,.hx-stats>div,.hx-note{animation:none}
 }

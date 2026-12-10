@@ -200,3 +200,17 @@
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
+.bs-chat-message p { margin: 5px 0; font-weight: 500; }
+.bs-chat-message a { display: inline-block; margin-top: 3px; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bs-chat-type-letter {
+    animation: bs-chat-type .14s ease-out both;
+    animation-delay: calc(85ms + var(--letter) * 17ms);
+  }
+}
+@keyframes bs-chat-type {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

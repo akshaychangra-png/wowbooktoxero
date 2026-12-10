@@ -11,6 +11,25 @@ const gap = 10;
 const dragThreshold = 6;
 const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
+const migrationTopics = {
+  'migration-plan-entry': ['Need a migration plan?', 'Start with your company website to build a QuickBooks Desktop to Xero migration plan.', 'Go to the planner'],
+  walkthrough: ['Want to see how the switch works?', 'The walkthrough shows how to prepare your file, transfer your data, and check it in Xero.', 'Watch the walkthrough'],
+  estimate: ['How much will your move cost?', 'Pricing starts at $399 USD per company file. The estimator accounts for extra years and volume discounts.', 'Use the estimator'],
+  compare: ['Weighing your migration options?', 'Compare what’s included before you decide how to move your books.', 'Compare options'],
+  process: ['What happens after you upload?', 'We map your records, validate the figures, and review them before handover.', 'Explore the process'],
+  scope: ['What won’t transfer to Xero?', 'Some items need follow-up in Xero, including bank feeds, payroll history, and attachments.', 'See what needs follow-up'],
+  details: ['What data moves to Xero?', 'The standard migration covers 22 data types, including contacts, transactions, and accounting reports.', 'See what transfers'],
+  stories: ['How did the switch go for other customers?', 'Hear how Joni moved six QuickBooks Desktop files to Xero.', 'Watch customer stories'],
+  guarantee: ['How does the accuracy guarantee work?', 'The conversion is backed by a 95% accuracy guarantee. Accuracy is checked against three core reports.', 'See the guarantee'],
+  faq: ['Still have a migration question?', 'Find answers about timing, data coverage, security, and pricing.', 'Browse common questions'],
+};
+
+function TypedText({ text }) {
+  return <span aria-hidden="true">{Array.from(text, (letter, index) => (
+    <span className="bs-chat-type-letter" key={index} style={{ '--letter': index }}>{letter}</span>
+  ))}</span>;
+}
+
 function clamp(value, max) {
   return Math.max(0, Math.min(value, max));
 }
@@ -62,8 +81,9 @@ export default function BookSwitchChat() {
   const [position, setPosition] = useState(null);
   const [panelHeight, setPanelHeight] = useState(210);
   const [open, setOpen] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
-  const [chatOpened, setChatOpened] = useState(false);
+  const [topic, setTopic] = useState(null);
+  const [openTopic, setOpenTopic] = useState(null);
+  const [readTopics, setReadTopics] = useState([]);
   const [dragging, setDragging] = useState(false);
   const [website, setWebsite] = useState('');
   const [domain, setDomain] = useState('');
@@ -105,12 +125,46 @@ export default function BookSwitchChat() {
   useEffect(() => {
     const hero = document.getElementById('migration-hero');
     if (!hero) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
-    });
-    observer.observe(hero);
-    return () => observer.disconnect();
+    let frame = 0;
+    let pastHero = false;
+    function update() {
+      frame = 0;
+      const nextPastHero = hero.getBoundingClientRect().bottom <= 0;
+      if (nextPastHero === pastHero) return;
+      pastHero = nextPastHero;
+      if (!pastHero) {
+        setTopic(null);
+        return;
+      }
+      setTopic('migration-plan-entry');
+    }
+    function schedule() {
+      frame ||= requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!topic || open || dragging) return;
+    const topics = Object.keys(migrationTopics);
+    const start = topics.indexOf(topic);
+    const upcoming = [...topics.slice(start + 1), ...topics.slice(0, start)];
+    const next = upcoming.find(id => !readTopics.includes(id));
+    if (!next) return;
+
+    const timer = setInterval(() => {
+      if (document.hidden || viewport.current?.querySelector('.bs-chat-hint:is(:hover, :focus)')) return;
+      setTopic(next);
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [topic, open, dragging, readTopics]);
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -180,7 +234,8 @@ export default function BookSwitchChat() {
       close();
     } else {
       setOpen(true);
-      setChatOpened(true);
+      setOpenTopic(topic);
+      if (topic) setReadTopics(previous => previous.includes(topic) ? previous : [...previous, topic]);
       requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
     }
   }
@@ -234,8 +289,9 @@ export default function BookSwitchChat() {
     onPointerCancel: endDrag, onLostPointerCapture: endDrag,
   };
   const panel = bounds && panelLayout(anchor, bounds, panelHeight);
-  const unread = pastHero && !chatOpened;
-  const hint = bounds && panelLayout(anchor, bounds, 66, 172);
+  const unread = topic && !readTopics.includes(topic);
+  const suggestion = migrationTopics[openTopic];
+  const hint = bounds && panelLayout(anchor, bounds, 78, 205);
 
   return <div ref={viewport} className="bs-chat-viewport" onKeyDown={event => {
     if (open && event.key === 'Escape') {
@@ -246,7 +302,7 @@ export default function BookSwitchChat() {
     <div ref={safeArea} className="bs-chat-safe">
       <span className="bs-chat-sr" id="bs-chat-move-help">Use arrow keys to move the assistant, Shift and an arrow for larger moves, or Home to return it to the bottom-right corner.</span>
       {!open && unread && !dragging && hint && (
-        <button type="button" className="bs-chat-hint" style={hint} onClick={toggle}>Need a migration plan?</button>
+        <button type="button" className="bs-chat-hint" key={topic} style={hint} onClick={toggle} aria-label={migrationTopics[topic][0]}><TypedText text={migrationTopics[topic][0]} /></button>
       )}
       {open && panel && <section className="bs-chat-panel" id="bs-chat-panel" role="region" aria-labelledby="bs-chat-title" style={panel}>
         <div className="bs-chat-header" {...dragHandlers}>
@@ -255,6 +311,11 @@ export default function BookSwitchChat() {
         </div>
         <div className="bs-chat-body" data-lenis-prevent>
           <div ref={content} className="bs-chat-content">
+            {suggestion && !domain && <div className="bs-chat-message">
+              <strong>{suggestion[0]}</strong>
+              <p>{suggestion[1]}</p>
+              <a href={'#' + openTopic} onClick={close}>{suggestion[2]} <span aria-hidden="true">→</span></a>
+            </div>}
             <p className="bs-chat-message" aria-live="polite">{domain
               ? 'What’s your work email? We’ll use it to prefill your quote form.'
               : 'What’s your company website? I’ll help you start your migration plan.'}</p>

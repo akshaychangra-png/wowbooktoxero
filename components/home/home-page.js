@@ -16,9 +16,9 @@ import '@/styles/home.css';
 // fly in tilted and settle, a rounded panel that grows to full bleed, and a fanned deck.
 
 // Splits a headline into words that sharpen from a blur one after another.
-function Blur({ as: Tag = 'h2', text, lines, className = '', id }) {
+function Blur({ as: Tag = 'h2', text, lines, className = '', id, accent }) {
   let i = 0;
-  const words = s => s.split(' ').map((w, n, all) => <Fragment key={n}><span className="bw" style={{ '--i': i++ }}>{w}</span>{n < all.length - 1 && ' '}</Fragment>);
+  const words = s => s.split(' ').map((w, n, all) => <Fragment key={n}><span className={w === accent ? 'bw is-accent' : 'bw'} style={{ '--i': i++ }}>{w}</span>{n < all.length - 1 && ' '}</Fragment>);
   return <Tag id={id} className={'hp-blur ' + className} data-reveal>
     {lines ? lines.map((line, n) => <span key={n} className={'hp-line hp-line-' + n}>{words(line)}</span>) : words(text)}
   </Tag>;
@@ -54,7 +54,7 @@ export default function HomePage() {
         <div className="hp-dots" aria-hidden="true" />
         <div className="hp-hero-inner">
           <div className="hp-hero-copy">
-            <Blur as="h1" text={c.hero.title} />
+            <Blur as="h1" text={c.hero.title} accent={c.hero.accent} />
             <p className="hp-rise" data-reveal>{c.hero.lead}</p>
           </div>
           <ul className="hp-paths">

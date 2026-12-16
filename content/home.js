@@ -14,6 +14,7 @@ export const meta = {
 export const hero = {
   // H1 word for word from the live homepage (Dec 2026).
   title: 'Accounting software migration made easy.',
+  accent: 'easy.',   // the word the headline highlights (the promise); the text itself is unchanged
   lead: 'Choose your QuickBooks migration, QuickBooks Online migration, or Xero migration path below. Our AI validation and CPA-reviewed QuickBooks conversion guarantees 95%+ accuracy in 1-3 business days.',
 };
 

@@ -109,7 +109,6 @@ const poses = {
 
 function trackProgress(el, mode) {
   if (el.dataset.done) return 1;   // a section that has played once stays at its end
-  if (el.dataset.autoplaying !== undefined) return clamp(parseFloat(el.style.getPropertyValue('--p')) || 0); // timed run (home-motion.js)
   const r = el.getBoundingClientRect(), vh = window.innerHeight;
   if (mode === 'pin') return clamp(-r.top / Math.max(1, r.height - vh));
   return clamp((vh - r.top) / (vh + r.height));
@@ -124,6 +123,8 @@ export default function PhoneStage({ variant = 'dive', screen = 'migrate', class
     const track = el?.closest('[data-phone-track]');
     if (!el || !track) return;
     const mode = track.dataset.phoneTrack;
+    // data-phone-skip="<media query>": no phone (and no three.js download) where the query matches.
+    if (track.dataset.phoneSkip && matchMedia(track.dataset.phoneSkip).matches) return;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let disposed = false, visible = false, raf = 0, cleanup = () => {};
 

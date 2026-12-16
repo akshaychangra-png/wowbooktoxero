@@ -70,18 +70,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Phones: the four stats as a sideways strip ahead of the phone sequence (the in-stage cards are hidden there). */}
-      <section className="hp-stats-strip" aria-label={c.proof.eyebrow}>
-        <dl className="hp-stats-row">
-          {c.proof.stats.map(([n, label, text, icon], i) => <div key={label} className={'hp-stat hp-stat-' + i}>
-            <dt><img className="hp-stat-icon" src={icon} alt="" width="120" height="120" loading="lazy" decoding="async" /><strong>{n}</strong><span>{label}</span></dt>
-            <dd>{text}</dd>
-          </div>)}
-        </dl>
-      </section>
-
       {/* 2. Proof: the phone rises, side panels slide in, then the camera dives into the screen, where the testimonial waits. */}
-      <section className="hp-proof" data-track="pin" data-phone-track="pin" data-once data-autoplay="(max-width: 760px)" data-rest="0.45" aria-labelledby="proof-title">
+      <section className="hp-proof" data-track="pin" data-phone-track="pin" data-once data-phone-skip="(max-width: 760px)" data-rest="0.45" aria-labelledby="proof-title">
         <div className="hp-sticky">
           <div className="hp-dots" aria-hidden="true" />
           <PhoneStage variant="dive" />
@@ -90,6 +80,7 @@ export default function HomePage() {
             <Blur id="proof-title" text={c.proof.title} />
             <p>{c.proof.lead}</p>
           </div>
+          {/* Phones: no phone; the head, these four stats as a sideways strip and the testimonial sit in a plain column. */}
           <dl className="hp-stats">
             {c.proof.stats.map(([n, label, text, icon], i) => <div key={label} className={'hp-stat hp-stat-' + i}>
               <dt><img className="hp-stat-icon" src={icon} alt="" width="120" height="120" loading="lazy" decoding="async" /><strong>{n}</strong><span>{label}</span></dt>

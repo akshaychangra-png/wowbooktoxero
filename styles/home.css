@@ -561,25 +561,29 @@
 @media (max-width:480px){.hp-eyebrow{letter-spacing:.06em;padding:7px 13px 7px 10px;gap:8px}}
 
 /* Phones only (desktop and tablet unchanged) ----------------------------------
-   Route cards stay put in the hero; the four stats come first as a sideways strip; the phone sequence plays
-   on a timer after one swipe (home-motion.js data-autoplay); the comparison cards sit straight in a sideways
-   strip with icons; the laptop settles quickly. */
-.hp-stats-strip,.hp-fan-icon{display:none}
+   Route cards stay put in the hero. The proof section drops the 3D phone (phone-stage.js skips it, so three.js
+   never loads) and becomes a plain column: head, the four stats as a sideways strip, then the testimonial.
+   The comparison cards sit straight in a sideways strip with icons; the laptop settles quickly. */
+.hp-fan-icon{display:none}
 @media (max-width:760px){
   .hp-path a{transform:var(--tilt);opacity:1}
 
-  .hp-stats-strip{display:block;background:var(--navy-950);color:#fff;padding:26px 0 6px}
-  .hp-stats-row{margin:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:22px 18px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
-  .hp-stats-row::-webkit-scrollbar{display:none}
-  .hp-stats-row .hp-stat{position:relative;inset:auto;flex:0 0 min(72%,280px);width:auto;opacity:1;transform:none;scroll-snap-align:start;padding:16px 18px;border-radius:20px}
-  .hp-stats-row .hp-stat strong{font-size:34px}
-  .hp-stats-row .hp-stat dt{gap:8px}
-  .hp-stats-row .hp-stat dt span{font-size:11.5px;padding:4px 10px}
-  .hp-stats-row .hp-stat dd{display:block;font-size:13px;margin-top:10px}
-  .hp-stats-row .hp-stat-icon{top:-18px;right:-4px;width:54px;height:54px}
-  .hp-sticky .hp-stats{display:none}
-
-  .hp-proof{height:200vh}
+  .hp-proof,.hp-proof[data-done]{height:auto!important;background:radial-gradient(60% 40% at 50% 20%,#143892 0%,transparent 72%),var(--navy-950)}
+  .hp-proof .hp-sticky{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column;background:none;padding:64px 0 0}
+  .hp-proof .hp-phone{display:none}
+  .hp-proof .hp-proof-head{position:relative;left:auto;top:auto;width:auto;padding:0 20px;transform:none;opacity:1;filter:none}
+  .hp-proof .hp-stats{position:relative;inset:auto;margin:6px 0 0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;
+    padding:28px 18px 34px;scrollbar-width:none;overscroll-behavior-x:contain;pointer-events:auto}
+  .hp-proof .hp-stats::-webkit-scrollbar{display:none}
+  .hp-proof .hp-stat{position:relative;inset:auto;flex:0 0 min(72%,280px);width:auto;opacity:1;transform:none;scroll-snap-align:start;padding:16px 18px;border-radius:20px}
+  .hp-proof .hp-stat strong{font-size:34px}
+  .hp-proof .hp-stat dt{gap:8px}
+  .hp-proof .hp-stat dt span{font-size:11.5px;padding:4px 10px}
+  .hp-proof .hp-stat dd{display:block;font-size:13px;margin-top:10px}
+  .hp-proof .hp-stat-icon{top:-18px;right:-4px;width:54px;height:54px}
+  .hp-proof .hp-screen{position:relative;inset:auto;opacity:1;clip-path:none!important;padding:56px 18px 64px;--ts:1;--z:1;--c:1}
+  .hp-proof .hp-screen-inner,.hp-proof .hp-fly{opacity:1}
+  .hp-proof .hp-screen-inner,.hp-proof .hp-fly{transform:none}
 
   .hp-fan{flex-direction:row;justify-content:flex-start;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;
     margin-inline:-24px;padding:10px 24px 26px;perspective:none;scrollbar-width:none;overscroll-behavior-x:contain}

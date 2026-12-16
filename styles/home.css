@@ -113,7 +113,7 @@
 .hp-proof[data-done]{height:100svh!important}
 /* Desktop plays the run on a timer to its resting state (phone at 100%, four stats around it); the short pin
    after that is the scroll that zooms into the screen (home-motion.js data-autoplay). */
-@media (min-width:761px){.hp-proof[data-autoplay]:not([data-done]){height:280vh}}
+@media (min-width:1001px) and (min-height:601px){.hp-proof[data-autoplay]:not([data-done]){height:280vh}}
 .hp-proof{position:relative;height:560vh;background:var(--navy-950);color:#fff;
   --a:clamp(0,(var(--p,0) - .03) * 20,1);--b:clamp(0,(var(--p,0) - .19) * 7,1);--o:clamp(0,(var(--p,0) - .45) * 7,1);
   --ts:clamp(0,(var(--p,0) - .6) * 10,1);--z:clamp(0,(var(--p,0) - .6) * 7,1);--c:clamp(0,(var(--p,0) - .72) * 6,1)}
@@ -575,7 +575,26 @@
 @media (max-width:760px){
   .hp-path a{transform:var(--tilt);opacity:1}
   .hp-hero-copy{transform:none;filter:none;opacity:1}
+  .hp-fan{flex-direction:row;justify-content:flex-start;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;
+    margin-inline:-24px;padding:10px 24px 26px;perspective:none;scrollbar-width:none;overscroll-behavior-x:contain}
+  .hp-fan::-webkit-scrollbar{display:none}
+  .hp-fan-card,.hp-js .hp-fan-card{flex:0 0 min(84%,340px);width:auto;padding:22px;transform:none;opacity:1;transition:none;scroll-snap-align:start;box-shadow:0 24px 50px -32px rgba(11,26,68,.45)}
+  .hp-fan-card+.hp-fan-card{margin:0}
+  .hp-fan-2{order:-1}
+  .hp-fan-card h3{gap:10px;font-size:20px;margin-bottom:12px}
+  .hp-fan-icon{display:block;width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(11,26,68,.2))}
+  .hp-fan-card h3{min-height:91px}
+  .hp-fan-card dl div{padding:11px 0}
+  .hp-fan-card dd{font-size:16px}
 
+  .hp-lap[data-phase='settled']{transition-duration:.75s}
+  .hp-built-copy{transition:opacity .45s ease,filter .45s ease,translate .55s cubic-bezier(.22,1,.36,1)}
+}
+
+/* Proof section without the 3D phone: wherever the four stat cards can't sit two a side around the phone (narrow
+   or short screens), it's a plain section: heading, a sideways strip of stat cards, then the quote. The same
+   query is in home-page.js (data-phone-skip / data-autoplay). */
+@media (max-width:1000px),(max-height:600px){
   .hp-proof,.hp-proof[data-done]{height:auto!important;background:radial-gradient(60% 40% at 50% 20%,#143892 0%,transparent 72%),var(--navy-950)}
   .hp-proof .hp-sticky{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column;background:none;padding:64px 0 0}
   .hp-proof .hp-phone{display:none}
@@ -592,19 +611,4 @@
   .hp-proof .hp-screen{position:relative;inset:auto;opacity:1;clip-path:none!important;padding:56px 18px 64px;--ts:1;--z:1;--c:1}
   .hp-proof .hp-screen-inner,.hp-proof .hp-fly{opacity:1}
   .hp-proof .hp-screen-inner,.hp-proof .hp-fly{transform:none}
-
-  .hp-fan{flex-direction:row;justify-content:flex-start;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;
-    margin-inline:-24px;padding:10px 24px 26px;perspective:none;scrollbar-width:none;overscroll-behavior-x:contain}
-  .hp-fan::-webkit-scrollbar{display:none}
-  .hp-fan-card,.hp-js .hp-fan-card{flex:0 0 min(84%,340px);width:auto;padding:22px;transform:none;opacity:1;transition:none;scroll-snap-align:start;box-shadow:0 24px 50px -32px rgba(11,26,68,.45)}
-  .hp-fan-card+.hp-fan-card{margin:0}
-  .hp-fan-2{order:-1}
-  .hp-fan-card h3{gap:10px;font-size:20px;margin-bottom:12px}
-  .hp-fan-icon{display:block;width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(11,26,68,.2))}
-  .hp-fan-card h3{min-height:91px}
-  .hp-fan-card dl div{padding:11px 0}
-  .hp-fan-card dd{font-size:16px}
-
-  .hp-lap[data-phase='settled']{transition-duration:.75s}
-  .hp-built-copy{transition:opacity .45s ease,filter .45s ease,translate .55s cubic-bezier(.22,1,.36,1)}
 }

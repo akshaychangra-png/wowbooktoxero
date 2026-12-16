@@ -34,6 +34,7 @@ export default function HomeMotion() {
     // a monotone curve through those points that starts and ends at rest; the last point is the resting state).
     // Then the scroll is released, and from there only scrolling moves it on; see below.
     const auto = new Map();
+    const glide = new Map();
     // While the timer runs the page scroll is held (wheel, touch and scroll keys; Lenis stopped), then released.
     const block = e => e.preventDefault();
     const blockKeys = e => { if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault(); };
@@ -78,7 +79,8 @@ export default function HomeMotion() {
         // Play-once pins (data-once): when the pinned run ends, the section collapses to one screen at its end
         // state, with the scroll position moved by the same amount so nothing jumps. Scrolling back up then goes
         // straight past it instead of replaying the animation in reverse.
-        if (el.dataset.once !== undefined && !el.dataset.done && mode === 'pin' && r.height > vh * 1.5 && r.bottom <= vh + 1) {
+        if (el.dataset.once !== undefined && !el.dataset.done && mode === 'pin' && r.height > vh * 1.5 && r.bottom <= vh + 1
+          && !(glide.get(el)?.v < 0.999)) {
           const before = el.offsetHeight;
           el.dataset.done = '1';
           const delta = before - el.offsetHeight, target = window.scrollY - delta;
@@ -102,12 +104,23 @@ export default function HomeMotion() {
             const { f, end } = timeline(el), ms = performance.now() - auto.get(el);
             const dead = vh * 0.3, run = Math.max(1, r.height - vh - dead);
             const s = Math.min(1, Math.max(0, (-r.top - dead) / run));
-            const base = f(ms), v = Math.min(1, base + s * (1 - base)).toFixed(4);
+            const base = f(ms), target = Math.min(1, base + s * (1 - base));
+            // Once the scroll drives it, the run glides toward where the scroll says it should be (time-based
+            // damping, about a third of a second to catch up) instead of jumping with each wheel step.
+            const now = performance.now(), prev = glide.get(el);
+            let cur = target;
+            if (ms >= end && prev) cur = prev.v + (target - prev.v) * (1 - Math.exp(-Math.min(now - prev.t, 34) / 110));
+            if (Math.abs(target - cur) < 0.0004) cur = target;
+            glide.set(el, { v: cur, t: now });
+            const v = cur.toFixed(4);
             if (last.get(el) !== v) { last.set(el, v); el.style.setProperty('--p', v); }
             if (ms < end) {
               if (window.__lenis && !window.__lenis.isStopped) window.__lenis.stop();
               if (!raf) raf = requestAnimationFrame(update);
-            } else holdScroll(false);
+            } else {
+              holdScroll(false);
+              if (cur !== target && !raf) raf = requestAnimationFrame(update);
+            }
             continue;
           }
         }

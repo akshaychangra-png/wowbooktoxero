@@ -29,6 +29,12 @@
 .hp-line{display:block}
 .hp-rise{opacity:0;filter:blur(6px);transform:translate3d(0,24px,0);transition:opacity .9s ease .25s,filter .9s ease .25s,transform 1s var(--ease) .25s}
 .hp-rise.is-in{opacity:1;filter:none;transform:none}
+/* The hero's headline and lead play the same entrance straight from CSS on first paint, so the first screen
+   (and Largest Contentful Paint) never waits for JavaScript to load and hydrate. */
+@keyframes hp-bw-in{from{opacity:0;filter:blur(14px);transform:translate3d(0,.32em,0)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes hp-rise-in{from{opacity:0;filter:blur(6px);transform:translate3d(0,24px,0)}to{opacity:1;filter:none;transform:none}}
+.hp-hero .bw{animation:hp-bw-in 1s var(--ease) both;animation-delay:calc(var(--i) * 55ms)}
+.hp-hero .hp-rise{animation:hp-rise-in 1s var(--ease) .25s both}
 /* Eyebrow label: one style site-wide (service pages use the same look in style.css .eyebrow).
    A tinted pill with a small dot; tint, ring and dot follow the text colour, so dark sections only set color. */
 .hp-eyebrow{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:8px 16px 8px 12px;border-radius:999px;font-size:clamp(14px,calc(12px + .3vw),16px);font-weight:800;line-height:1.25;letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt);background:color-mix(in srgb,currentColor 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 22%,transparent);margin-bottom:18px}
@@ -539,6 +545,7 @@
 @media (prefers-reduced-motion:reduce){
   .hp *,.hp *::before,.hp *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .bw,.hp-rise,.hp-faq-list details,.hp-backup-card,.hp-plan{opacity:1;filter:none;transform:none}
+  .hp-hero .bw,.hp-hero .hp-rise{animation:none}
   .hp-proof{height:auto}
   .hp-sticky{position:relative;height:auto;min-height:100svh;padding-bottom:40px}
   .hp-built-copy{opacity:1;filter:none;translate:none;transition:none}

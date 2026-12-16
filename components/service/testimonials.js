@@ -54,7 +54,7 @@ export default function Testimonials() {
             <div className="tcard-route"><span className="guide-qb-mark"><img src="/quickbooks-brand.svg" alt="" /></span>QuickBooks Desktop<span aria-hidden="true">→</span><img src="/xero-brand.svg" alt="" />Xero</div>
             <p className="tcard-project">Project: {customer.project}</p>
             <blockquote><p>“{item.quote}”</p></blockquote>
-            <figcaption><strong>{customer.name}</strong><span>{customer.role}</span></figcaption>
+            <figcaption className="tcard-person"><img className="tcard-avatar" src={customer.photo} alt="" width="160" height="160" loading="lazy" decoding="async" /><span><strong>{customer.name}</strong><span>{customer.role}</span></span></figcaption>
           </figure>
         </li>)}
       </ol>

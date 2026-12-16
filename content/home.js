@@ -45,6 +45,7 @@ export const testimonial = {
   quote: 'WOW BookSwitch made our migration effortless. Their team’s speed, patience, and technical precision made the entire transition to Xero completely seamless for our firm and clients.',
   name: 'Joni',
   role: 'Verified Client',
+  photo: '/customers/joni.webp',
   ctaTitle: 'Want to experience this exact feeling?',
   ctaText: 'Replace migration headaches with sheer relief. You deserve a transition this smooth.',
   ctaLabel: 'Experience it yourself',

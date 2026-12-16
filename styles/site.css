@@ -111,12 +111,14 @@ a.sp-tile:hover .sp-go::after{transform:rotate(-45deg);background:var(--cobalt)}
 .sp-pair>.sp-tile:first-child .sp-tag{background:rgba(255,255,255,.16);color:#fff}
 @media (max-width:860px){.sp-pair{grid-template-columns:1fr}}
 
-/* Comparison: four straight cards slide in from the right as the section scrolls in; WOW is the raised navy card.
+/* Comparison: four straight cards rise from below, one after another, as soon as they enter the screen;
+   WOW is the raised navy card.
    Rows have a fixed height so they line up across the cards; .sp-fan4-more rows show after "View all". */
 .sp-fanwrap{overflow:clip;padding-block:30px}
 .sp-fan4{display:grid;grid-template-columns:1.12fr repeat(3,1fr);gap:16px;align-items:stretch}
-.sp-fan4>article{--f:clamp(0,(var(--p,.6) - .1 - var(--k) * .05) * 3.2,1);position:relative;padding:26px;border-radius:28px;background:#fff;border:1px solid #dfe8f7;box-shadow:0 30px 60px -36px rgba(11,26,68,.4);
-  transform:translate3d(calc((1 - var(--f)) * (60vw + var(--k) * 8vw)),0,0);opacity:calc(.2 + var(--f) * .8)}
+.sp-fan4>article{position:relative;padding:26px;border-radius:28px;background:#fff;border:1px solid #dfe8f7;box-shadow:0 30px 60px -36px rgba(11,26,68,.4)}
+.hp-js .sp-fan4>article{opacity:0;transform:translate3d(0,70px,0);transition:opacity .6s ease,transform .8s var(--ease);transition-delay:calc(var(--k) * 90ms)}
+.hp-js .sp-fan4.is-in>article{opacity:1;transform:none}
 .sp-fan4>article:nth-child(1){z-index:4;color:#fff;border:0;padding:26px 28px;background:radial-gradient(80% 60% at 80% 0%,rgba(19,181,234,.5),transparent 60%),linear-gradient(160deg,#2a66ff,#0a2a8a);box-shadow:0 40px 80px -40px rgba(8,72,220,.75)}
 .sp-fan4>article:nth-child(3){background:#f7f9fd}
 .sp-fan4>article:nth-child(4){background:#f2f5fb}
@@ -143,7 +145,7 @@ a.sp-tile:hover .sp-go::after{transform:rotate(-45deg);background:var(--cobalt)}
 .sp-compare-toggle button:hover{border-color:#8fb0ec;box-shadow:0 14px 28px -14px rgba(11,26,68,.45)}
 .sp-compare-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .sp-compare.is-open .sp-compare-toggle svg{transform:rotate(180deg)}
-@media (max-width:1060px){.sp-fan4{grid-template-columns:repeat(2,minmax(0,1fr))}.sp-fan4>article{transform:none;opacity:1}}
+@media (max-width:1060px){.sp-fan4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.sp-fan4{grid-template-columns:1fr}.sp-fan4 dl div{min-height:0}}
 
 /* Numbered steps on a navy stage with a drawn line */
@@ -296,7 +298,7 @@ a.sp-tile:hover .sp-go::after{transform:rotate(-45deg);background:var(--cobalt)}
   .sp-fly>*,.sp-prose section.sp-in{opacity:1;filter:none;transform:none}
   .sp-hero-copy{transform:none;filter:none;opacity:1}
   .sp-hero-float{translate:none}
-  .sp-fan4>article{--f:1}
+  .hp-js .sp-fan4>article{opacity:1;transform:none;transition:none}
   .sp-steps::before{transform:scaleX(1)}
   .sp-hero .hp-blur .hp-line-1 .bw,.sp-hero .bw,.sp-hero .hp-rise{animation:none}
 }

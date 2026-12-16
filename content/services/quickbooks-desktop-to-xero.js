@@ -55,6 +55,7 @@ export const faqs = [
 // The full 2.5-minute call has no captions and has not been transcribed yet.
 export const customer = {
   name: 'Joni',
+  photo: '/customers/joni.webp',
   role: 'Enrolled Agent · Repeat customer',
   project: '6 QuickBooks Desktop files moved to Xero',
 };

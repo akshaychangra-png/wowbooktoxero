@@ -17,7 +17,7 @@ export default function CompareCards({ features, columns, visible = 4 }) {
   const [open, setOpen] = useState(false);
   const hidden = features.length - visible;
   return <div className={'sp-compare' + (open ? ' is-open' : '')}>
-    <div className="sp-fan4" id="compare-cards">{columns.map(([name, values, icon], k) => <article key={name} style={{ '--k': k }}>
+    <div className="sp-fan4" id="compare-cards" data-reveal>{columns.map(([name, values, icon], k) => <article key={name} style={{ '--k': k }}>
       <div className="sp-fan4-head">
         <h3>{k === 0 ? <img src="/logo.svg" alt="WOW BookSwitch" width="120" height="39" loading="lazy" /> : name}</h3>
         <img className="sp-fan4-icon" src={art(icon)} alt="" width="120" height="120" loading="lazy" decoding="async" />

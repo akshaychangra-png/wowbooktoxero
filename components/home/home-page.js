@@ -94,7 +94,7 @@ export default function HomePage() {
               <blockquote>{c.testimonial.quote}</blockquote>
               <div className="hp-screen-cards">
                 <figcaption className="hp-quote-card hp-fly hp-fly-l">
-                  <span className="hp-avatar" aria-hidden="true">J</span>
+                  <span className="hp-avatar" aria-hidden="true"><img src={c.testimonial.photo} alt="" width="160" height="160" loading="lazy" decoding="async" /></span>
                   <span><strong>{c.testimonial.name}</strong><small>{c.testimonial.role}</small></span>
                   <span className="hp-stars" aria-hidden="true">★★★★★</span>
                 </figcaption>

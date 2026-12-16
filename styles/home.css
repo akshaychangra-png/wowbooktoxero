@@ -590,6 +590,7 @@
   .hp-fan::-webkit-scrollbar{display:none}
   .hp-fan-card{flex:0 0 min(84%,340px);width:auto;padding:22px;transform:none;opacity:1;scroll-snap-align:start;box-shadow:0 24px 50px -32px rgba(11,26,68,.45)}
   .hp-fan-card+.hp-fan-card{margin:0}
+  .hp-fan-2{order:-1}
   .hp-fan-card h3{gap:10px;font-size:20px;margin-bottom:12px}
   .hp-fan-icon{display:block;width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(11,26,68,.2))}
   .hp-fan-2 h3{justify-content:flex-end;min-height:91px}

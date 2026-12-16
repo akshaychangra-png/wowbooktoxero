@@ -32,7 +32,7 @@ export default function HomeMotion() {
     // Autoplay pins (data-autoplay="<media query>"): where the query matches, once the section reaches the top of
     // the screen the page scroll is held and the run plays to its end on a timer (AUTOPLAY_MS); then the section
     // collapses to one screen at its end state and scrolling resumes.
-    const AUTOPLAY_MS = 6000;
+    const AUTOPLAY_MS = 11000;
     const auto = new Map();
     const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
     const block = e => e.preventDefault();

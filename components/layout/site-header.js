@@ -15,10 +15,10 @@ const links = [
 
 // The Services hover menu, as on the live site, but each conversion opens the page built here.
 const conversions = [
-  ['QuickBooks Desktop to Xero', 'Convert QuickBooks Desktop to Xero', '/quickbooks-desktop-to-xero'],
-  ['QuickBooks Desktop to QuickBooks Online', 'Move to QuickBooks Online', '/quickbooks-desktop-to-quickbooks-online'],
-  ['Xero to QuickBooks Online', 'Switch to QuickBooks Online', '/xero-to-quickbooks-online'],
-  ['QuickBooks Online to Xero', 'Migrate to Xero securely', '/quickbooks-online-to-xero'],
+  ['QuickBooks Desktop to Xero', 'Convert QuickBooks Desktop to Xero', '/quickbooks-desktop-to-xero', 'qb>xero'],
+  ['QuickBooks Desktop to QuickBooks Online', 'Move to QuickBooks Online', '/quickbooks-desktop-to-quickbooks-online', 'qb>qb'],
+  ['Xero to QuickBooks Online', 'Switch to QuickBooks Online', '/xero-to-quickbooks-online', 'xero>qb'],
+  ['QuickBooks Online to Xero', 'Migrate to Xero securely', '/quickbooks-online-to-xero', 'qb>xero'],
 ];
 // The Resources hover menu: the four cards of the live Resource Hub, each opening the page built here.
 const resources = [
@@ -34,12 +34,16 @@ const menuIcons = {
   compare: 'M12 3v18M5 7h4M5 11h4M15 7h4M15 11h4M5 15h4M15 15h4',
 };
 const menus = {
-  Services: { title: 'Conversions', items: conversions.map(([title, text, href]) => [title, text, href, 'swap']),
+  Services: { title: 'Conversions', items: conversions,
     card: ['1–3 Business Days', 'AI-validated, CPA-reviewed migrations completed in 1–3 business days with a 95% accuracy guarantee.', 'Get quote', null, 'Flat $399 per file, includes 6 months of free backup'] },
   Resources: { title: 'Resource Hub', items: resources,
     card: ['Speak with a migration expert', 'Our team is standing by to answer your questions and help you map out your conversion.', 'Contact us', '/contact', 'We reply within a few hours'] },
 };
-const Swap = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4" /></svg>;
+// A conversion's route as brand marks: source → destination ('qb>xero').
+const Mark = ({ brand }) => brand === 'qb'
+  ? <span className="lh-qb"><img src="/quickbooks-brand.svg" alt="" width="777" height="205" /></span>
+  : <img className="lh-xero" src="/xero-brand.svg" alt="" width="62" height="62" />;
+const Route = ({ route }) => { const [a, b] = route.split('>'); return <span className="lh-route" aria-hidden="true"><Mark brand={a} /><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></svg><Mark brand={b} /></span>; };
 
 const Phone = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" /></svg>;
 const Chevron = () => <svg className="lh-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>;
@@ -92,7 +96,7 @@ export default function SiteHeader() {
         {Object.entries(menus).map(([name, menu]) => <div key={name} className="lh-mega-inner" hidden={mega !== name}>
           <div className="lh-mega-main">
             <p className="lh-mega-title">{menu.title}</p>
-            <ul>{menu.items.map(([title, text, href, icon]) => <li key={href}><a href={href} aria-current={path === href ? 'page' : undefined} tabIndex={mega === name ? 0 : -1} onClick={() => setMega(false)}><span className="lh-mega-icon">{icon === 'swap' ? <Swap /> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d={menuIcons[icon]} /></svg>}</span><strong>{title}</strong><span>{text}</span></a></li>)}</ul>
+            <ul>{menu.items.map(([title, text, href, icon]) => <li key={href}><a href={href} aria-current={path === href ? 'page' : undefined} tabIndex={mega === name ? 0 : -1} onClick={() => setMega(false)}>{icon.includes('>') ? <Route route={icon} /> : <span className="lh-mega-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={menuIcons[icon]} /></svg></span>}<strong>{title}</strong><span>{text}</span></a></li>)}</ul>
           </div>
           <aside className="lh-mega-card">
             <p className="lh-mega-title">{menu.card[0]}</p>
@@ -105,7 +109,7 @@ export default function SiteHeader() {
       <div id="lh-drawer" className="lh-drawer" hidden={!open}>
         {links.map(link => <Fragment key={link.label}>
           <a href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
-          {menus[link.label] && <div className="lh-drawer-sub" aria-label={menus[link.label].title}>{menus[link.label].items.map(([title, , href]) => <a key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={() => setOpen(false)}>{title}</a>)}</div>}
+          {menus[link.label] && <div className="lh-drawer-sub" aria-label={menus[link.label].title}>{menus[link.label].items.map(([title, , href, icon]) => <a key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={() => setOpen(false)}>{icon.includes('>') && <Route route={icon} />}{title}</a>)}</div>}
         </Fragment>)}
         <a className="lh-btn lh-btn-secondary" href="https://app.wowbookswitch.com/" target="_blank" rel="noopener noreferrer">Get started</a>
       </div>

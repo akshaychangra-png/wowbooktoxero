@@ -284,6 +284,15 @@ video:is(:fullscreen, :-webkit-full-screen) {
 .lh-drawer-sub{display:grid;margin:-4px 0 6px 12px;border-left:2px solid #E7EBFF}
 .lh-drawer .lh-drawer-sub a{padding:9px 12px;font-weight:500;font-size:15px;border-bottom:0}
 .lh-drawer .lh-drawer-sub a[aria-current=page]{color:#1A3297;font-weight:700}
+.lh-route{display:inline-flex;justify-self:start;align-self:start;width:max-content;align-items:center;gap:6px;height:42px;margin-bottom:10px;padding:0 10px;border-radius:12px;border:1px solid #e3e7f7;background:#f5f7ff}
+.lh-route svg{width:14px;height:14px;fill:none;stroke:#8aa0c8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lh-qb{display:inline-grid;width:24px;height:24px;border-radius:50%;background:#2ca01c;overflow:hidden;flex:none}
+.lh-qb img{display:block;width:400%;max-width:none;height:100%;object-fit:fill}
+.lh-xero{display:block;width:24px;height:24px;flex:none}
+.lh-drawer .lh-drawer-sub a:has(.lh-route){display:flex;align-items:center;gap:10px}
+.lh-drawer-sub .lh-route{height:30px;margin:0;padding:0 7px;gap:4px;border-radius:9px;flex:none}
+.lh-drawer-sub .lh-qb,.lh-drawer-sub .lh-xero{width:18px;height:18px}
+.lh-drawer-sub .lh-route svg{width:11px;height:11px}
 @media(prefers-reduced-motion:reduce){.lh-mega,.lh-mega[data-open]{transition:none}}
 .lh-mega-inner[hidden]{display:none}
 /* Eyebrow label, matched to the homepage's .hp-eyebrow: tinted pill with a small dot.

@@ -10,7 +10,8 @@ import { useEffect, useRef } from 'react';
 // The screen is decorative (aria-hidden); the section's own text carries the message.
 
 // The service pages' laptop sequence and timing, played exactly as there (hero-stage.js).
-const FRAMES = 48, COLS = 7, OPEN_MS = 1700;
+// Phones (max-width 760px) open faster, start sooner and settle under the copy after a short beat.
+const FRAMES = 48, COLS = 7, OPEN_MS = 1700, OPEN_MS_PHONE = 1100;
 const frameSrc = i => `/laptop/l${String(i).padStart(2, '0')}.webp`;
 const openingProgress = p => 0.85 * (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2) + 0.15 * p;
 
@@ -37,6 +38,7 @@ export default function BuiltLaptop() {
     const ctx = canvas.getContext('2d');
     const finalImg = node.querySelector('.hp-lap-final');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const phone = matchMedia('(max-width: 760px)').matches;
     const mobileQuery = matchMedia('(max-width: 860px)');
     // Desktop plays the full-size frames so the opening stays sharp at its large starting size; phones use
     // the 576px sprite sheet (still above their display size).
@@ -94,18 +96,18 @@ export default function BuiltLaptop() {
       const step = now => {
         if (!alive) return;
         t0 ??= now;
-        const p = Math.min(1, (now - t0) / OPEN_MS);
+        const p = Math.min(1, (now - t0) / (phone ? OPEN_MS_PHONE : OPEN_MS));
         if (p < 1) { draw(Math.min(FRAMES - 2, Math.round(openingProgress(p) * (FRAMES - 1)))); raf = requestAnimationFrame(step); return; }
         // Open: after a short beat the screens fade in, the ticks run, the total and banner land; only then
         // does the laptop move beside the copy.
         setPhase('open');
-        later(() => setPhase('settled'), 2000);
+        later(() => setPhase('settled'), phone ? 500 : 2000);
       };
       raf = requestAnimationFrame(step);
     };
     const check = () => {
       if (started || !ready) return;
-      if (section.getBoundingClientRect().top <= window.innerHeight * 0.2) play();
+      if (section.getBoundingClientRect().top <= window.innerHeight * (phone ? 0.45 : 0.2)) play();
     };
 
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '0px 0px 120% 0px' });

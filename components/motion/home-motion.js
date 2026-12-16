@@ -29,6 +29,11 @@ export default function HomeMotion() {
 
     let raf = 0;
     const last = new Map();
+    // Autoplay pins (data-autoplay="<media query>"): where the query matches, the run plays to its end on a timer
+    // once the section reaches the top of the screen, so one swipe is enough; scrolling further only speeds it up.
+    const AUTOPLAY_MS = 2600;
+    const autoStart = new Map();
+    const ease = t => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
@@ -52,7 +57,16 @@ export default function HomeMotion() {
         const p = mode === 'pin' ? -r.top / Math.max(1, r.height - vh)
           : mode === 'exit' ? window.scrollY / Math.max(1, r.height)
           : (vh - r.top) / (vh + r.height);
-        const v = Math.min(1, Math.max(0, p)).toFixed(4);
+        let q = p;
+        if (el.dataset.autoplay && matchMedia(el.dataset.autoplay).matches) {
+          if (!autoStart.has(el) && r.top <= vh * 0.05) { autoStart.set(el, performance.now()); el.dataset.autoplaying = ''; }
+          if (autoStart.has(el)) {
+            const t = Math.min(1, (performance.now() - autoStart.get(el)) / AUTOPLAY_MS);
+            q = Math.max(p, ease(t));
+            if (t < 1 && !raf) raf = requestAnimationFrame(update);
+          }
+        }
+        const v = Math.min(1, Math.max(0, q)).toFixed(4);
         if (last.get(el) !== v) { last.set(el, v); el.style.setProperty('--p', v); }
       }
     };

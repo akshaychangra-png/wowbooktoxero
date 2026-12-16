@@ -559,3 +559,39 @@
 }
 @media (prefers-reduced-motion:reduce){.hp-proof-head{opacity:1;filter:none;transform:translateX(-50%)}.hp-screen{position:relative;inset:auto;opacity:1;clip-path:none!important;min-height:100svh}.hp-screen-inner,.hp-fly{transform:none;opacity:1}.hp-screen blockquote{color:var(--ink);filter:none}}
 @media (max-width:480px){.hp-eyebrow{letter-spacing:.06em;padding:7px 13px 7px 10px;gap:8px}}
+
+/* Phones only (desktop and tablet unchanged) ----------------------------------
+   Route cards stay put in the hero; the four stats come first as a sideways strip; the phone sequence plays
+   on a timer after one swipe (home-motion.js data-autoplay); the comparison cards sit straight in a sideways
+   strip with icons; the laptop settles quickly. */
+.hp-stats-strip,.hp-fan-icon{display:none}
+@media (max-width:760px){
+  .hp-path a{transform:var(--tilt);opacity:1}
+
+  .hp-stats-strip{display:block;background:var(--navy-950);color:#fff;padding:26px 0 6px}
+  .hp-stats-row{margin:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:22px 18px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .hp-stats-row::-webkit-scrollbar{display:none}
+  .hp-stats-row .hp-stat{position:relative;inset:auto;flex:0 0 min(72%,280px);width:auto;opacity:1;transform:none;scroll-snap-align:start;padding:16px 18px;border-radius:20px}
+  .hp-stats-row .hp-stat strong{font-size:34px}
+  .hp-stats-row .hp-stat dt{gap:8px}
+  .hp-stats-row .hp-stat dt span{font-size:11.5px;padding:4px 10px}
+  .hp-stats-row .hp-stat dd{display:block;font-size:13px;margin-top:10px}
+  .hp-stats-row .hp-stat-icon{top:-18px;right:-4px;width:54px;height:54px}
+  .hp-sticky .hp-stats{display:none}
+
+  .hp-proof{height:200vh}
+
+  .hp-fan{flex-direction:row;justify-content:flex-start;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;
+    margin-inline:-24px;padding:10px 24px 26px;perspective:none;scrollbar-width:none;overscroll-behavior-x:contain}
+  .hp-fan::-webkit-scrollbar{display:none}
+  .hp-fan-card{flex:0 0 min(84%,340px);width:auto;padding:22px;transform:none;opacity:1;scroll-snap-align:start;box-shadow:0 24px 50px -32px rgba(11,26,68,.45)}
+  .hp-fan-card+.hp-fan-card{margin:0}
+  .hp-fan-card h3{gap:10px;font-size:20px;margin-bottom:12px}
+  .hp-fan-icon{display:block;width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(11,26,68,.2))}
+  .hp-fan-2 h3{justify-content:flex-end;min-height:91px}
+  .hp-fan-card dl div{padding:11px 0}
+  .hp-fan-card dd{font-size:16px}
+
+  .hp-lap[data-phase='settled']{transition-duration:.75s}
+  .hp-built-copy{transition:opacity .45s ease,filter .45s ease,translate .55s cubic-bezier(.22,1,.36,1)}
+}

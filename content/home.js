@@ -94,6 +94,8 @@ export const compare = {
     ['Manual Offshore', ['1-2 Weeks', 'Varies', 'Uncertain', 'No', 'No']],
     ['WOW BookSwitch', ['1-3 Business Days', '95%+ Guaranteed', 'Bank-level', 'Yes, Standard', 'Yes, Proprietary']],
   ],
+  // 3D icons for the DIY and offshore cards (shown on phones).
+  icons: ['memorised-transactions', 'payroll-history'],
 };
 
 export const builtBy = {

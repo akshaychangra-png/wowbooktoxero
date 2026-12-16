@@ -70,8 +70,18 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Phones: the four stats as a sideways strip ahead of the phone sequence (the in-stage cards are hidden there). */}
+      <section className="hp-stats-strip" aria-label={c.proof.eyebrow}>
+        <dl className="hp-stats-row">
+          {c.proof.stats.map(([n, label, text, icon], i) => <div key={label} className={'hp-stat hp-stat-' + i}>
+            <dt><img className="hp-stat-icon" src={icon} alt="" width="120" height="120" loading="lazy" decoding="async" /><strong>{n}</strong><span>{label}</span></dt>
+            <dd>{text}</dd>
+          </div>)}
+        </dl>
+      </section>
+
       {/* 2. Proof: the phone rises, side panels slide in, then the camera dives into the screen, where the testimonial waits. */}
-      <section className="hp-proof" data-track="pin" data-phone-track="pin" data-once data-rest="0.45" aria-labelledby="proof-title">
+      <section className="hp-proof" data-track="pin" data-phone-track="pin" data-once data-autoplay="(max-width: 760px)" data-rest="0.45" aria-labelledby="proof-title">
         <div className="hp-sticky">
           <div className="hp-dots" aria-hidden="true" />
           <PhoneStage variant="dive" />
@@ -150,7 +160,7 @@ export default function HomePage() {
           </div>
           <div className="hp-fan">
             {c.compare.columns.map(([name, values], i) => <article key={name} className={'hp-fan-card hp-fan-' + i} style={{ '--k': i }}>
-              <h3>{i === 2 && <img src="/logo.svg" alt="" width="92" height="30" loading="lazy" />}{name}</h3>
+              <h3>{i === 2 ? <img src="/logo.svg" alt="" width="92" height="30" loading="lazy" /> : <img className="hp-fan-icon" src={'/icons3d/' + c.compare.icons[i] + '.webp'} alt="" width="120" height="120" loading="lazy" decoding="async" />}{name}</h3>
               <dl>{c.compare.features.map((f, n) => <div key={f}><dt>{f}</dt><dd>{i === 2 && <Check />}{values[n]}</dd></div>)}</dl>
             </article>)}
           </div>

@@ -61,6 +61,7 @@ export default function MigrationPage({ c }) {
         <small className="hx-note">*Business days from {copy.turnaroundFrom} for most files. Accuracy is measured against your trial balance, balance sheet, and P&amp;L.</small>
       </HeroStage>
       <MigrationWalkthrough copy={copy.walkthrough} />
+      <Testimonials />
       <Estimate route={route} pricing={c.pricing} title={copy.pricingTitle} />
       <Compare />
       <ProcessStory steps={copy.steps} route={route} screens={copy.screens} intro={copy.processIntro} />
@@ -74,7 +75,6 @@ export default function MigrationPage({ c }) {
         </div>
       </section>
       <MigrationGuide route={route} guide={copy.guide} />
-      <Testimonials />
       <Guarantee route={route} challenge={copy.challenge} />
       <RouteGuides slugs={copy.guides} />
       <section className="faq section" id="faq" aria-labelledby="faq-title">

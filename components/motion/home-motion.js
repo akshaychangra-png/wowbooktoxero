@@ -30,11 +30,9 @@ export default function HomeMotion() {
     let raf = 0;
     const last = new Map();
     // Autoplay pins (data-autoplay="<media query>"): where the query matches, once the section reaches the top of
-    // the screen the run plays on a timer, following data-autoplay-timeline ("ms progress, ms progress, ..."), a
-    // monotone curve through those points that starts and ends at rest. Scrolling on still moves the page: progress
-    // is whichever is further along, the timer or the scroll through the (short) pin, so scrolling only speeds it
-    // up. At the end the section collapses to one screen at its end state, with the scroll moved so the stage stays
-    // exactly where it was.
+    // the screen the run plays on a timer to a resting state, following data-autoplay-timeline ("ms progress, ...",
+    // a monotone curve through those points that starts and ends at rest; the last point is the resting state).
+    // From there only scrolling moves it on, and the page always scrolls; see below.
     const auto = new Map();
     const timelines = new Map();
     const timeline = el => {
@@ -82,16 +80,16 @@ export default function HomeMotion() {
         if (el.dataset.autoplay && mode === 'pin' && matchMedia(el.dataset.autoplay).matches) {
           if (!auto.has(el) && r.top <= 0 && r.bottom > vh) { auto.set(el, performance.now()); el.dataset.autoplaying = ''; }
           if (auto.has(el)) {
+            // The timer plays up to the timeline's last point (the resting state). Past that, scrolling drives the
+            // rest of the run: after a short dead zone (so the swipe that brought the section in doesn't count),
+            // the remaining pin maps onto whatever progress is left, so scrolling early carries on smoothly from
+            // wherever the timer has got to.
             const { f, end } = timeline(el), ms = performance.now() - auto.get(el);
-            const scrolled = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
-            const v = Math.min(1, Math.max(f(ms), scrolled)).toFixed(4);
+            const dead = vh * 0.3, run = Math.max(1, r.height - vh - dead);
+            const s = Math.min(1, Math.max(0, (-r.top - dead) / run));
+            const base = f(ms), v = Math.min(1, base + s * (1 - base)).toFixed(4);
             if (last.get(el) !== v) { last.set(el, v); el.style.setProperty('--p', v); }
-            if (ms < end && scrolled < 1) { if (!raf) raf = requestAnimationFrame(update); }
-            else {
-              const top = window.scrollY + r.top;
-              el.dataset.done = '1'; delete el.dataset.autoplaying; el.style.setProperty('--p', '1'); last.set(el, '1.0000');
-              if (window.__lenis) window.__lenis.scrollTo(top, { immediate: true, force: true }); else window.scrollTo({ top, behavior: 'instant' });
-            }
+            if (ms < end && !raf) raf = requestAnimationFrame(update);
             continue;
           }
         }

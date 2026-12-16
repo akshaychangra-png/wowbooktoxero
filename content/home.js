@@ -30,10 +30,10 @@ export const trust = ['95% Accuracy Guarantee', 'AI-Validated + CPA-Reviewed', '
 export const proof = {
   eyebrow: 'TRUSTED WORLDWIDE',
   title: 'Proven QuickBooks & Xero Migration at Scale',
-  // Desktop autoplay pacing, as "ms progress" points (see home-motion.js). Each stretch gets time for what it
-  // shows: the phone rises (0-.25), stats land while the ring fills (to .38), a beat to read them (to .45),
-  // the zoom into the screen (to .60), the screen widens and the quote sharpens (to .74), the two cards land (.90).
-  timeline: '0 0, 1150 .25, 2200 .38, 3150 .45, 4200 .60, 5350 .74, 6500 .90',
+  // Desktop autoplay pacing, as "ms progress" points (see home-motion.js): the phone rises (0-.25), the stats
+  // land while the ring fills (to .38), and the ring reaches 100% with all four stats in place (.445), where it
+  // rests. Scrolling on then zooms into the screen for the testimonial.
+  timeline: '0 0, 1400 .25, 2800 .38, 4000 .445',
   lead: 'Join thousands of accounting firms using WOW BookSwitch for AI-validated QuickBooks conversion and Xero migration across client portfolios.',
   // [figure, label, line, 3D icon]. The first three are the live homepage's stats; the 95%+ card uses the live
   // site's accuracy guarantee ("We will convert it with 95%+ accuracy or give you a full refund").

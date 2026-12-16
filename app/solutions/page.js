@@ -1,6 +1,7 @@
-import SitePage, { Hero, Section, Tiles, Panel, Closing, Check } from '@/components/site/shell';
+import SitePage, { Hero, Section, Tiles, Panel, Closing } from '@/components/site/shell';
 import { pageMetadata } from '@/lib/seo';
 import { quoteUrl } from '@/lib/site';
+import CompareCards from '@/components/site/compare-cards';
 
 // Copy is word for word from wowbookswitch.com/solutions (Dec 2026).
 export const metadata = pageMetadata({
@@ -11,10 +12,10 @@ export const metadata = pageMetadata({
 
 const features = ['AI-validated data mapping', 'CPA manual review included', '3 business day turnaround', 'Flat-rate pricing with no hidden fees', 'Full historical transaction data', 'Perfectly balanced chart of accounts', 'No manual data entry'];
 const columns = [
-  ['WOW BookSwitch', ['Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes']],
-  ['Automated SaaS Converters', ['No', 'No', 'Varies', 'Tiered pricing', 'Sometimes limited', 'Error-prone', 'Yes']],
-  ['Data Extraction Tools', ['No', 'No', 'Varies', 'Hidden limits', 'Missing journals', 'Messy', 'Partial']],
-  ['Manual Data Entry', ['No', '(If you hire one)', 'Weeks', 'Hourly billing', 'Yes', 'Depends on entry', 'No']],
+  ['WOW BookSwitch', ['Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes', 'Yes'], 'verified'],
+  ['Automated SaaS Converters', ['No', 'No', 'Varies', 'Tiered pricing', 'Sometimes limited', 'Error-prone', 'Yes'], 'switch'],
+  ['Data Extraction Tools', ['No', 'No', 'Varies', 'Hidden limits', 'Missing journals', 'Messy', 'Partial'], 'attachments'],
+  ['Manual Data Entry', ['No', '(If you hire one)', 'Weeks', 'Hourly billing', 'Yes', 'Depends on entry', 'No'], 'payroll-history'],
 ];
 const problems = [
   ['Automated SaaS Converters', 'Fully automated tools are fast, but they blindly push data. If your source file has structural issues, they simply copy those issues into the new system. You\'ll spend weeks finding and fixing the imbalances.', 'concern', 'No Human Review'],
@@ -39,10 +40,7 @@ export default function SolutionsPage() {
     <section className="sp-section is-white" id="comparison-table" data-track="pass" data-rest="1">
       <div className="hp-wrap is-wide">
         <div className="hp-section-head"><span className="hp-eyebrow">Side-by-side comparison</span><h2 className="hp-blur">How WOW compares to every alternative.</h2><p>An honest look at what each solution actually does — and doesn’t do.</p></div>
-        <div className="sp-fanwrap"><div className="sp-fan4">{columns.map(([name, values], k) => <article key={name} style={{ '--k': k }}>
-          <h3>{k === 0 ? <img src="/logo.svg" alt="WOW BookSwitch" width="120" height="39" loading="lazy" /> : name}</h3>
-          <dl>{features.map((feature, n) => <div key={feature}><dt>{feature}</dt><dd>{k === 0 && <Check />}{values[n]}</dd></div>)}</dl>
-        </article>)}</div></div>
+        <div className="sp-fanwrap"><CompareCards features={features} columns={columns} /></div>
       </div>
     </section>
     <Panel title="Send us your most complex file." text="We are so confident in our process that we invite you to send us your messiest, most complex file. We will convert it with 95%+ accuracy or give you a full refund." label="Take the challenge" href={quoteUrl} icons={['custom-reports', 'concern', 'attachments']} />

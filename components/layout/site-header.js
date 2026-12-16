@@ -109,7 +109,7 @@ export default function SiteHeader() {
       <div id="lh-drawer" className="lh-drawer" hidden={!open}>
         {links.map(link => <Fragment key={link.label}>
           <a href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
-          {menus[link.label] && <div className="lh-drawer-sub" aria-label={menus[link.label].title}>{menus[link.label].items.map(([title, , href, icon]) => <a key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={() => setOpen(false)}>{icon.includes('>') && <Route route={icon} />}{title}</a>)}</div>}
+          {menus[link.label] && <div className="lh-drawer-sub" aria-label={menus[link.label].title}>{menus[link.label].items.map(([title, , href, icon]) => <a key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={() => setOpen(false)}>{icon.includes('>') ? <><Route route={icon} /><span className="lh-dr-text"><small>{title.split(' to ')[0]}</small><strong>to {title.split(' to ')[1]}</strong></span></> : title}</a>)}</div>}
         </Fragment>)}
         <a className="lh-btn lh-btn-secondary" href="https://app.wowbookswitch.com/" target="_blank" rel="noopener noreferrer">Get started</a>
       </div>

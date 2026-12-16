@@ -567,6 +567,7 @@
 .hp-fan-icon{display:none}
 @media (max-width:760px){
   .hp-path a{transform:var(--tilt);opacity:1}
+  .hp-hero-copy{transform:none;filter:none;opacity:1}
 
   .hp-proof,.hp-proof[data-done]{height:auto!important;background:radial-gradient(60% 40% at 50% 20%,#143892 0%,transparent 72%),var(--navy-950)}
   .hp-proof .hp-sticky{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column;background:none;padding:64px 0 0}

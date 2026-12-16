@@ -1,2 +1,23 @@
+# Dependencies and build output
 node_modules/
 .next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Source of the 3D phone model: the Sketchfab licence does not allow redistributing the original file.
+# The site serves the slimmed public/models/iphone-16.glb.
+assets-src/
+
+# Written by `next dev`
+AGENTS.md
+
+# OS and editor files
+.DS_Store
+*.log

@@ -1,0 +1,266 @@
+[
+ {
+  "id": "intro",
+  "num": "01",
+  "title": "Introduction",
+  "blocks": [
+   [
+    "p",
+    "WOWzer Technologies Inc. (\"WOWzer,\" \"we,\" \"us,\" or \"our\") operates the WOW BookSwitch service (\"Service\"), which provides QuickBooks Desktop to Xero conversion services. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Service."
+   ],
+   [
+    "p",
+    "This Privacy Policy applies to users in both Canada and the United States and is designed to comply with the Personal Information Protection and Electronic Documents Act (PIPEDA) in Canada and applicable US privacy laws, including the California Consumer Privacy Act (CCPA) where applicable."
+   ]
+  ],
+  "label": "Introduction"
+ },
+ {
+  "id": "collection",
+  "num": "02",
+  "title": "Information We Collect",
+  "blocks": [
+   [
+    "h3",
+    "2.1 Account Information"
+   ],
+   [
+    "p",
+    "When you register for our Service, we collect:"
+   ],
+   [
+    "ul",
+    [
+     "Full name and business name",
+     "Email address",
+     "Phone number",
+     "Business address",
+     "Payment information (processed securely through third-party payment processors)"
+    ]
+   ],
+   [
+    "h3",
+    "2.2 QuickBooks Desktop Data"
+   ],
+   [
+    "p",
+    "When you upload QuickBooks Desktop files for conversion, we process the following types of financial and business data:"
+   ],
+   [
+    "ul",
+    [
+     "Chart of accounts and account balances",
+     "Customer and vendor information (names, addresses, contact details)",
+     "Employee information",
+     "Invoices, bills, and payment records",
+     "Transaction history and journal entries",
+     "Tax codes and classifications",
+     "Bank and financial account information",
+     "Any other data contained within your QuickBooks Desktop file"
+    ]
+   ],
+   [
+    "h3",
+    "2.3 Xero Organisation Data"
+   ],
+   [
+    "p",
+    "When we connect to your Xero organisation to complete conversions, we access and process similar categories of financial data as listed above, as necessary to complete the migration and validation process."
+   ]
+  ],
+  "label": "Information We Collect"
+ },
+ {
+  "id": "use",
+  "num": "03",
+  "title": "How We Use Your Information",
+  "blocks": [
+   [
+    "p",
+    "We use the information we collect to:"
+   ],
+   [
+    "ul",
+    [
+     "Provide, operate, and maintain our conversion services",
+     "Process and complete QuickBooks Desktop to Xero migrations",
+     "Generate validation reports for your review",
+     "Communicate with you about your conversions and account",
+     "Process payments and send invoices",
+     "Provide customer support",
+     "Improve and optimize our services",
+     "Comply with legal obligations"
+    ]
+   ]
+  ],
+  "label": "How We Use Your Information"
+ },
+ {
+  "id": "sharing",
+  "num": "04",
+  "title": "Data Sharing and Disclosure",
+  "blocks": [
+   [
+    "h3",
+    "4.1 WOW Backup and Restore"
+   ],
+   [
+    "p",
+    "As part of our Service, your converted Xero organisation data is shared with WOW Backup and Restore (wowbackupandrestore.com), our affiliated backup service, to provide you with six (6) months of complimentary backup protection. WOW Backup and Restore is operated by WOWzer Technologies Inc. and is subject to the same privacy and security standards as WOW BookSwitch."
+   ],
+   [
+    "h3",
+    "4.2 Service Providers"
+   ],
+   [
+    "p",
+    "We may share your information with third-party service providers who perform services on our behalf, including:"
+   ],
+   [
+    "ul",
+    [
+     "Amazon Web Services (AWS): Cloud hosting and data storage",
+     "Payment processors: To process your payments securely",
+     "Customer support tools: To provide assistance and communication"
+    ]
+   ],
+   [
+    "h3",
+    "4.3 Legal Requirements"
+   ],
+   [
+    "p",
+    "We may disclose your information if required to do so by law or in response to valid requests by public authorities (e.g., a court or government agency)."
+   ],
+   [
+    "h3",
+    "4.4 No Sale of Personal Information"
+   ],
+   [
+    "p",
+    "We do not sell, rent, or trade your personal information to third parties for marketing purposes."
+   ]
+  ],
+  "label": "Data Sharing and Disclosure"
+ },
+ {
+  "id": "security",
+  "num": "05",
+  "title": "Data Security",
+  "blocks": [
+   [
+    "p",
+    "We implement appropriate technical and organizational security measures to protect your data, including:"
+   ],
+   [
+    "ul",
+    [
+     "Encryption of data in transit (TLS/SSL) and at rest",
+     "Secure cloud infrastructure hosted on Amazon Web Services",
+     "Access controls limiting data access to authorized personnel",
+     "Regular security assessments and monitoring",
+     "Secure authentication for dashboard access"
+    ]
+   ]
+  ],
+  "label": "Data Security"
+ },
+ {
+  "id": "retention",
+  "num": "06",
+  "title": "Data Retention",
+  "blocks": [
+   [
+    "p",
+    "We retain your QuickBooks Desktop files and conversion data for a period of ninety (90) days following completion of your conversion to allow for any necessary corrections or re-processing. After this period, source files are securely deleted from our systems."
+   ],
+   [
+    "p",
+    "Account information and transaction records may be retained longer as necessary for legal, tax, or business purposes."
+   ]
+  ],
+  "label": "Data Retention"
+ },
+ {
+  "id": "rights",
+  "num": "07",
+  "title": "Your Privacy Rights",
+  "blocks": [
+   [
+    "h3",
+    "7.1 Canadian Users (PIPEDA)"
+   ],
+   [
+    "p",
+    "Under PIPEDA, you have the right to:"
+   ],
+   [
+    "ul",
+    [
+     "Access your personal information held by us",
+     "Request correction of inaccurate information",
+     "Withdraw consent for data processing (subject to legal or contractual restrictions)",
+     "File a complaint with the Office of the Privacy Commissioner of Canada"
+    ]
+   ],
+   [
+    "h3",
+    "7.2 US Users"
+   ],
+   [
+    "p",
+    "Depending on your state of residence, you may have additional rights, including:"
+   ],
+   [
+    "ul",
+    [
+     "The right to know what personal information we collect",
+     "The right to request deletion of your personal information",
+     "The right to opt out of the sale of personal information (we do not sell personal information)",
+     "The right to non-discrimination for exercising your privacy rights"
+    ]
+   ]
+  ],
+  "label": "Your Privacy Rights"
+ },
+ {
+  "id": "transfers",
+  "num": "08",
+  "title": "International Data Transfers",
+  "blocks": [
+   [
+    "p",
+    "Your data may be stored and processed in Canada or the United States, depending on where our servers are located. By using our Service, you consent to the transfer of your information to these jurisdictions."
+   ]
+  ],
+  "label": "International Data Transfers"
+ },
+ {
+  "id": "changes",
+  "num": "09",
+  "title": "Changes to This Privacy Policy",
+  "blocks": [
+   [
+    "p",
+    "We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new Privacy Policy on our website and updating the \"Effective Date\" above. Your continued use of the Service after any changes constitutes acceptance of the updated policy."
+   ]
+  ],
+  "label": "Changes"
+ },
+ {
+  "id": "contact",
+  "num": "10",
+  "title": "Contact Us",
+  "blocks": [
+   [
+    "p",
+    "If you have questions about this Privacy Policy or wish to exercise your privacy rights, please contact us:"
+   ],
+   [
+    "address",
+    null
+   ]
+  ],
+  "label": "Contact Us"
+ }
+]

@@ -1,8 +1,8 @@
-import { route } from './quickbooks-desktop-to-xero/content';
+import { SITE, INDEXABLE } from '@/lib/seo';
 
 export default function robots() {
   return {
     rules: { userAgent: '*', allow: '/' },
-    ...(route.indexable && { sitemap: new URL('/sitemap.xml', route.url).href }),
+    ...(INDEXABLE && { sitemap: SITE + '/sitemap.xml' }),
   };
 }

@@ -81,7 +81,7 @@ const poses = {
       s,
       sx: lerp(s, wide, z2),
       bob: 1 - clamp(z1 * 3),
-      progress: clamp((p - 0.16) / 0.28),
+      progress: clamp((p - 0.16) / 0.285),
       scroll: easeInOut(clamp((p - 0.46) / 0.13)),
       sheet: easeInOut(clamp((p - 0.47) / 0.13)),
       wash: 0,

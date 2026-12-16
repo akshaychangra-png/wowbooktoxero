@@ -74,7 +74,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Proof: the phone rises, side panels slide in, then the camera dives into the screen, where the testimonial waits. */}
-      <section className="hp-proof" data-track="pin" data-phone-track="pin" data-once data-autoplay="(min-width: 761px)" data-autoplay-timeline={c.proof.timeline} data-phone-skip="(max-width: 760px)" data-rest="0.45" aria-labelledby="proof-title">
+      <section className="hp-proof" data-track="pin" data-phone-track="pin" data-once data-autoplay="(min-width: 761px)" data-autoplay-timeline={c.proof.timeline} data-autoplay-scroll={c.proof.scroll} data-phone-skip="(max-width: 760px)" data-rest="0.45" aria-labelledby="proof-title">
         <div className="hp-sticky">
           <div className="hp-dots" aria-hidden="true" />
           <PhoneStage variant="dive" />

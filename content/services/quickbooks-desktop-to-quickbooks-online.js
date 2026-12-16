@@ -109,9 +109,4 @@ export const copy = {
     ],
   },
   challenge: 'QuickBooks Desktop file',
-  chat: {
-    walkthrough: ['Want to see how the switch works?', 'The walkthrough shows how to prepare your file, transfer your data, and check the figures.', 'Watch the walkthrough'],
-    scope: ['What won’t transfer to QuickBooks Online?', 'A few items need follow-up in QuickBooks Online, such as bank feeds and payroll history. Attachments and reports do transfer.', 'See what needs follow-up'],
-    details: ['What data moves to QuickBooks Online?', 'The standard migration covers 24 data types, including contacts, transactions, and accounting reports.', 'See what transfers'],
-  },
 };

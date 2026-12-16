@@ -5,7 +5,6 @@ import Estimate from '@/components/service/estimate';
 import { MigrationWalkthrough } from '@/components/service/migration-hero';
 import HeroStage from '@/components/service/hero-stage';
 import SiteHeader from '@/components/layout/site-header';
-import BookSwitchChat from '@/components/service/book-switch-chat';
 import ScrollReveal from '@/components/motion/scroll-reveal';
 import SmoothScroll from '@/components/layout/smooth-scroll';
 import Footer from '@/components/layout/footer';
@@ -106,7 +105,6 @@ export default function MigrationPage({ c }) {
       <section className="closing"><div className="wrap section"><RevealText className="closing-title" lines={['Ready to move', 'your books to ' + route.target + '?']} /><div className="actions"><a className="btn light" href="#estimate">Get an estimate</a><a className="btn inverse" href={callUrl}>Book a call ↗</a></div><p className="closing-note">No upload needed to ask about scope or price.</p></div></section>
     </main>
     <Footer />
-    <BookSwitchChat chat={copy.chat} />
     <StructuredData route={route} faqs={faqs} pricing={c.pricing} />
     <ScrollReveal />
     <SmoothScroll />

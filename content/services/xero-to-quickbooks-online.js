@@ -110,9 +110,4 @@ export const copy = {
     ],
   },
   challenge: 'Xero file',
-  chat: {
-    walkthrough: ['Want to see how the switch works?', 'The walkthrough shows how to prepare your books, transfer your data, and check the figures.', 'Watch the walkthrough'],
-    scope: ['What won’t transfer to QuickBooks Online?', 'A few items need follow-up in QuickBooks Online, such as bank feeds and payroll history. Attachments and reports do transfer.', 'See what needs follow-up'],
-    details: ['What data moves to QuickBooks Online?', 'The standard migration covers 22 data types, including contacts, transactions, and accounting reports.', 'See what transfers'],
-  },
 };

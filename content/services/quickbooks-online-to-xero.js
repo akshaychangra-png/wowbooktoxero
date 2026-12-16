@@ -111,9 +111,4 @@ export const copy = {
     ],
   },
   challenge: 'QuickBooks Online file',
-  chat: {
-    walkthrough: ['Want to see how the switch works?', 'The walkthrough shows how to prepare your books, transfer your data, and check them in Xero.', 'Watch the walkthrough'],
-    scope: ['What won’t transfer to Xero?', 'A few items need follow-up in Xero, such as bank feeds and payroll history. Attachments and reports do transfer.', 'See what needs follow-up'],
-    details: ['What data moves to Xero?', 'The standard migration covers 20 data types, including contacts, transactions, and accounting reports.', 'See what transfers'],
-  },
 };

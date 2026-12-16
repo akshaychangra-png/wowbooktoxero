@@ -1,6 +1,7 @@
 import Script from 'next/script';
 import { preload } from 'react-dom';
 import '@/styles/globals.css';
+import TawkChat from '@/components/layout/tawk-chat';
 
 export const metadata = {
   title: 'WOW BookSwitch',
@@ -20,6 +21,7 @@ export default function Layout({ children }) {
     <body suppressHydrationWarning>
       <Script id="strip-extension-attributes" strategy="beforeInteractive">{stripExtensionAttributes}</Script>
       {children}
+      <TawkChat />
     </body>
   </html>;
 }

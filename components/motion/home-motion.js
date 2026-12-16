@@ -30,10 +30,21 @@ export default function HomeMotion() {
     let raf = 0;
     const last = new Map();
     // Autoplay pins (data-autoplay="<media query>"): where the query matches, once the section reaches the top of
-    // the screen the run plays on a timer to a resting state, following data-autoplay-timeline ("ms progress, ...",
+    // the screen the page scroll is held and the run plays on a timer to a resting state, following data-autoplay-timeline ("ms progress, ...",
     // a monotone curve through those points that starts and ends at rest; the last point is the resting state).
-    // From there only scrolling moves it on, and the page always scrolls; see below.
+    // Then the scroll is released, and from there only scrolling moves it on; see below.
     const auto = new Map();
+    // While the timer runs the page scroll is held (wheel, touch and scroll keys; Lenis stopped), then released.
+    const block = e => e.preventDefault();
+    const blockKeys = e => { if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault(); };
+    let held = false;
+    const holdScroll = on => {
+      if (held === on) return;
+      held = on;
+      const fn = on ? 'addEventListener' : 'removeEventListener';
+      window[fn]('wheel', block, { passive: false }); window[fn]('touchmove', block, { passive: false }); window[fn]('keydown', blockKeys);
+      if (window.__lenis) on ? window.__lenis.stop() : window.__lenis.start();
+    };
     const timelines = new Map();
     const timeline = el => {
       if (timelines.has(el)) return timelines.get(el);
@@ -78,7 +89,11 @@ export default function HomeMotion() {
         }
         if (el.dataset.done) continue;
         if (el.dataset.autoplay && mode === 'pin' && matchMedia(el.dataset.autoplay).matches) {
-          if (!auto.has(el) && r.top <= 0 && r.bottom > vh) { auto.set(el, performance.now()); el.dataset.autoplaying = ''; }
+          if (!auto.has(el) && r.top <= 0 && r.bottom > vh) {
+            const top = window.scrollY + r.top;
+            if (window.__lenis) window.__lenis.scrollTo(top, { immediate: true, force: true }); else window.scrollTo({ top, behavior: 'instant' });
+            auto.set(el, performance.now()); el.dataset.autoplaying = ''; holdScroll(true);
+          }
           if (auto.has(el)) {
             // The timer plays up to the timeline's last point (the resting state). Past that, scrolling drives the
             // rest of the run: after a short dead zone (so the swipe that brought the section in doesn't count),
@@ -89,7 +104,10 @@ export default function HomeMotion() {
             const s = Math.min(1, Math.max(0, (-r.top - dead) / run));
             const base = f(ms), v = Math.min(1, base + s * (1 - base)).toFixed(4);
             if (last.get(el) !== v) { last.set(el, v); el.style.setProperty('--p', v); }
-            if (ms < end && !raf) raf = requestAnimationFrame(update);
+            if (ms < end) {
+              if (window.__lenis && !window.__lenis.isStopped) window.__lenis.stop();
+              if (!raf) raf = requestAnimationFrame(update);
+            } else holdScroll(false);
             continue;
           }
         }
@@ -105,7 +123,7 @@ export default function HomeMotion() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
-      io.disconnect(); cancelAnimationFrame(raf);
+      io.disconnect(); cancelAnimationFrame(raf); holdScroll(false);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       root.classList.remove('hp-js');

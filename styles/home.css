@@ -104,6 +104,9 @@
 
 /* 2. Proof: pinned phone ---------------------------------------------------- */
 .hp-proof[data-done]{height:100svh!important}
+/* Desktop plays the run on a timer (home-motion.js data-autoplay), so the pin is only one screen of scroll long:
+   scrolling on moves the page and simply fast-forwards the run. */
+@media (min-width:761px){.hp-proof[data-autoplay]:not([data-done]){height:200vh}}
 .hp-proof{position:relative;height:560vh;background:var(--navy-950);color:#fff;
   --a:clamp(0,(var(--p,0) - .03) * 20,1);--b:clamp(0,(var(--p,0) - .19) * 7,1);--o:clamp(0,(var(--p,0) - .41) * 5.5,1);
   --ts:clamp(0,(var(--p,0) - .6) * 10,1);--z:clamp(0,(var(--p,0) - .6) * 7,1);--c:clamp(0,(var(--p,0) - .72) * 6,1)}

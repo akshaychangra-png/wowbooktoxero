@@ -500,7 +500,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sy
 .story-head .eyebrow{color:#9dcbff;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
 .story-title{font:800 clamp(64px,11vw,168px)/1.02 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.065em;margin:10px 0 14px;color:#fff}
 .story-title span{color:#3da8f5}
-.story-head p{color:#c9dcf7;font-size:clamp(15px,1.5vw,18px);max-width:46ch;margin:0 auto}
+.story-head p,.story-head .story-intro{color:#c9dcf7;font-size:clamp(15px,1.5vw,18px);max-width:46ch;margin:0 auto}
+.story-head .story-intro{font-family:inherit;font-weight:400;line-height:1.6;letter-spacing:normal}
 @media(prefers-reduced-motion:no-preference){.story-head>*{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}.story-head .story-title{transform:scale(1.18);filter:blur(14px);transition:opacity 1s ease,transform 1.3s cubic-bezier(.16,.84,.24,1),filter 1.1s ease}.story-head.is-in>*{opacity:1;transform:none;filter:none}.story-head.is-in p{transition-delay:.35s}}
 .story-viewport{width:min(var(--content-max,1320px),calc(100% - 48px));margin:clamp(28px,4vh,48px) auto 0}
 .story-track{list-style:none;margin:0;padding:0;display:flex;gap:clamp(16px,2vw,26px);will-change:transform}
@@ -807,7 +808,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sy
 .g-badge b{display:block;font:800 26px/1 "Plus Jakarta Sans",system-ui,sans-serif}
 .guarantee .walkthrough-callout{background:#fff}
 .g-challenge{display:flex;align-items:center;gap:22px;margin:clamp(40px,5vw,64px) auto 0;max-width:980px;padding:24px 28px;border-radius:26px;background:linear-gradient(120deg,#0d1b4c,#1a3297 60%,#2b4fd8);color:#fff;text-align:left;box-shadow:0 24px 50px #0d1b4c33}
-.g-challenge h3{color:#fff;font:800 clamp(20px,2.2vw,26px)/1.15 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em}
+.g-challenge h2,.g-challenge h3{color:#fff;font:800 clamp(20px,2.2vw,26px)/1.15 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em}
 .g-challenge p{color:#c9d6ff;margin-top:6px}
 .g-challenge .hx-btn{flex:none;background:#fff;color:#0d1b4c;box-shadow:none}
 .g-challenge-icon{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#ffffff1f}
@@ -1161,3 +1162,21 @@ video:is(:fullscreen, :-webkit-full-screen) {
 .sec-head .eyebrow::after{content:none}
 .sec-head .eyebrow{white-space:nowrap;font-size:13px;letter-spacing:.08em;padding:7px 13px 7px 10px;gap:8px}
 @media (max-width:480px){.eyebrow,.guide-heading .eyebrow,.story-head .eyebrow,.sec-head .eyebrow{letter-spacing:.06em;padding:7px 13px 7px 10px;gap:8px}}
+/* H1 second sentence carried over from the live pages: same headline, set smaller under the main line. */
+.hx-sub{display:block;margin-top:.3em;font-size:.38em;line-height:1.2;letter-spacing:-.03em;color:#33437a}
+/* Guides for this migration (live page section), in the style of the scope cards. */
+.route-guides{padding-block:clamp(48px,7vw,96px) 0}
+.route-guides-grid{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.route-guides-grid a{display:flex;flex-direction:column;gap:12px;height:100%;padding:24px;border-radius:24px;background:linear-gradient(154deg,#fff 65%,#e5f0ff);border:1px solid var(--line);box-shadow:0 16px 34px #10285a12;color:#0d1b4c;text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.route-guides-grid a:hover{transform:translateY(-4px);box-shadow:0 22px 44px #10285a1f}
+.route-guides-tag{align-self:flex-start;padding:5px 12px;border-radius:99px;background:#e3eeff;color:#1559f5;font-size:12.5px;font-weight:700}
+.route-guides-grid h3{font:800 19px/1.25 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.02em}
+.route-guides-grid p{color:#3d4a6b;font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.route-guides-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px;color:#5b6787}
+.route-guides-foot b{display:inline-flex;align-items:center;gap:6px;color:#1559f5}
+.route-guides svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.route-guides-more{margin-top:24px;text-align:center}
+.route-guides-more a{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#1559f5}
+.route-backup{padding-block:0 clamp(48px,7vw,96px)}
+.route-backup-card{margin-top:0}
+@media(max-width:900px){.route-guides-grid{grid-template-columns:1fr}}

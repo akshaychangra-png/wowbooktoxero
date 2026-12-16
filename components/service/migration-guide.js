@@ -21,7 +21,7 @@ export default function MigrationGuide({ route, guide }) {
   const { groups, stages, resources } = guide;
   const mark = (which, alt = '') => <BrandMark brand={route.brand[which]} alt={alt} />;
   return <><section className="wrap section migration-details" id="details">
-    <div className="guide-heading"><div><span className="eyebrow">Migration details</span><RevealText text={'See exactly what moves to ' + route.target} /><p>A breakdown of your {guide.dataWord} data, migration stages, and what to expect.</p></div><a className="btn outline" href="#migration-checklist"><Icon path={art.checklist}/> View the checklist ↓</a></div>
+    <div className="guide-heading"><div><span className="eyebrow">Migration details</span><RevealText text="Your Migration Journey" /><p>A breakdown of your {guide.dataWord} data, migration stages, and what to expect.</p></div><a className="btn outline" href="#migration-checklist"><Icon path={art.checklist}/> View the checklist ↓</a></div>
     <div className="guide-data">
       <div className="guide-data-intro"><span className="guide-total">{groups.reduce((sum, group) => sum + group.items.length, 0)}</span><h3>Supported data types</h3><div className="guide-route-art" aria-hidden="true">{mark('source')}<span>→</span>{mark('target')}</div></div>
       <div className="guide-data-grid mobile-swipe" role="region" aria-label="Supported data categories" tabIndex={0}>{groups.map((group,index) => <article key={group.name}>

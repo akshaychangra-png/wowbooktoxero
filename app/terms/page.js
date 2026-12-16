@@ -4,8 +4,8 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   path: '/terms',
-  title: 'Terms of Service | WOW BookSwitch by WOWzer Technologies',
-  description: 'Terms of Service for WOW BookSwitch: pricing, money-back and accuracy guarantees, customer duties, liability and disputes. Contact us with any questions.',
+  title: 'Terms & Conditions | WOW BookSwitch',
+  description: 'Terms and conditions for WOW BookSwitch accounting data conversion and migration services by Wowzer Technologies Inc.',
 });
 
 export default function TermsPage() {

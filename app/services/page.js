@@ -5,8 +5,8 @@ import { quoteUrl } from '@/lib/site';
 // Copy is word for word from wowbookswitch.com/services (Dec 2026).
 export const metadata = pageMetadata({
   path: '/services',
-  title: 'QuickBooks and Xero Migration Services | WOW BookSwitch',
-  description: 'QuickBooks and Xero migration services: AI-validated, CPA-reviewed conversions in 1-3 business days for a flat $399 per file. Choose your conversion path today.',
+  title: 'Migration Services | WOW BookSwitch',
+  description: 'Explore our expert accounting data migration services, including QuickBooks Desktop to Xero, with 95% accuracy guaranteed.',
 });
 
 const paths = [

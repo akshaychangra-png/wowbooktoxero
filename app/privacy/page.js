@@ -4,8 +4,8 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   path: '/privacy',
-  title: 'Privacy Policy | WOW BookSwitch by WOWzer Technologies',
-  description: 'Privacy Policy for WOW BookSwitch: what data we collect, how we use and protect it, retention, and your PIPEDA and US privacy rights. Contact us with questions.',
+  title: 'Privacy Policy | WOW BookSwitch',
+  description: 'How Wowzer Technologies Inc. collects, uses, and protects your personal information when you use WOW BookSwitch conversion services.',
 });
 
 export default function PrivacyPage() {

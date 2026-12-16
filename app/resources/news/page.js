@@ -6,8 +6,8 @@ import { PostCard } from '@/components/site/post-card';
 // Copy is word for word from wowbookswitch.com/resources/news (Dec 2026). Each item opens the full blog article.
 export const metadata = pageMetadata({
   path: '/resources/news',
-  title: 'QuickBooks Desktop News and Updates | WOW BookSwitch News',
-  description: 'QuickBooks Desktop news from WOW BookSwitch: phase-out deadlines, Intuit milestones and cloud migration benchmarks for accounting firms. Read the latest news.',
+  title: 'News & Updates | WOW BookSwitch',
+  description: 'Latest news, product updates, and announcements from WOW BookSwitch.',
 });
 
 const news = [
@@ -25,10 +25,10 @@ export default function NewsPage() {
     <Hero eyebrow="Articles & Guides" lines={['News and updates', 'from WOW BookSwitch.']} lead="Product updates, QuickBooks Desktop discontinuation coverage, and industry news for accounting firms." actions={false} floats={['bank-feeds', 'concern', 'custom-reports', 'verified']} compact />
     <Section title={`All ${news.length} articles`}>
       <div className="sp-feature sp-fly" data-reveal>
-        <PostCard post={cards[0]} k={0} tag={cards[0].tag} />
-        <div className="sp-stack">{cards.slice(1, 3).map((card, k) => <PostCard key={card.slug} post={card} k={k + 1} tag={card.tag} />)}</div>
+        <PostCard post={cards[0]} k={0} tag={cards[0].tag} heading="h2" />
+        <div className="sp-stack">{cards.slice(1, 3).map((card, k) => <PostCard key={card.slug} post={card} k={k + 1} tag={card.tag} heading="h2" />)}</div>
       </div>
-      <div className="sp-tiles sp-fly cols-3" data-reveal>{cards.slice(3).map((card, k) => <PostCard key={card.slug} post={card} k={k} tag={card.tag} />)}</div>
+      <div className="sp-tiles sp-fly cols-3" data-reveal>{cards.slice(3).map((card, k) => <PostCard key={card.slug} post={card} k={k} tag={card.tag} heading="h2" />)}</div>
       <p className="sp-note">Want more depth? Browse the full <a href="/resources/blog">migration blog</a> or compare <a href="/services">migration services</a>.</p>
     </Section>
     <Closing title="Ready to migrate?" text="Flawless accounting data migrations between QuickBooks and Xero. AI-validated, CPA-reviewed, and delivered in 3 business days." />

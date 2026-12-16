@@ -44,13 +44,13 @@ export const art = name => (['concern', 'recommendation', 'switch', 'verified'].
 export const Art3D = ({ name, className = '' }) => <img className={'sp-art ' + className} src={art(name)} alt="" width="120" height="120" loading="lazy" decoding="async" />;
 
 // Navy hero: halftone dots, floating 3D icons that drift apart as you scroll away, a blur-in title.
-export function Hero({ eyebrow, title, lines, lead, children, actions = true, floats = ['security-shield', 'secure-upload', 'reconciled-status', 'switch'], trust, compact }) {
+export function Hero({ eyebrow, title, lines, lead, children, actions = true, floats = ['security-shield', 'secure-upload', 'reconciled-status', 'switch'], trust, compact, as = 'h1' }) {
   return <section className={'sp-hero' + (compact ? ' is-compact' : '')} data-track="exit" data-rest="0">
     <div className="hp-dots" aria-hidden="true" />
     {floats.map((name, i) => <img key={name} className={'sp-hero-float sp-hero-float-' + i} src={art(name)} alt="" aria-hidden="true" width="120" height="120" />)}
     <div className="sp-hero-copy">
       {eyebrow && <span className="hp-eyebrow sp-eyebrow-light">{eyebrow}</span>}
-      <Blur as="h1" text={title} lines={lines} />
+      <Blur as={as} text={title} lines={lines} />
       {lead && <p className="hp-rise" data-reveal>{lead}</p>}
       {children}
       {actions && <div className="sp-actions hp-rise" data-reveal>
@@ -63,13 +63,13 @@ export function Hero({ eyebrow, title, lines, lead, children, actions = true, fl
 }
 
 // A section with the homepage's centred head. tone: ice (default), white, or dark (navy stage).
-export function Section({ eyebrow, title, lines, intro, children, tone = 'ice', id, wide }) {
+export function Section({ eyebrow, title, lines, intro, children, tone = 'ice', id, wide, as }) {
   return <section className={'sp-section is-' + tone} id={id}>
     {tone === 'dark' && <div className="hp-dots" aria-hidden="true" />}
     <div className={'hp-wrap' + (wide ? ' is-wide' : '')}>
       {(eyebrow || title) && <div className="hp-section-head">
         {eyebrow && <span className={'hp-eyebrow' + (tone === 'dark' ? ' sp-eyebrow-light' : '')}>{eyebrow}</span>}
-        {title && <Blur text={title} lines={lines} />}
+        {title && <Blur as={as} text={title} lines={lines} />}
         {intro && <p className="hp-rise" data-reveal>{intro}</p>}
       </div>}
       {children}

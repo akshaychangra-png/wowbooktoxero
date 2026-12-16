@@ -5,8 +5,8 @@ import { quoteUrl } from '@/lib/site';
 // Copy is word for word from wowbookswitch.com/solutions (Dec 2026).
 export const metadata = pageMetadata({
   path: '/solutions',
-  title: 'Accounting Migration Solutions Compared | WOW BookSwitch',
-  description: 'Compare accounting migration solutions: WOW BookSwitch vs SaaS converters, extraction tools and manual entry. See why CPA review wins. Get a quote today.',
+  title: 'Solutions | WOW BookSwitch',
+  description: 'Compare migration paths and find the right solution for your accounting software conversion needs.',
 });
 
 const features = ['AI-validated data mapping', 'CPA manual review included', '3 business day turnaround', 'Flat-rate pricing with no hidden fees', 'Full historical transaction data', 'Perfectly balanced chart of accounts', 'No manual data entry'];

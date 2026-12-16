@@ -7,8 +7,8 @@ import { PostCard } from '@/components/site/post-card';
 // Every article is in the page source, grouped by migration route; the chips jump to each group.
 export const metadata = pageMetadata({
   path: '/resources/blog',
-  title: 'QuickBooks to Xero Migration Blog | WOW BookSwitch Guides',
-  description: 'The QuickBooks to Xero migration blog: practical guides on conversions, compliance and cutover checks across QuickBooks and Xero. Read the latest articles.',
+  title: 'Blog | WOW BookSwitch',
+  description: 'Expert insights on accounting data migration, QuickBooks and Xero best practices, compliance guides, and industry news.',
 });
 
 export default function BlogPage() {
@@ -30,7 +30,7 @@ export default function BlogPage() {
         </div>
         {categories.map(([name, id]) => <section key={id} id={id} className="sp-cat" aria-labelledby={id + '-title'}>
           <div className="sp-cat-head"><h2 id={id + '-title'}>{name}</h2></div>
-          <div className="sp-tiles sp-fly cols-3" data-reveal>{posts.filter(post => post.category === name).map((post, k) => <PostCard key={post.slug} post={post} k={k} />)}</div>
+          <div className="sp-tiles sp-fly cols-3" data-reveal>{posts.filter(post => post.category === name).map((post, k) => <PostCard key={post.slug} post={post} k={k} heading="h2" />)}</div>
         </section>)}
       </div>
     </section>

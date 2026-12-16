@@ -60,7 +60,7 @@ function QuoteForm({ route, files, years, total }) {
   </form>;
 }
 
-export default function Estimate({ route, pricing }) {
+export default function Estimate({ route, pricing, title = ['Know your cost', 'before you move.'] }) {
   const maxPrior = pricing.maxTotalYears - 1;
   const [files, setFiles] = useState('1');
   const [years, setYears] = useState(String(pricing.includedPriorYears));
@@ -74,7 +74,7 @@ export default function Estimate({ route, pricing }) {
   return <section className="estimate wrap" id="estimate">
     <div className="pricing-overview">
       <span className="eyebrow">Migration pricing</span>
-      <RevealText lines={['Know your cost', 'before you move.']} />
+      <RevealText lines={title} />
       <div className="base-price"><strong>{usd.format(pricing.basePerFile)}</strong><span>USD per company file</span></div>
       <ul className="pricing-inclusions">
         <li>AI data validation and CPA review</li>

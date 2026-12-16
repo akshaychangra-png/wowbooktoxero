@@ -15,8 +15,8 @@ export function routeMetadata({ route, copy }) {
     title: { absolute: copy.meta.title },
     description: copy.meta.description,
     alternates: { canonical: route.url },
-    openGraph: { type: 'website', url: route.url, siteName: 'WOW BookSwitch', locale: 'en_US', title: copy.meta.title, description: copy.meta.social, images: [image] },
-    twitter: { card: 'summary_large_image', title: copy.meta.title, description: copy.meta.social, images: [image.url] },
+    openGraph: { type: 'website', url: route.url, siteName: 'WOW BookSwitch', locale: 'en_US', title: copy.meta.title, description: copy.meta.description, images: [image] },
+    twitter: { card: 'summary_large_image', title: copy.meta.title, description: copy.meta.description, images: [image.url] },
     robots: route.indexable ? { index: true, follow: true } : { index: false, follow: false },
   };
 }

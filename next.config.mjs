@@ -7,7 +7,7 @@ export default {
     // Live wowbookswitch.com redirects, kept so old links and rankings carry over (checked Dec 2026).
     const team = { mark: 'mark-kennedy', vincenzo: 'vincenzo-schembri', amit: 'amit-gupta', jeff: 'jeff-felsinger', deepak: 'deepak-vinayak', akshay: 'akshay-srivastava', akshat: 'akshat-gurani', prakash: 'prakash-chandra' };
     return [
-      { source: '/quickbooks-desktop-to-xero/plan', destination: '/get-quote', permanent: false },
+      { source: '/quickbooks-desktop-to-xero/plan', destination: '/get-quote', permanent: true },
       { source: '/blog', destination: '/resources/blog', permanent: true },
       { source: '/blog/:slug', destination: '/resources/blog/:slug', permanent: true },
       { source: '/news', destination: '/resources/news', permanent: true },

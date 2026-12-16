@@ -34,27 +34,31 @@ export const security = [
 ];
 
 export const faqs = [
-  ['How long does a QuickBooks Online to Xero migration take?', 'Most conversions complete in 1 to 3 business days once your QuickBooks Online company is connected. File size and complexity affect timing, and multiple files run in parallel.'],
+  // Questions and answers 1-10 are word for word from the live page (Dec 2026); the rest are additions.
+  ['How long does a QuickBooks Online to Xero migration take?', 'Most conversions complete in 1 to 3 business days from upload. File size and complexity affect timing. Multiple files run in parallel — there is no queue.'],
+  ['Will my historical data transfer to Xero?', 'Yes. The standard $399 conversion includes the current fiscal year plus three prior years of historical data. Additional years are available at $100 per year, up to 10 years total.'],
+  ['What exactly gets migrated from QuickBooks Online?', 'We migrate 20 data types including your Chart of Accounts, Customers & Vendors, Item/Product List, Sales Tax Rates, Invoices, Bills, Credit Notes, Estimates/Quotes, Purchase Orders, Spend/Receive Money, Payments, Transfers, Manual Journals, Inventory Journals, Classes, and more. Items that do not transfer include bank feeds, payroll history, attachments, memorised transactions, reconciled status, and custom reports.'],
+  ['Is my data safe during the migration?', 'Data is securely processed in AWS regions. It is encrypted in transit (TLS 1.3) and at rest (AES-256), and heavily protected.'],
+  ['What if the conversion is not accurate?', 'Every conversion is backed by a 95% accuracy guarantee. If we miss the threshold, the conversion is refunded in full. Accuracy is measured against three reports: trial balance, balance sheet, and P&L.'],
+  ['Can I keep working in QuickBooks Online during migration?', 'No. Once submitted, new transactions should be recorded in Xero going forward. We recommend batching files for accounting firms with multiple clients to minimise downtime.'],
+  ['Do classes and locations transfer to Xero?', 'Yes. Classes and location tracking are fully mapped and preserved during the conversion. Xero supports both features natively.'],
+  ['What is the difference between DIY migration tools and WOW BookSwitch?', 'Free DIY tools run automated scripts with no validation. WOW BookSwitch combines AI validation (matching trial balance, balance sheet, and P&L) with a trained accountant who reviews the output and applies correcting entries before delivery.'],
+  ['Will my multi-currency transactions migrate correctly?', 'Yes. Multi-currency transactions, exchange rates, and foreign-currency balances are fully supported. Our AI validates each currency against the original trial balance to ensure nothing is lost in translation.'],
+  ['Is there a volume discount for firms with many files?', 'Yes. Orders of 30+ files receive a 15% discount. For portfolios of 100+ files, contact us for a volume agreement with confirmed pricing within two business hours.'],
   ['How much accounting history is included?', 'The standard $399 conversion includes the current fiscal year plus three prior years. Additional years are $100 per year, per file, up to 10 years in total.'],
-  ['What gets migrated from QuickBooks Online?', '20 data types, including your chart of accounts, customers and vendors, items, sales tax rates, invoices, bills, credit notes, estimates and quotes, purchase orders, spend and receive money, payments, transfers, manual journals, inventory journals, and classes.'],
   ['What doesn’t transfer to Xero?', 'Bank feeds, payroll history, recurring transactions, and reconciled status. Each needs a follow-up step in Xero, which the checklist on this page covers. Transaction attachments and your reports do transfer.'],
-  ['How do you get my QuickBooks Online data?', 'You connect QuickBooks Online to the portal through Intuit’s secure OAuth and choose the company to migrate, then invite support@wowzer.tech as a Standard user or Admin. Once extraction is complete you can disconnect the app and remove our access.'],
-  ['Is my data safe during the migration?', 'Data is processed in AWS and encrypted in transit (TLS 1.3) and at rest (AES-256). The QuickBooks connection uses OAuth, so your password is never stored.'],
-  ['What if the conversion is not accurate?', 'Every conversion is backed by a 95% accuracy guarantee. If the conversion misses that threshold, it is refunded in full. Accuracy is measured against three reports: trial balance, balance sheet, and profit and loss.'],
-  ['Can I keep working in QuickBooks Online during migration?', 'No. Lock the period before you connect. Transactions entered in QuickBooks Online after submission are not carried over, so record new activity in Xero once your books are handed over.'],
-  // REVIEW: the live FAQ says "Classes and location tracking are fully mapped and preserved. Xero supports both
-  // features natively." Xero has tracking categories rather than classes, so confirm the mapping wording.
-  ['Do classes, locations, and multi-currency transactions transfer?', 'Yes. Classes and locations are mapped to Xero tracking categories. Multi-currency transactions, exchange rates, and foreign-currency balances are validated against your original trial balance.'],
-  ['Is there a volume discount for accounting firms?', 'Orders of 30 or more files receive a 15% discount. For portfolios of 100 or more files, contact the team for a volume agreement.'],
 ];
 
 export const copy = {
   meta: {
     title: 'QuickBooks Online to Xero Migration | WOW BookSwitch',
-    description: 'QuickBooks Online to Xero migration from $399 per file: AI-validated, CPA-reviewed, a 95% accuracy guarantee and 1–3 business day turnaround. Get a quote now.',
-    social: 'See what transfers, plan your cutover, and estimate your QuickBooks Online to Xero migration.',
+    description: 'Convert QuickBooks Online to Xero in 1-3 business days. AI-validated, CPA-reviewed migration. $399 per file. 95% accuracy guarantee.',
   },
-  heroTitle: [[['QuickBooks', 'qb'], [' Online']], [['to '], ['Xero', 'em-xero'], [' Migration']]],
+  // H1 wording matches the live page (Dec 2026).
+  heroTitle: [[['QuickBooks', 'qb'], [' Online']], [['to '], ['Xero', 'em-xero'], [' Migration.']]],
+  pricingTitle: ['One flat rate.', 'Cloud to Cloud.'],
+  // The three guides the live page lists under "Guides for this migration" (Dec 2026).
+  guides: ['how-to-migrate-from-quickbooks-online-to-xero-step-by-step', 'quickbooks-online-to-xero-conversion-what-transfers-and-what-doesnt', 'free-vs-paid-quickbooks-to-xero-migration-what-you-get-and-what-you-risk'],
   turnaroundFrom: 'connection',
   walkthrough: {
     title: 'See how your books move to Xero',
@@ -67,7 +71,8 @@ export const copy = {
     map: 'Map your data to Xero',
     review: 'An accountant reviews discrepancies before your books move to Xero.',
   },
-  processIntro: 'Four steps from your QuickBooks Online company to balanced books in Xero.',
+  // Section heading word for word from the live page (Dec 2026).
+  processIntro: 'Four Steps to a Perfect QuickBooks Online to Xero Migration',
   steps: [
     { title: 'Prepare your books', lead: 'Clean books migrate cleanly.', body: 'Reconcile bank and card accounts, clear duplicates, save your core reports, and lock the period in QuickBooks Online.', ui: 'prepare' },
     { title: 'Connect and map', lead: 'Secure connection, mapped by AI.', body: 'Connect QuickBooks Online through secure OAuth and choose your company. Accounts, classes, and tax rates are mapped to Xero.', ui: 'upload' },

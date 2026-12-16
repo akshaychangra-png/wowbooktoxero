@@ -14,6 +14,7 @@ import ProcessStory from '@/components/service/process-story';
 import Testimonials from '@/components/service/testimonials';
 import Guarantee from '@/components/service/guarantee';
 import Compare from '@/components/service/compare';
+import { RouteGuides, BackupBand } from '@/components/service/route-guides';
 import { RevealText } from '@/components/motion/reveal';
 import { BrandMark } from '@/components/layout/brand';
 import { quoteUrl, callUrl, phone } from '@/lib/site';
@@ -30,11 +31,11 @@ const securityIconPaths = {
 };
 
 // Title segments: [text, tone]. Tones: qb / xero colour a word, em-qb / em-xero underline the destination.
-function Title({ lines }) {
+function Title({ lines, sub }) {
   return <h1 className="hx-title">{lines.map((line, index) => <Fragment key={index}>{index > 0 && ' '}<span className="hx-line">{line.map(([text, tone], n) =>
     !tone ? <Fragment key={n}>{text}</Fragment>
       : tone.startsWith('em-') ? <em key={n} className={'is-' + tone.slice(3)}>{text}</em>
-      : <span key={n} className={tone === 'qb' ? 'hx-qb-word' : 'hx-xero-name'}>{text}</span>)}</span></Fragment>)}</h1>;
+      : <span key={n} className={tone === 'qb' ? 'hx-qb-word' : 'hx-xero-name'}>{text}</span>)}</span></Fragment>)}{sub && <> <span className="hx-sub">{sub}</span></>}</h1>;
 }
 
 export default function MigrationPage({ c }) {
@@ -46,7 +47,7 @@ export default function MigrationPage({ c }) {
       <HeroStage route={route}>
         <nav className="hx-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li><span aria-current="page">{route.source} to {route.target}</span></li></ol></nav>
         <div className="hx-route"><BrandMark brand={brand.source} qbClass="hx-route-qb" xeroClass="hx-route-xero" /><b>{route.source}</b><svg className="hx-route-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" /></svg><BrandMark brand={brand.target} qbClass="hx-route-qb" xeroClass="hx-route-xero" /><b>{route.target}</b></div>
-        <Title lines={copy.heroTitle} />
+        <Title lines={copy.heroTitle} sub={copy.heroSub} />
         <p className="hx-lead">A <span className="hx-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10.5V8a5 5 0 0 1 10 0v2.5M5.5 10.5h13v10h-13zM12 14.5v2.5" /></svg>secure migration</span> from {route.source} to {route.target}, done for you. Encrypted end to end, AI-validated and CPA-reviewed.</p>
         <div className="hx-actions">
           <a className="hx-btn hx-btn-primary" href={quoteUrl}>Get a quote<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
@@ -60,11 +61,11 @@ export default function MigrationPage({ c }) {
         <small className="hx-note">*Business days from {copy.turnaroundFrom} for most files. Accuracy is measured against your trial balance, balance sheet, and P&amp;L.</small>
       </HeroStage>
       <MigrationWalkthrough copy={copy.walkthrough} />
-      <Estimate route={route} pricing={c.pricing} />
+      <Estimate route={route} pricing={c.pricing} title={copy.pricingTitle} />
       <Compare />
       <ProcessStory steps={copy.steps} route={route} screens={copy.screens} intro={copy.processIntro} />
       <section className="wrap section scope-limits" id="scope">
-        <div className="scope-head"><span className="eyebrow">Scope limits</span><RevealText text="What doesn’t transfer" /><p>Your transactions, attachments, and reports move across. These {['no', 'one', 'two', 'three', 'four', 'five', 'six'][exclusions.length] ?? exclusions.length} items need a follow-up step in {route.target}, so you can plan for them before cutover.</p></div>
+        <div className="scope-head"><span className="eyebrow">Scope limits</span><RevealText text="What Doesn’t Transfer" /><p>Your transactions, attachments, and reports move across. These {['no', 'one', 'two', 'three', 'four', 'five', 'six'][exclusions.length] ?? exclusions.length} items need a follow-up step in {route.target}, so you can plan for them before cutover.</p></div>
         <ol className="exclusion-grid mobile-swipe" role="region" aria-label="Data that does not transfer" tabIndex={0}>{exclusions.map(([title, text, icon], index) => <li key={title} className={'ex-tone-' + (index % 6)}><span className="ex-icon ex-icon-3d"><img src={'/icons3d/' + icon + '.webp'} alt="" width="120" height="120" loading="lazy" decoding="async" /></span><span className="ex-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
         <div className="security-panel" id="security">
           <div className="sec-head"><span className="eyebrow">{copy.securityEyebrow}</span><h3>{copy.securityTitle} stay <em>protected</em></h3></div>
@@ -75,11 +76,12 @@ export default function MigrationPage({ c }) {
       <MigrationGuide route={route} guide={copy.guide} />
       <Testimonials />
       <Guarantee route={route} challenge={copy.challenge} />
+      <RouteGuides slugs={copy.guides} />
       <section className="faq section" id="faq" aria-labelledby="faq-title">
         <div className="wrap faq-layout">
           <div className="faq-intro">
             <span className="eyebrow">FAQ</span>
-            <RevealText id="faq-title" text="Common questions" />
+            <RevealText id="faq-title" text="Frequently Asked Questions" />
             <p>What to expect when you move your {route.source} books to {route.target}.</p>
             <div className="faq-contact">
               <span className="faq-contact-icon" aria-hidden="true">
@@ -100,6 +102,7 @@ export default function MigrationPage({ c }) {
           </div>
         </div>
       </section>
+      <BackupBand />
       <section className="closing"><div className="wrap section"><RevealText className="closing-title" lines={['Ready to move', 'your books to ' + route.target + '?']} /><div className="actions"><a className="btn light" href="#estimate">Get an estimate</a><a className="btn inverse" href={callUrl}>Book a call ↗</a></div><p className="closing-note">No upload needed to ask about scope or price.</p></div></section>
     </main>
     <Footer />

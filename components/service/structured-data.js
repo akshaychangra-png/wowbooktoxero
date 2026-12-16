@@ -1,13 +1,19 @@
+import { organization } from '@/lib/seo';
+
+// Organization, Service and FAQPage match the live page's JSON-LD (Dec 2026); BreadcrumbList is an addition.
 export default function StructuredData({ route, faqs, pricing }) {
   const data = [
+    { '@context': 'https://schema.org', ...organization },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: `${route.source} to ${route.target} migration`,
       serviceType: 'Accounting data migration',
+      name: `Convert ${route.source} to ${route.target}`,
+      description: 'AI-validated, CPA-reviewed migration completed in 1-3 business days.',
       url: route.url,
       provider: { '@type': 'Organization', name: 'WOW BookSwitch', url: 'https://wowbookswitch.com' },
-      offers: { '@type': 'Offer', price: String(pricing.basePerFile), priceCurrency: 'USD', description: 'Per company file, including the current fiscal year and three prior years.' },
+      areaServed: ['CA', 'US', 'AU'],
+      offers: { '@type': 'Offer', price: String(pricing.basePerFile), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: route.url, description: 'Per company file, including the current fiscal year and three prior years.' },
     },
     {
       '@context': 'https://schema.org',

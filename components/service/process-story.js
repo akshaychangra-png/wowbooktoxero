@@ -85,8 +85,8 @@ export default function ProcessStory({ steps, route, screens, intro }) {
     <div className="story-stage">
       <div ref={headRef} className={'story-head wrap' + (headIn ? ' is-in' : '')}>
         <span className="eyebrow">The migration process</span>
-        <h2 id="process-title" className="story-title">Migrate<span aria-hidden="true">.</span></h2>
-        <p>{intro}</p>
+        <p className="story-title" aria-hidden="true">Migrate<span>.</span></p>
+        <h2 id="process-title" className="story-intro">{intro}</h2>
       </div>
       <div className="story-viewport">
         <ol ref={node => { track.current = node; rowRef.current = node; }} className={'story-track' + (rowIn ? ' is-in' : '')}>

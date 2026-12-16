@@ -4,16 +4,16 @@
 const live = 'https://wowbookswitch.com';
 
 export const meta = {
+  // Title, description and social tags match the live homepage word for word (Dec 2026), for SEO parity at cutover.
   title: 'QuickBooks Migration & Xero Migration | WOW BookSwitch',
-  // SEO checklist: title 50-60 characters with the keyword first; description 150-160 characters ending in a call to action.
-  description: 'QuickBooks migration and Xero migration, done for you: AI-validated, CPA-reviewed conversions with 95%+ accuracy in 1-3 business days. Get your free quote.',
-  ogTitle: 'QuickBooks & Xero Migration Made Easy | WOW BookSwitch',
-  ogDescription: 'AI-validated, CPA-reviewed QuickBooks and Xero migrations with 95%+ accuracy in 1-3 business days. Flat $399 per file.',
+  description: 'AI-validated accounting software migration for QuickBooks Online migration, QuickBooks conversion, and Xero migration. $399 flat in 1-3 business days.',
+  ogTitle: 'QuickBooks Migration & Xero Migration | WOW BookSwitch',
+  ogDescription: 'AI-validated accounting software migration for QuickBooks Online migration, QuickBooks conversion, and Xero migration. $399 flat in 1-3 business days.',
 };
 
 export const hero = {
-  // One H1 with the primary keyword, different from the title tag (SEO checklist).
-  title: 'QuickBooks & Xero migration made easy.',
+  // H1 word for word from the live homepage (Dec 2026).
+  title: 'Accounting software migration made easy.',
   lead: 'Choose your QuickBooks migration, QuickBooks Online migration, or Xero migration path below. Our AI validation and CPA-reviewed QuickBooks conversion guarantees 95%+ accuracy in 1-3 business days.',
 };
 

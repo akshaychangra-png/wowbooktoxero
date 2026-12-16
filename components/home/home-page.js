@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { organization } from '@/lib/seo';
 import SiteHeader from '@/components/layout/site-header';
 import SmoothScroll from '@/components/layout/smooth-scroll';
 import Footer from '@/components/layout/footer';
@@ -27,15 +28,12 @@ const Logo = ({ brand }) => brand === 'qb'
   ? <span className="hp-qb"><img src="/quickbooks-brand.svg" alt="" width="777" height="205" /></span>
   : <img className="hp-xero" src="/xero-brand.svg" alt="" width="62" height="62" />;
 
-// Organization, WebSite and FAQPage structured data for the homepage (JSON-LD).
+// Organization (with ContactPoint), WebSite and FAQPage structured data, matching the live homepage (Dec 2026).
 function HomeSchema() {
   const site = 'https://wowbookswitch.com/';
   const data = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Organization', '@id': site + '#org', name: 'WOW BookSwitch', legalName: 'WOWzer Technologies Inc.', url: site, logo: site + 'logo.svg',
-      telephone: '+1-866-252-2604', email: c.footer.email,
-      address: { '@type': 'PostalAddress', streetAddress: '45 – 15898 27 Avenue', addressLocality: 'Surrey', addressRegion: 'BC', postalCode: 'V3Z 0T2', addressCountry: 'CA' },
-      sameAs: c.footer.social.map(([, h]) => h) },
-    { '@type': 'WebSite', '@id': site + '#website', url: site, name: 'WOW BookSwitch', publisher: { '@id': site + '#org' } },
+    { ...organization, '@id': site + '#org' },
+    { '@type': 'WebSite', '@id': site + '#website', url: site, name: 'WOW BookSwitch', description: 'AI-validated, CPA-reviewed accounting software migration, QuickBooks conversion, and Xero migration services.', publisher: { '@id': site + '#org' } },
     { '@type': 'FAQPage', '@id': site + '#faq', mainEntity: c.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ] };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;

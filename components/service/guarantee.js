@@ -81,7 +81,7 @@ export default function Guarantee({ route, challenge }) {
     </div>
     <div className="g-challenge">
       <span className="g-challenge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 8 12 13l9.5-5zM2.5 12.5 12 17.5l9.5-5M2.5 16.5 12 21.5l9.5-5" /></svg></span>
-      <div><h3>Send us your most complex file.</h3><p>We invite your messiest {challenge}. We’ll convert it to {route.target} with 95%+ accuracy or give you a full refund.</p></div>
+      <div><h2>Send us your most complex file.</h2><p>We invite your messiest {challenge}. We’ll convert it to {route.target} with 95%+ accuracy or give you a full refund.</p></div>
       <a className="hx-btn hx-btn-primary" href={quoteUrl}>Get started now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" /></svg></a>
     </div>
   </div></section>;

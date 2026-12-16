@@ -29,13 +29,14 @@ export default async function BlogPostPage({ params }) {
   const post = findPost((await params).slug);
   if (!post) notFound();
   const url = SITE + '/resources/blog/' + post.slug;
-  const related = posts.filter(other => other.category === post.category && other.slug !== post.slug).slice(0, 3);
+  // "More Articles" lists the three latest articles, as the live blog does (Dec 2026), so internal links carry over.
+  const related = posts.filter(other => other.slug !== post.slug).slice(0, 3);
   const service = servicePathFor(post.category);
   return <SitePage crumbs={[['Home', '/'], ['Blog', '/resources/blog'], [post.title, '/resources/blog/' + post.slug]]} schema={[
     {
-      '@type': 'BlogPosting', headline: post.title, description: post.description, image: post.image, url, mainEntityOfPage: url,
+      '@type': 'Article', headline: post.title, description: post.description, image: post.image, url, mainEntityOfPage: url,
       datePublished: post.published, dateModified: post.updated ?? post.published,
-      author: { '@type': 'Organization', name: 'WOW BookSwitch Team', url: SITE + '/about' },
+      author: { '@type': 'Person', name: 'WOW BookSwitch Team', url: SITE + '/about' },
       ...(post.reviewer && { reviewedBy: { '@type': 'Person', name: post.reviewer.replace(/, CPA$/, ''), jobTitle: 'CPA' } }),
       publisher: { '@type': 'Organization', name: 'WOWzer Technologies Inc.', logo: { '@type': 'ImageObject', url: SITE + '/wow-logo-dark.svg' } },
     },

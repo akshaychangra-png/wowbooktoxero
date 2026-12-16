@@ -6,8 +6,8 @@ import { PostCard } from '@/components/site/post-card';
 // Copy is word for word from wowbookswitch.com/resources (Dec 2026).
 export const metadata = pageMetadata({
   path: '/resources',
-  title: 'Migration Resources and Guides | WOW BookSwitch Hub',
-  description: 'Migration resources from WOW BookSwitch: CPA-backed guides, company news, solution comparisons and expert support for QuickBooks and Xero moves. Explore now.',
+  title: 'Resources Hub | WOW BookSwitch',
+  description: 'Everything you need to successfully navigate your accounting software migration, backed by our CPA experts.',
 });
 
 const hub = [

@@ -32,26 +32,33 @@ export const exclusions = [
 export const security = uploadSecurity;
 
 export const faqs = [
-  ['How long does a QuickBooks Desktop to QuickBooks Online migration take?', 'Most conversions complete in 1 to 3 business days from upload. File size and complexity affect timing, and multiple files run in parallel.'],
+  // Questions and answers 1-10 are word for word from the live page (Dec 2026); the rest are additions.
+  ['How long does a QuickBooks Desktop to QuickBooks Online migration take?', 'Most conversions complete in 1 to 3 business days from upload. File size and complexity affect timing. Multiple files run in parallel — there is no queue.'],
+  ['Will my historical data transfer to QuickBooks Online?', 'Yes. The standard $399 conversion includes the current fiscal year plus three prior years of historical data. Additional years are available at $100 per year, up to 10 years total.'],
+  ['What exactly gets migrated from QuickBooks Desktop?', 'We migrate 24 data types including your Chart of Accounts, Customers, Vendors, Employees, Invoices, Bills, Bill Payments, Sales Receipts, Estimates, Purchase Orders, Journal Entries, Checks, Credit Memos, Vendor Credits, Classes, and more. Items that do not transfer include bank feeds, payroll history, attachments, memorised transactions, reconciled status, and custom reports.'],
+  ['Is my data safe during the migration?', 'Data is securely processed in AWS regions. It is encrypted in transit (TLS 1.3) and at rest (AES-256), and heavily protected.'],
+  ['What if the conversion is not accurate?', 'Every conversion is backed by a 95% accuracy guarantee. If we miss the threshold, the conversion is refunded in full. Accuracy is measured against three reports: trial balance, balance sheet, and P&L.'],
+  ['Can I keep working in QuickBooks Desktop during migration?', 'No. Once submitted, new transactions should be recorded in QuickBooks Online going forward. We recommend batching files for accounting firms with multiple clients to minimise downtime.'],
+  ['Do classes and locations transfer to QuickBooks Online?', 'Yes. Classes and location tracking are fully mapped and preserved during the conversion. QuickBooks Online Advanced supports both features natively.'],
+  ['What is the difference between DIY migration tools and WOW BookSwitch?', 'Free DIY tools run automated scripts with no validation. WOW BookSwitch combines AI validation (matching trial balance, balance sheet, and P&L) with a trained accountant who reviews the output and applies correcting entries before delivery.'],
+  ['Will my multi-currency transactions migrate correctly?', 'Yes. Multi-currency transactions, exchange rates, and foreign-currency balances are fully supported. Our AI validates each currency against the original trial balance to ensure nothing is lost in translation.'],
+  ['Is there a volume discount for firms with many files?', 'Yes. Orders of 30+ files receive a 15% discount. For portfolios of 100+ files, contact us for a volume agreement with confirmed pricing within two business hours.'],
   ['How much accounting history is included?', 'The standard $399 conversion includes the current fiscal year plus three prior years. Additional years are $100 per year, per file, up to 10 years in total.'],
-  ['What gets migrated from QuickBooks Desktop?', '24 data types, including your chart of accounts, customers, vendors, employees, invoices, bills, bill payments, sales receipts, estimates, purchase orders, journal entries, checks, credit memos, vendor credits, and classes.'],
   ['What doesn’t transfer to QuickBooks Online?', 'Bank feeds, payroll history, memorised transactions, and reconciled status. Each needs a follow-up step in QuickBooks Online, which the checklist on this page covers. Transaction attachments and your reports do transfer.'],
   ['Do I need to upload a file to ask about pricing?', 'No. Use the estimator on this page, request a formal quote, or book a call to discuss scope before you share any file.'],
-  ['Is my data safe during the migration?', 'Data is processed in AWS and encrypted in transit (TLS 1.3) and at rest (AES-256). Your QuickBooks admin credentials are permanently deleted after extraction.'],
-  ['What if the conversion is not accurate?', 'Every conversion is backed by a 95% accuracy guarantee. If the conversion misses that threshold, it is refunded in full. Accuracy is measured against three reports: trial balance, balance sheet, and profit and loss.'],
-  ['Can I keep working in QuickBooks Desktop during migration?', 'No. Lock the period before you upload. Transactions entered in the Desktop file after submission are not carried over, so record new activity in QuickBooks Online once your books are handed over.'],
-  // REVIEW: the live FAQ says "QuickBooks Online Advanced supports both features natively".
-  ['Do classes, locations, and multi-currency transactions transfer?', 'Yes. Classes and location tracking are mapped and preserved, so turn them on in your QuickBooks Online company. Multi-currency transactions, exchange rates, and foreign-currency balances are validated against your original trial balance.'],
-  ['Is there a volume discount for accounting firms?', 'Orders of 30 or more files receive a 15% discount. For portfolios of 100 or more files, contact the team for a volume agreement.'],
 ];
 
 export const copy = {
   meta: {
     title: 'QuickBooks Desktop to Online Migration | WOW BookSwitch',
-    description: 'QuickBooks Desktop to QuickBooks Online migration from $399 per file: AI-validated, CPA-reviewed, 95% accuracy guarantee, 1–3 business days. Get a quote today.',
-    social: 'See what transfers, plan your cutover, and estimate your QuickBooks Desktop to QuickBooks Online migration.',
+    description: 'Convert QuickBooks Desktop to QuickBooks Online in 1-3 business days. CPA-reviewed and AI-validated for per file with full data integrity.',
   },
-  heroTitle: [[['QuickBooks', 'qb'], [' Desktop']], [['to '], ['Online', 'em-qb'], [' Migration']]],
+  // H1 wording matches the live page (Dec 2026).
+  heroTitle: [[['QuickBooks', 'qb'], [' Desktop']], [['to '], ['Online', 'em-qb'], [' Migration.']]],
+  heroSub: 'Done Right.',
+  pricingTitle: ['One flat rate.', 'Desktop to Online.'],
+  // The three guides the live page lists under "Guides for this migration" (Dec 2026).
+  guides: ['should-you-switch-from-quickbooks-desktop-to-online-a-decision-guide', 'how-to-convert-quickbooks-desktop-to-online-without-losing-data', 'what-doesnt-transfer-when-you-move-quickbooks-desktop-to-online'],
   turnaroundFrom: 'upload',
   walkthrough: {
     title: 'See how your books move to QuickBooks Online',
@@ -62,7 +69,8 @@ export const copy = {
     map: 'Map your data to QuickBooks Online',
     review: 'An accountant reviews discrepancies before your books move to QuickBooks Online.',
   },
-  processIntro: 'Four steps from your QuickBooks Desktop file to balanced books in QuickBooks Online.',
+  // Section heading word for word from the live page (Dec 2026).
+  processIntro: 'Four Steps to Migrate QuickBooks Desktop to Online',
   steps: [
     { title: 'Prepare your file', lead: 'A clean file migrates cleanly.', body: 'Reconcile bank and card accounts, clear duplicates, save your core reports, and lock the period.', ui: 'prepare' },
     { title: 'Upload and map', lead: 'Secure upload, mapped by AI.', body: 'Upload your .QBW backup, or share a cloud link for files over 2 GB. Accounts, classes, and tax codes are mapped to QuickBooks Online.', ui: 'upload' },

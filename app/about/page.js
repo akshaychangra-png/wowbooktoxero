@@ -5,8 +5,8 @@ import { quoteUrl } from '@/lib/site';
 // Copy is word for word from wowbookswitch.com/about (Dec 2026); team photos are the live site's.
 export const metadata = pageMetadata({
   path: '/about',
-  title: 'About WOW BookSwitch | Accountant-Built Migration Team',
-  description: 'Meet WOWzer Technologies, the accountants behind WOW BookSwitch: AI-validated, CPA-reviewed QuickBooks and Xero migrations. Book a demo with the team today.',
+  title: 'About Us | WOW BookSwitch',
+  description: 'Learn about the CPA-founded team behind WOW BookSwitch and our mission to simplify accounting migrations.',
 });
 
 const values = [

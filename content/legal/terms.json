@@ -1,0 +1,357 @@
+[
+ {
+  "id": "agreement",
+  "num": "01",
+  "title": "Agreement to Terms",
+  "blocks": [
+   [
+    "p",
+    "These Terms and Conditions (\"Terms\") constitute a legally binding agreement between you (\"Customer,\" \"you,\" or \"your\") and WOWzer Technologies Inc. (\"WOWzer,\" \"we,\" \"us,\" or \"our\") governing your use of the WOW BookSwitch service (\"Service\"). By accessing or using the Service, you agree to be bound by these Terms. If you do not agree to these Terms, do not use the Service."
+   ]
+  ],
+  "label": "Agreement to Terms"
+ },
+ {
+  "id": "description",
+  "num": "02",
+  "title": "Description of Services",
+  "blocks": [
+   [
+    "p",
+    "WOW BookSwitch provides automated data conversion services to migrate financial data from QuickBooks Desktop to Xero. Our services include data extraction, transformation, validation, and loading into your designated Xero organisation, along with validation reports documenting the conversion results."
+   ]
+  ],
+  "label": "Description of Services"
+ },
+ {
+  "id": "pricing",
+  "num": "03",
+  "title": "Pricing and Payment",
+  "blocks": [
+   [
+    "h3",
+    "3.1 Fees"
+   ],
+   [
+    "p",
+    "The current pricing structure is as follows:"
+   ],
+   [
+    "ul",
+    [
+     "Complete Migration Package: $399 USD per conversion (includes up to 3 years of financial data plus the current fiscal year)",
+     "Additional Historical Data: $100 USD per additional year",
+     "Volume Discount: 15% discount for orders exceeding 30 files"
+    ]
+   ],
+   [
+    "h3",
+    "3.2 Payment Terms"
+   ],
+   [
+    "p",
+    "Payment is due upon submission of your conversion order. We accept major credit cards and other payment methods as indicated on our website. All fees are quoted in US dollars unless otherwise specified."
+   ],
+   [
+    "h3",
+    "3.3 Taxes"
+   ],
+   [
+    "p",
+    "Prices do not include applicable taxes. You are responsible for paying all applicable sales taxes, GST/HST, or other taxes imposed by any jurisdiction."
+   ]
+  ],
+  "label": "Pricing and Payment"
+ },
+ {
+  "id": "refunds",
+  "num": "04",
+  "title": "Money-Back Guarantee and Refunds",
+  "blocks": [
+   [
+    "h3",
+    "4.1 First Conversion Guarantee"
+   ],
+   [
+    "p",
+    "We offer a money-back guarantee on your first conversion only. If you are not satisfied with the quality of your first conversion, you may request a full refund within thirty (30) days of delivery of the validation report."
+   ],
+   [
+    "h3",
+    "4.2 Accuracy Guarantee"
+   ],
+   [
+    "p",
+    "We guarantee 95% accuracy on all conversions. If we fail to achieve 95% accuracy as documented in your validation report, you are entitled to a full refund for that conversion."
+   ],
+   [
+    "h3",
+    "4.3 No Other Refunds"
+   ],
+   [
+    "p",
+    "Except as expressly provided in Sections 4.1 and 4.2, all fees are non-refundable. Subsequent conversions (after your first conversion) are not eligible for refunds under the money-back guarantee. We encourage customers to use their first conversion as a pilot to evaluate our service quality."
+   ],
+   [
+    "h3",
+    "4.4 Refund Process"
+   ],
+   [
+    "p",
+    "To request a refund under the money-back guarantee, contact us at support@wowzer.tech within the applicable time period. Approved refunds will be processed within five (5) business days to your original payment method."
+   ]
+  ],
+  "label": "Money-Back Guarantee and Refunds"
+ },
+ {
+  "id": "responsibilities",
+  "num": "05",
+  "title": "Customer Responsibilities",
+  "blocks": [
+   [
+    "p",
+    "You agree to:"
+   ],
+   [
+    "ul",
+    [
+     "Provide accurate and complete QuickBooks Desktop files for conversion",
+     "Ensure you have the legal right to access and transfer the data contained in your QuickBooks files",
+     "Provide valid access to your Xero organisation or authorize us to create one on your behalf",
+     "Review validation reports and notify us of any discrepancies within the guarantee period",
+     "Maintain backups of your original QuickBooks Desktop files",
+     "Comply with all applicable laws regarding data privacy and transfer"
+    ]
+   ]
+  ],
+  "label": "Customer Responsibilities"
+ },
+ {
+  "id": "ip",
+  "num": "06",
+  "title": "Intellectual Property",
+  "blocks": [
+   [
+    "h3",
+    "6.1 Your Data"
+   ],
+   [
+    "p",
+    "You retain all ownership rights to your financial data, including data contained in your QuickBooks Desktop files and the converted data in Xero. We claim no ownership interest in your data."
+   ],
+   [
+    "h3",
+    "6.2 Our Technology"
+   ],
+   [
+    "p",
+    "All intellectual property rights in the Service, including our conversion tools, processes, methodologies, software, algorithms, and systems, are and shall remain the exclusive property of WOWzer Technologies Inc. Nothing in these Terms grants you any rights to our intellectual property except the limited right to use the Service as provided herein."
+   ],
+   [
+    "h3",
+    "6.3 Validation Reports"
+   ],
+   [
+    "p",
+    "Validation reports generated as part of the Service are provided for your use in verifying the accuracy of your conversion. You may retain and use these reports for your internal business purposes. The format and structure of validation reports remain our intellectual property."
+   ],
+   [
+    "h3",
+    "6.4 Feedback"
+   ],
+   [
+    "p",
+    "Any feedback, suggestions, or ideas you provide regarding the Service may be used by us without restriction or compensation to you."
+   ]
+  ],
+  "label": "Intellectual Property"
+ },
+ {
+  "id": "confidentiality",
+  "num": "07",
+  "title": "Confidentiality",
+  "blocks": [
+   [
+    "p",
+    "We will treat your financial data as confidential information and will not disclose it to third parties except as necessary to provide the Service (including sharing with WOW Backup and Restore for backup services), as required by law, or with your consent. Our privacy practices are further described in our Privacy Policy."
+   ]
+  ],
+  "label": "Confidentiality"
+ },
+ {
+  "id": "disclaimer",
+  "num": "08",
+  "title": "Disclaimer of Warranties",
+  "blocks": [
+   [
+    "p",
+    "Except as expressly provided in these Terms, the Service is provided \"as is\" and \"as available\" without warranties of any kind, whether express, implied, statutory, or otherwise, including but not limited to implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the Service will be uninterrupted, error-free, or completely secure."
+   ]
+  ],
+  "label": "Disclaimer of Warranties"
+ },
+ {
+  "id": "liability",
+  "num": "09",
+  "title": "Limitation of Liability",
+  "blocks": [
+   [
+    "h3",
+    "9.1 Liability Cap"
+   ],
+   [
+    "p",
+    "To the maximum extent permitted by law, WOWzer's total liability to you for any claims arising out of or related to these Terms or the Service shall not exceed the total fees paid by you for the specific conversion giving rise to the claim."
+   ],
+   [
+    "h3",
+    "9.2 Exclusion of Damages"
+   ],
+   [
+    "p",
+    "In no event shall WOWzer be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, loss of data, business interruption, or loss of goodwill, arising out of or related to these Terms or the Service, even if advised of the possibility of such damages."
+   ],
+   [
+    "h3",
+    "9.3 Basis of the Bargain"
+   ],
+   [
+    "p",
+    "The limitations of liability in this Section 9 reflect the allocation of risk between the parties and are an essential element of the basis of the bargain between us. The Service would not be provided without these limitations."
+   ]
+  ],
+  "label": "Limitation of Liability"
+ },
+ {
+  "id": "indemnification",
+  "num": "10",
+  "title": "Indemnification",
+  "blocks": [
+   [
+    "p",
+    "You agree to indemnify, defend, and hold harmless WOWzer and its officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including reasonable attorneys' fees) arising out of or related to: (a) your use of the Service; (b) your breach of these Terms; (c) your violation of any applicable law; or (d) any dispute between you and any third party regarding ownership or rights to the data you submit for conversion."
+   ]
+  ],
+  "label": "Indemnification"
+ },
+ {
+  "id": "termination",
+  "num": "11",
+  "title": "Term and Termination",
+  "blocks": [
+   [
+    "p",
+    "These Terms remain in effect while you use the Service. Either party may terminate the relationship at any time. Upon termination, your right to use the Service will immediately cease. Provisions that by their nature should survive termination shall survive, including but not limited to intellectual property, confidentiality, limitation of liability, indemnification, and dispute resolution provisions."
+   ]
+  ],
+  "label": "Term and Termination"
+ },
+ {
+  "id": "dispute",
+  "num": "12",
+  "title": "Dispute Resolution",
+  "blocks": [
+   [
+    "h3",
+    "12.1 Informal Resolution"
+   ],
+   [
+    "p",
+    "Before initiating any formal dispute resolution proceeding, you agree to first contact us at support@wowzer.tech to attempt to resolve the dispute informally. We will attempt to resolve any dispute within thirty (30) days of receiving your notice."
+   ],
+   [
+    "h3",
+    "12.2 Arbitration"
+   ],
+   [
+    "p",
+    "If we cannot resolve a dispute informally, any dispute, controversy, or claim arising out of or relating to these Terms or the Service shall be finally settled by binding arbitration administered in accordance with the rules of the British Columbia International Commercial Arbitration Centre (BCICAC) or another mutually agreed arbitration body. The arbitration shall be conducted in English, and the seat of arbitration shall be Vancouver, British Columbia, Canada."
+   ],
+   [
+    "h3",
+    "12.3 Class Action Waiver"
+   ],
+   [
+    "p",
+    "You and WOWzer agree that each may bring claims against the other only in your or its individual capacity and not as a plaintiff or class member in any purported class or representative proceeding."
+   ],
+   [
+    "h3",
+    "12.4 Governing Law and Jurisdiction"
+   ],
+   [
+    "p",
+    "These Terms shall be governed by and construed in accordance with the laws of the Province of British Columbia and the federal laws of Canada applicable therein, without regard to conflict of law principles. For any matters not subject to arbitration, you consent to the exclusive jurisdiction of the courts of British Columbia, Canada."
+   ]
+  ],
+  "label": "Dispute Resolution"
+ },
+ {
+  "id": "general",
+  "num": "13",
+  "title": "General Provisions",
+  "blocks": [
+   [
+    "h3",
+    "13.1 Entire Agreement"
+   ],
+   [
+    "p",
+    "These Terms, together with our Privacy Policy, constitute the entire agreement between you and WOWzer regarding the Service and supersede all prior agreements and understandings."
+   ],
+   [
+    "h3",
+    "13.2 Amendments"
+   ],
+   [
+    "p",
+    "We may modify these Terms at any time by posting the revised Terms on our website. Your continued use of the Service after any changes constitutes acceptance of the modified Terms."
+   ],
+   [
+    "h3",
+    "13.3 Severability"
+   ],
+   [
+    "p",
+    "If any provision of these Terms is found to be unenforceable, the remaining provisions shall remain in full force and effect."
+   ],
+   [
+    "h3",
+    "13.4 Waiver"
+   ],
+   [
+    "p",
+    "Our failure to enforce any provision of these Terms shall not constitute a waiver of that provision or any other provision."
+   ],
+   [
+    "h3",
+    "13.5 Assignment"
+   ],
+   [
+    "p",
+    "You may not assign or transfer your rights under these Terms without our prior written consent. We may assign our rights and obligations without restriction."
+   ]
+  ],
+  "label": "General Provisions"
+ },
+ {
+  "id": "contact",
+  "num": "14",
+  "title": "Contact Information",
+  "blocks": [
+   [
+    "p",
+    "For questions about these Terms, please contact us:"
+   ],
+   [
+    "address",
+    null
+   ],
+   [
+    "caps",
+    "BY USING THE WOW BOOKSWITCH SERVICE, YOU ACKNOWLEDGE THAT YOU HAVE READ, UNDERSTOOD, AND AGREE TO BE BOUND BY THESE TERMS AND CONDITIONS."
+   ]
+  ],
+  "label": "Contact Information"
+ }
+]

@@ -2,7 +2,7 @@
 
 Checked against the live service page and quote page on 8 December 2026.
 
-1. **History allowance.** The live service page says $399 includes the current fiscal year plus three prior years (four years in total). The live quote calculator says "First 3 years included", counting the current year as one of the three. The draft follows the service page. Change `pricing.includedPriorYears` in `content.js` if the calculator is right.
+1. **History allowance.** The live service page says $399 includes the current fiscal year plus three prior years (four years in total). The live quote calculator says "First 3 years included", counting the current year as one of the three. The draft follows the service page. Change `pricing.includedPriorYears` in `lib/site.js` if the calculator is right.
 2. **Volume terms.** The live FAQ offers 15% off for 30+ files and a volume agreement for 100+. The live calculator goes to 500 files and says "500+ contact us", with no visible discount. The draft follows the FAQ.
 3. **Accuracy guarantee.** Wording now matches the live page: 95% accuracy or a full refund, measured against trial balance, balance sheet and P&L. Confirm how the 95% is calculated (for example, per account balance or per report total) and whether the refund is the full fee including extra years.
 4. **Keeping QuickBooks open during migration.** The live FAQ says no. The draft now says to lock the period and record new activity in Xero after handover.

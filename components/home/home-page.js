@@ -1,0 +1,259 @@
+import { Fragment } from 'react';
+import SiteHeader from '@/components/layout/site-header';
+import SmoothScroll from '@/components/layout/smooth-scroll';
+import Footer from '@/components/layout/footer';
+import PhoneStage from '@/components/home/phone-stage';
+import BuiltLaptop from '@/components/home/built-laptop';
+import ProcessDeck from '@/components/home/process-deck';
+import HomeMotion from '@/components/motion/home-motion';
+import * as c from '@/content/home';
+import '@/styles/home.css';
+
+// WOW BookSwitch homepage. Content is the live homepage's, word for word (see content.js).
+// Motion language follows the client's reference video: blur-to-sharp headlines, tiles that flip and
+// float in 3D, a phone that rises, holds while panels slide in, then dives into its own screen, cards that
+// fly in tilted and settle, a rounded panel that grows to full bleed, and a fanned deck.
+
+// Splits a headline into words that sharpen from a blur one after another.
+function Blur({ as: Tag = 'h2', text, lines, className = '', id }) {
+  let i = 0;
+  const words = s => s.split(' ').map((w, n, all) => <Fragment key={n}><span className="bw" style={{ '--i': i++ }}>{w}</span>{n < all.length - 1 && ' '}</Fragment>);
+  return <Tag id={id} className={'hp-blur ' + className} data-reveal>
+    {lines ? lines.map((line, n) => <span key={n} className={'hp-line hp-line-' + n}>{words(line)}</span>) : words(text)}
+  </Tag>;
+}
+
+const Logo = ({ brand }) => brand === 'qb'
+  ? <span className="hp-qb"><img src="/quickbooks-brand.svg" alt="" width="777" height="205" /></span>
+  : <img className="hp-xero" src="/xero-brand.svg" alt="" width="62" height="62" />;
+
+// Organization, WebSite and FAQPage structured data for the homepage (JSON-LD).
+function HomeSchema() {
+  const site = 'https://wowbookswitch.com/';
+  const data = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Organization', '@id': site + '#org', name: 'WOW BookSwitch', legalName: 'WOWzer Technologies Inc.', url: site, logo: site + 'logo.svg',
+      telephone: '+1-866-252-2604', email: c.footer.email,
+      address: { '@type': 'PostalAddress', streetAddress: '45 – 15898 27 Avenue', addressLocality: 'Surrey', addressRegion: 'BC', postalCode: 'V3Z 0T2', addressCountry: 'CA' },
+      sameAs: c.footer.social.map(([, h]) => h) },
+    { '@type': 'WebSite', '@id': site + '#website', url: site, name: 'WOW BookSwitch', publisher: { '@id': site + '#org' } },
+    { '@type': 'FAQPage', '@id': site + '#faq', mainEntity: c.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ] };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
+}
+const Arrow = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>;
+const Check = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>;
+
+export default function HomePage() {
+  return <div className="hp">
+    <HomeSchema />
+    <SiteHeader />
+    <main>
+      {/* 1. Hero: tiles flip in and float around the headline, then scatter as you scroll away. */}
+      <section className="hp-hero" data-track="exit" data-rest="0">
+        <div className="hp-dots" aria-hidden="true" />
+        <div className="hp-hero-inner">
+          <div className="hp-hero-copy">
+            <Blur as="h1" text={c.hero.title} />
+            <p className="hp-rise" data-reveal>{c.hero.lead}</p>
+          </div>
+          <ul className="hp-paths">
+            {c.paths.map(([from, to, href, a, b], i) => <li key={href} className={'hp-path hp-path-' + i} style={{ '--i': i }}>
+              <a href={href}>
+                <span className="hp-path-logos"><Logo brand={a} /><Arrow /><Logo brand={b} /></span>
+                <span className="hp-path-from">Migrate from {from}</span>
+                <strong>To {to}</strong>
+                <span className="hp-path-go" aria-hidden="true">→</span>
+              </a>
+            </li>)}
+          </ul>
+        </div>
+        <div className="hp-marquee" aria-label="Guarantees">
+          <ul>{[0, 1, 2, 3].map(k => c.trust.map(t => <li key={k + t} aria-hidden={k > 0 || undefined}><Check />{t}</li>))}</ul>
+        </div>
+      </section>
+
+      {/* 2. Proof: the phone rises, side panels slide in, then the camera dives into the screen, where the testimonial waits. */}
+      <section className="hp-proof" data-track="pin" data-phone-track="pin" data-once data-rest="0.45" aria-labelledby="proof-title">
+        <div className="hp-sticky">
+          <div className="hp-dots" aria-hidden="true" />
+          <PhoneStage variant="dive" />
+          <div className="hp-proof-head">
+            <span className="hp-eyebrow">{c.proof.eyebrow}</span>
+            <Blur id="proof-title" text={c.proof.title} />
+            <p>{c.proof.lead}</p>
+          </div>
+          <dl className="hp-stats">
+            {c.proof.stats.map(([n, label, text, icon], i) => <div key={label} className={'hp-stat hp-stat-' + i}>
+              <dt><img className="hp-stat-icon" src={icon} alt="" width="120" height="120" loading="lazy" decoding="async" /><strong>{n}</strong><span>{label}</span></dt>
+              <dd>{text}</dd>
+            </div>)}
+          </dl>
+          {/* 3. Testimonial: lives inside the phone screen. A light sheet carrying it rises in the screen as
+              the phone zooms, the quote sharpens once the screen fills the view, then two cards fly in. */}
+          <div className="hp-screen" data-screen>
+            <figure className="hp-screen-inner">
+              <span className="hp-quote-mark" aria-hidden="true">“</span>
+              <blockquote>{c.testimonial.quote}</blockquote>
+              <div className="hp-screen-cards">
+                <figcaption className="hp-quote-card hp-fly hp-fly-l">
+                  <span className="hp-avatar" aria-hidden="true">J</span>
+                  <span><strong>{c.testimonial.name}</strong><small>{c.testimonial.role}</small></span>
+                  <span className="hp-stars" aria-hidden="true">★★★★★</span>
+                </figcaption>
+                <aside className="hp-quote-cta hp-fly hp-fly-r">
+                  <h3>{c.testimonial.ctaTitle}</h3>
+                  <p>{c.testimonial.ctaText}</p>
+                  <a className="hp-btn hp-btn-dark" href={c.testimonial.ctaHref}>{c.testimonial.ctaLabel}<Arrow /></a>
+                </aside>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Process: a 3D deck of the four stages. */}
+      {/* On desktop the section pins and scrolling steps through the four cards; it releases after step 4. */}
+      <section className="hp-process" id="process" data-track="pin" data-once aria-labelledby="process-title">
+        <div className="hp-wrap hp-process-pin">
+          <div className="hp-section-head">
+            <Blur id="process-title" text={c.process.title} />
+            <p className="hp-rise" data-reveal>{c.process.lead}</p>
+          </div>
+          <ProcessDeck steps={c.process.steps} />
+        </div>
+      </section>
+
+      {/* 5. Challenge: a rounded panel grows to full bleed as it scrolls in. */}
+      <section className="hp-challenge" data-track="pass" aria-labelledby="challenge-title">
+        <div className="hp-challenge-panel">
+          <div className="hp-dots" aria-hidden="true" />
+          {/* The kind of files we mean: messy QuickBooks and Xero books, with the parts that usually break. */}
+          {c.challenge.files.map(([brand, name, meta], i) => <div key={name} className={'hp-file hp-file-' + i} aria-hidden="true">
+            {brand === 'qb' ? <span className="hp-file-qb"><img src="/quickbooks-brand.svg" alt="" width="777" height="205" loading="lazy" /></span>
+              : brand === 'xero' ? <img className="hp-file-mark" src="/xero-brand.svg" alt="" width="62" height="62" loading="lazy" />
+              : <img className="hp-file-mark hp-file-3d" src={`/icons3d/${brand}.webp`} alt="" width="120" height="120" loading="lazy" />}
+            <b>{name}</b><small>{meta}</small><i /><i /><i />
+          </div>)}
+          {c.challenge.icons.map((icon, i) => <img key={icon} className={'hp-float hp-float-' + i} src={`/icons3d/${icon}.webp`} alt="" aria-hidden="true" width="120" height="120" loading="lazy" />)}
+          <div className="hp-challenge-copy">
+            <Blur id="challenge-title" text={c.challenge.title} />
+            <p className="hp-rise" data-reveal>{c.challenge.text}</p>
+            <a className="hp-btn hp-btn-light" href={c.challenge.href}>{c.challenge.label}<Arrow /></a>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Compare: three cards slide in from the right and fan out. */}
+      <section className="hp-compare" data-track="pass" data-rest="1" aria-labelledby="compare-title">
+        <div className="hp-wrap">
+          <div className="hp-section-head">
+            <Blur id="compare-title" text={c.compare.title} />
+            <p className="hp-rise" data-reveal>{c.compare.lead}</p>
+          </div>
+          <div className="hp-fan">
+            {c.compare.columns.map(([name, values], i) => <article key={name} className={'hp-fan-card hp-fan-' + i} style={{ '--k': i }}>
+              <h3>{i === 2 && <img src="/logo.svg" alt="" width="92" height="30" loading="lazy" />}{name}</h3>
+              <dl>{c.compare.features.map((f, n) => <div key={f}><dt>{f}</dt><dd>{i === 2 && <Check />}{values[n]}</dd></div>)}</dl>
+            </article>)}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Built by accountants: a laptop opens (once, on its own timer) on a split screen, the manual import that
+          won't balance beside the matched Trial Balance, then moves beside the copy as it comes into focus. */}
+      <section className="hp-built">
+        <div className="hp-built-sticky">
+          <div className="hp-dots" aria-hidden="true" />
+          <span className="hp-built-glow" aria-hidden="true" />
+          <div className="hp-wrap hp-built-grid">
+            <div className="hp-built-copy">
+              <Blur lines={c.builtBy.title} className="hp-stagger" />
+              <p className="hp-rise" data-reveal>{c.builtBy.text}</p>
+            </div>
+            <div className="hp-lap-slot" aria-hidden="true" />
+          </div>
+          <BuiltLaptop />
+        </div>
+      </section>
+
+      {/* 8. Pricing: the plan card rises tilted and settles over a fanned backing. */}
+      <section className="hp-pricing" aria-labelledby="pricing-title">
+        <div className="hp-wrap hp-pricing-grid">
+          <div>
+            <span className="hp-eyebrow">{c.pricing.eyebrow}</span>
+            <Blur id="pricing-title" lines={c.pricing.title} />
+            <p className="hp-rise" data-reveal>{c.pricing.lead}</p>
+          </div>
+          <div className="hp-plan-stage" data-reveal>
+            <span className="hp-plan-ghost hp-plan-ghost-0" aria-hidden="true" />
+            <span className="hp-plan-ghost hp-plan-ghost-1" aria-hidden="true" />
+            <article className="hp-plan">
+              <h3>{c.pricing.plan}</h3>
+              <p>{c.pricing.scope}</p>
+              <div className="hp-price"><strong>{c.pricing.price}</strong><span>{c.pricing.unit}</span></div>
+              <ul>{c.pricing.features.map(f => <li key={f}><Check />{f}</li>)}</ul>
+              <a className="hp-btn hp-btn-primary" href={c.pricing.href}>{c.pricing.label}<Arrow /></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Deadline: destinations orbit the retiring desktop product; the timeline draws itself. */}
+      <section className="hp-deadline" data-track="pass" data-rest="1" aria-labelledby="deadline-title">
+        <div className="hp-dots" aria-hidden="true" />
+        <div className="hp-wrap hp-deadline-grid">
+          <div>
+            <span className="hp-eyebrow hp-eyebrow-alert">{c.deadline.eyebrow}</span>
+            <Blur id="deadline-title" text={c.deadline.title} />
+            <p className="hp-rise" data-reveal>{c.deadline.text}</p>
+            <a className="hp-btn hp-btn-light" href={c.deadline.href}>{c.deadline.label}<Arrow /></a>
+          </div>
+          <div className="hp-orbit-stage" aria-hidden="true">
+            <span className="hp-ring hp-ring-0" /><span className="hp-ring hp-ring-1" />
+            <span className="hp-orbit-core"><Logo brand="qb" /><small>Desktop</small></span>
+            <span className="hp-orbiter hp-orbiter-0"><span><img className="hp-xero" src="/xero-brand.svg" alt="" width="62" height="62" loading="lazy" /></span></span>
+            <span className="hp-orbiter hp-orbiter-1"><span><Logo brand="qb" /><b>Online</b></span></span>
+          </div>
+        </div>
+        <ol className="hp-wrap hp-timeline">
+          {c.deadline.timeline.map(([date, text], i) => <li key={date} style={{ '--k': i }}><time>{date}</time><span>{text}</span></li>)}
+        </ol>
+      </section>
+
+      {/* 10. FAQ */}
+      <section className="hp-faq" aria-labelledby="faq-title">
+        <div className="hp-wrap hp-faq-grid">
+          <div className="hp-faq-intro">
+            <div className="hp-faq-card" data-reveal>
+              <span className="hp-eyebrow">{c.faq.eyebrow}</span>
+              <Blur id="faq-title" text={c.faq.title} />
+              <p>{c.faq.lead}</p>
+              <a className="hp-btn hp-btn-primary" href={c.faq.href}>{c.faq.label}<Arrow /></a>
+            </div>
+          </div>
+          <div className="hp-faq-list">
+            {c.faq.items.map(([q, a], i) => <details key={q} data-reveal style={{ '--k': i }}>
+              <summary><span>{q}</span><i aria-hidden="true" /></summary>
+              <p>{a}</p>
+            </details>)}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. Backup CTA */}
+      <section className="hp-backup" aria-labelledby="backup-title">
+        <div className="hp-wrap hp-backup-card" data-reveal>
+          <Blur id="backup-title" text={c.backup.title} />
+          <p>{c.backup.text}</p>
+          <a className="hp-btn hp-btn-light" href={c.backup.href}>{c.backup.label}<Arrow /></a>
+        </div>
+      </section>
+    </main>
+
+    {/* 12. Footer: the same footer as the service pages. */}
+    <Footer />
+    <noscript><style>{".bw,.hp-rise,.hp-plan,.hp-plan-ghost,.hp-backup-card,.hp-faq-list details{opacity:1!important;filter:none!important;transform:none!important}"}</style></noscript>
+    <HomeMotion />
+    <SmoothScroll />
+  </div>;
+}

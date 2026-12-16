@@ -1,4 +1,4 @@
-import './style.css';
+import '@/styles/globals.css';
 
 export const metadata = {
   title: 'WOW BookSwitch',

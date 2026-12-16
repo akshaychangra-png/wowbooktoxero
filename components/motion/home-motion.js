@@ -30,18 +30,12 @@ export default function HomeMotion() {
     let raf = 0;
     const last = new Map();
     // Autoplay pins (data-autoplay="<media query>"): where the query matches, once the section reaches the top of
-    // the screen the page scroll is held and the run plays to its end on a timer (AUTOPLAY_MS); then the section
-    // collapses to one screen at its end state and scrolling resumes.
-    const AUTOPLAY_MS = 8500;
+    // the screen the run plays to its end on a timer (AUTOPLAY_MS) whatever the scroll does; the stage stays pinned
+    // meanwhile. Then the section collapses to one screen at its end state, with the scroll moved to its top so the
+    // stage stays exactly where it was.
+    const AUTOPLAY_MS = 6500;
     const auto = new Map();
     const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-    const block = e => e.preventDefault();
-    const blockKeys = e => { if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault(); };
-    const holdScroll = on => {
-      const fn = on ? 'addEventListener' : 'removeEventListener';
-      window[fn]('wheel', block, { passive: false }); window[fn]('touchmove', block, { passive: false }); window[fn]('keydown', blockKeys);
-      if (window.__lenis) on ? window.__lenis.stop() : window.__lenis.start();
-    };
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
@@ -63,17 +57,17 @@ export default function HomeMotion() {
         }
         if (el.dataset.done) continue;
         if (el.dataset.autoplay && mode === 'pin' && matchMedia(el.dataset.autoplay).matches) {
-          if (!auto.has(el) && r.top <= 0 && r.bottom > vh) {
-            const top = window.scrollY + r.top;
-            if (window.__lenis) window.__lenis.scrollTo(top, { immediate: true, force: true }); else window.scrollTo({ top, behavior: 'instant' });
-            auto.set(el, performance.now()); el.dataset.autoplaying = ''; holdScroll(true);
-          }
+          if (!auto.has(el) && r.top <= 0 && r.bottom > vh) { auto.set(el, performance.now()); el.dataset.autoplaying = ''; }
           if (auto.has(el)) {
             const t = Math.min(1, (performance.now() - auto.get(el)) / AUTOPLAY_MS);
             const v = ease(t).toFixed(4);
             if (last.get(el) !== v) { last.set(el, v); el.style.setProperty('--p', v); }
-            if (t < 1) { if (window.__lenis && !window.__lenis.isStopped) window.__lenis.stop(); if (!raf) raf = requestAnimationFrame(update); }
-            else { el.dataset.done = '1'; delete el.dataset.autoplaying; holdScroll(false); }
+            if (t < 1) { if (!raf) raf = requestAnimationFrame(update); }
+            else {
+              const top = window.scrollY + r.top;
+              el.dataset.done = '1'; delete el.dataset.autoplaying;
+              if (window.__lenis) window.__lenis.scrollTo(top, { immediate: true, force: true }); else window.scrollTo({ top, behavior: 'instant' });
+            }
             continue;
           }
         }
@@ -89,7 +83,7 @@ export default function HomeMotion() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
-      io.disconnect(); cancelAnimationFrame(raf); if (auto.size) holdScroll(false);
+      io.disconnect(); cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       root.classList.remove('hp-js');

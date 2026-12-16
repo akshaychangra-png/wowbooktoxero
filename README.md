@@ -88,9 +88,9 @@ The site is pre-launch: every page is `noindex` and sitemap.xml is empty. One sw
 
 set in the production environment. It is read in `lib/site.js`.
 
-One exception is kept from the original project until the owner decides: when the switch is not set at all,
-the QuickBooks Desktop → Xero page is indexable on production builds (`QBD_XERO_INDEXABLE` in `lib/site.js`).
-Set `WOW_ENABLE_INDEXING=false` to make it noindex too.
+Unset or `false` keeps every page noindex, robots.txt without a sitemap line, and sitemap.xml empty. With `true`,
+every page is `index, follow` and sitemap.xml lists the same 98 URLs as the live wowbookswitch.com sitemap.
+Turn it on only on cutover day.
 
 ## Site check
 

@@ -17,7 +17,7 @@ const BASE = (process.argv.find(a => a.startsWith('http')) || 'http://localhost:
 const SITE = 'https://wowbookswitch.com';
 const OUTBOUND = process.argv.includes('--outbound');
 // Pages allowed to be indexable while the launch switch is off (the original project's exception; see lib/site.js).
-const INDEX_EXCEPTIONS = new Set(['/quickbooks-desktop-to-xero']);
+const INDEX_EXCEPTIONS = new Set();
 const LAUNCHED = process.env.WOW_ENABLE_INDEXING === 'true';
 
 const live = readFileSync(new URL('./live-urls.txt', import.meta.url), 'utf8').split('\n').filter(Boolean);

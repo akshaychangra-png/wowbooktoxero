@@ -40,6 +40,9 @@ function HomeSchema() {
 }
 const Arrow = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>;
 const Check = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>;
+// Comparison rows: a tick for WOW, a cross for "No"/"None", a caution mark for anything in between.
+const statusPaths = { yes: 'm5 12.5 4.5 4.5L19 7.5', no: 'M7 7l10 10M17 7 7 17', mixed: 'M12 7v6M12 17h.01' };
+const Status = ({ value, wow }) => { const s = wow ? 'yes' : /^(no|none)$/i.test(value) ? 'no' : 'mixed'; return <span className={'hp-status is-' + s}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={statusPaths[s]} /></svg></span>; };
 
 export default function HomePage() {
   return <div className="hp">
@@ -71,7 +74,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Proof: the phone rises, side panels slide in, then the camera dives into the screen, where the testimonial waits. */}
-      <section className="hp-proof" data-track="pin" data-phone-track="pin" data-once data-phone-skip="(max-width: 760px)" data-rest="0.45" aria-labelledby="proof-title">
+      <section className="hp-proof" data-track="pin" data-phone-track="pin" data-once data-autoplay="(min-width: 761px)" data-phone-skip="(max-width: 760px)" data-rest="0.45" aria-labelledby="proof-title">
         <div className="hp-sticky">
           <div className="hp-dots" aria-hidden="true" />
           <PhoneStage variant="dive" />
@@ -142,17 +145,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Compare: three cards slide in from the right and fan out. */}
+      {/* 6. Compare: three straight cards rise in from below, one after another; WOW is the navy card. */}
       <section className="hp-compare" data-track="pass" data-rest="1" aria-labelledby="compare-title">
         <div className="hp-wrap">
           <div className="hp-section-head">
             <Blur id="compare-title" text={c.compare.title} />
             <p className="hp-rise" data-reveal>{c.compare.lead}</p>
           </div>
-          <div className="hp-fan">
+          <div className="hp-fan" data-reveal>
             {c.compare.columns.map(([name, values], i) => <article key={name} className={'hp-fan-card hp-fan-' + i} style={{ '--k': i }}>
               <h3>{i === 2 ? <img src="/logo.svg" alt="" width="92" height="30" loading="lazy" /> : <img className="hp-fan-icon" src={'/icons3d/' + c.compare.icons[i] + '.webp'} alt="" width="120" height="120" loading="lazy" decoding="async" />}{name}</h3>
-              <dl>{c.compare.features.map((f, n) => <div key={f}><dt>{f}</dt><dd>{i === 2 && <Check />}{values[n]}</dd></div>)}</dl>
+              <dl>{c.compare.features.map((f, n) => <div key={f}><dt>{f}</dt><dd><Status value={values[n]} wow={i === 2} />{values[n]}</dd></div>)}</dl>
             </article>)}
           </div>
         </div>

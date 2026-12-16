@@ -323,30 +323,28 @@
 
 /* 6. Compare fan ------------------------------------------------------------ */
 .hp-compare{background:#fff;padding:clamp(80px,11vw,140px) 0;overflow:clip}
-.hp-fan{display:flex;justify-content:center;align-items:center;perspective:1600px;padding-block:20px}
-.hp-fan-card{--f:clamp(0,(var(--p,.6) - .14 - var(--k) * .05) * 3.4,1);position:relative;width:340px;flex:none;padding:28px;border-radius:28px;background:#fff;border:1px solid #dfe8f7;
-  box-shadow:0 40px 80px -40px rgba(11,26,68,.5);
-  transform:translate3d(calc((1 - var(--f)) * (70vw + var(--k) * 10vw)),calc(var(--y,0px)),0) rotate(calc((1 - var(--f)) * 16deg + var(--r,0deg))) scale(var(--s,1));opacity:calc(.2 + var(--f) * .8)}
-.hp-fan-card+.hp-fan-card{margin-left:-26px}
-.hp-fan-0{--r:-5deg;--y:22px;z-index:1;background:#f7f9fd}
-.hp-fan-1{--r:-2deg;--y:10px;z-index:2}
-.hp-fan-2{--r:1.5deg;--s:1.06;z-index:3;color:#fff;border:0;background:radial-gradient(80% 60% at 80% 0%,rgba(19,181,234,.5),transparent 60%),linear-gradient(160deg,#2a66ff,#0a2a8a);box-shadow:0 50px 90px -40px rgba(8,72,220,.75)}
-.hp-fan-card h3{display:flex;flex-direction:column;gap:12px;font-size:22px;letter-spacing:-.02em;margin-bottom:18px;min-height:30px}
+.hp-fan{display:flex;justify-content:center;align-items:stretch;gap:20px;padding-block:20px}
+.hp-fan-card{position:relative;width:340px;flex:none;padding:28px;border-radius:28px;background:#fff;border:1px solid #dfe8f7;box-shadow:0 40px 80px -40px rgba(11,26,68,.45)}
+.hp-js .hp-fan-card{opacity:0;transform:translate3d(0,90px,0);transition:opacity .7s ease,transform .9s var(--ease);transition-delay:calc(var(--k) * 120ms)}
+.hp-js .hp-fan.is-in .hp-fan-card{opacity:1;transform:none}
+.hp-fan-0{background:#f7f9fd}
+.hp-fan-2{color:#fff;border:0;background:radial-gradient(80% 60% at 80% 0%,rgba(19,181,234,.5),transparent 60%),linear-gradient(160deg,#2a66ff,#0a2a8a);box-shadow:0 50px 90px -40px rgba(8,72,220,.75)}
+.hp-fan-card h3{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;font-size:22px;letter-spacing:-.02em;margin-bottom:16px;min-height:104px}
+.hp-fan-icon{display:block;width:62px;height:62px;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(11,26,68,.22))}
 .hp-fan-2 h3 img{filter:brightness(0) invert(1);width:110px;height:auto}
 .hp-fan-card dl{margin:0;display:grid}
 .hp-fan-card dl div{padding:13px 0;border-top:1px solid rgba(11,26,68,.09)}
 .hp-fan-2 dl div{border-color:rgba(255,255,255,.18)}
 .hp-fan-card dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .hp-fan-2 dt{color:rgba(220,235,255,.75)}
-.hp-fan-card dd{margin:4px 0 0;font-size:17px;font-weight:750;display:flex;align-items:center;gap:8px}
+.hp-fan-card dd{margin:6px 0 0;font-size:17px;font-weight:750;display:flex;align-items:center;gap:9px}
 .hp-fan-0 dd,.hp-fan-1 dd{color:#5d6b86;font-weight:650}
-.hp-fan-card dd svg{width:20px;height:20px;padding:3px;border-radius:50%;background:#fff;fill:none;stroke:var(--qb-dark);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-@media (max-width:1000px){
-  .hp-fan{flex-direction:column}
-  .hp-fan-card{width:min(480px,100%);--y:0px}
-  .hp-fan-card+.hp-fan-card{margin-left:0;margin-top:-18px}
-  .hp-fan-0{--r:-2deg}.hp-fan-1{--r:1.5deg}.hp-fan-2{--r:0deg;--s:1}
-}
+.hp-status{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%}
+.hp-status svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.hp-status.is-yes{background:#fff;color:var(--qb-dark)}
+.hp-status.is-no{background:#fdecec;color:#c4321c}
+.hp-status.is-mixed{background:#fff4dd;color:#b26b00}
+@media (max-width:1100px){.hp-fan{gap:14px}.hp-fan-card{width:auto;flex:1 1 0;padding:24px}}
 
 /* 7. Built by accountants: two columns, phone on the right ------------------- */
 /* One screen tall, no pinning. The laptop's one-time sequence sets data-lap on the section; the copy comes into
@@ -564,7 +562,6 @@
    Route cards stay put in the hero. The proof section drops the 3D phone (phone-stage.js skips it, so three.js
    never loads) and becomes a plain column: head, the four stats as a sideways strip, then the testimonial.
    The comparison cards sit straight in a sideways strip with icons; the laptop settles quickly. */
-.hp-fan-icon{display:none}
 @media (max-width:760px){
   .hp-path a{transform:var(--tilt);opacity:1}
   .hp-hero-copy{transform:none;filter:none;opacity:1}
@@ -589,12 +586,12 @@
   .hp-fan{flex-direction:row;justify-content:flex-start;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;
     margin-inline:-24px;padding:10px 24px 26px;perspective:none;scrollbar-width:none;overscroll-behavior-x:contain}
   .hp-fan::-webkit-scrollbar{display:none}
-  .hp-fan-card{flex:0 0 min(84%,340px);width:auto;padding:22px;transform:none;opacity:1;scroll-snap-align:start;box-shadow:0 24px 50px -32px rgba(11,26,68,.45)}
+  .hp-fan-card,.hp-js .hp-fan-card{flex:0 0 min(84%,340px);width:auto;padding:22px;transform:none;opacity:1;transition:none;scroll-snap-align:start;box-shadow:0 24px 50px -32px rgba(11,26,68,.45)}
   .hp-fan-card+.hp-fan-card{margin:0}
   .hp-fan-2{order:-1}
   .hp-fan-card h3{gap:10px;font-size:20px;margin-bottom:12px}
   .hp-fan-icon{display:block;width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(11,26,68,.2))}
-  .hp-fan-2 h3{justify-content:flex-end;min-height:91px}
+  .hp-fan-card h3{min-height:91px}
   .hp-fan-card dl div{padding:11px 0}
   .hp-fan-card dd{font-size:16px}
 

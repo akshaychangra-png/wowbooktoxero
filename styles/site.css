@@ -22,7 +22,11 @@
   transform:translate3d(0,calc(var(--p,0) * -12vh),0) scale(calc(1 - var(--p,0) * .1));filter:blur(calc(var(--p,0) * 8px));opacity:calc(1 - var(--p,0) * 1.2)}
 .sp-hero .hp-blur{font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.05em}
 .sp-hero.is-compact h1{font-size:clamp(36px,4.8vw,64px)}
-.sp-hero .hp-blur .hp-line-1 .bw{background:linear-gradient(100deg,#8fd8ff 0%,#ffffff 50%,#8fd8ff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sp-shimmer 5s ease-in-out infinite}
+/* Hero headline and lead play their entrance from CSS on first paint (keyframes in home.css), so the first
+   screen does not wait for JavaScript. */
+.sp-hero .bw{animation:hp-bw-in 1s var(--ease) both;animation-delay:calc(var(--i) * 55ms)}
+.sp-hero .hp-rise{animation:hp-rise-in 1s var(--ease) .25s both}
+.sp-hero .hp-blur .hp-line-1 .bw{background:linear-gradient(100deg,#8fd8ff 0%,#ffffff 50%,#8fd8ff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hp-bw-in 1s var(--ease) both,sp-shimmer 5s ease-in-out infinite;animation-delay:calc(var(--i) * 55ms),0s}
 @keyframes sp-shimmer{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .sp-hero-copy>p{font-size:clamp(16px,1.35vw,19px);color:rgba(225,235,255,.82);max-width:640px;margin:24px auto 0}
 .sp-eyebrow-light{color:#7fb1ff}
@@ -286,7 +290,7 @@ a.sp-tile:hover .sp-go::after{transform:rotate(-45deg);background:var(--cobalt)}
   .sp-hero-float{translate:none}
   .sp-fan4>article{--f:1}
   .sp-steps::before{transform:scaleX(1)}
-  .sp-hero .hp-blur .hp-line-1 .bw{animation:none}
+  .sp-hero .hp-blur .hp-line-1 .bw,.sp-hero .bw,.sp-hero .hp-rise{animation:none}
 }
 .sp-faq-answer{padding-bottom:22px;margin-top:-4px}
 .sp-faq-answer p{padding-bottom:0!important;margin:0 0 10px!important}

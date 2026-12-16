@@ -241,20 +241,23 @@ export default function PhoneStage({ variant = 'dive', screen = 'migrate', class
       startLoop = kick;
     };
 
-    // The model (about 0.65 MB over the wire) stays off the first load: it starts once the page has loaded and
-    // the browser is idle, or sooner if the section comes within 60% of a screen.
-    let startLoop = null, started = false, idle = 0;
-    const begin = () => { if (!started && !disposed) { started = true; start(); } };
+    // three.js and the model (about 0.65 MB over the wire) stay out of the first load entirely: they start on the
+    // visitor's first scroll, touch, key press or mouse move (the phone only rises once the page scrolls), or if the
+    // section is already half on screen. Loading, decoding and shader compiling then never block the first screen.
+    let startLoop = null, started = false;
+    const intents = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'pointermove', 'keydown'];
+    const begin = () => {
+      intents.forEach(t => removeEventListener(t, begin));
+      if (!started && !disposed) { started = true; start(); }
+    };
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible) begin();
       if (visible && startLoop) startLoop();
     }, { rootMargin: '60% 0px 60% 0px' });
-    const whenIdle = () => { idle = (window.requestIdleCallback || (f => setTimeout(f, 300)))(begin, { timeout: 2500 }); };
-    // Observe only after load, so a section that is already near the top does not pull the model into the first load.
-    const afterLoad = () => { io.observe(track); whenIdle(); };
+    const near = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) begin(); }, { rootMargin: '0px 0px -50% 0px' });
+    const afterLoad = () => { io.observe(track); near.observe(track); intents.forEach(t => addEventListener(t, begin, { passive: true, once: true })); };
     if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
-    return () => { disposed = true; io.disconnect(); removeEventListener('load', afterLoad); window.cancelIdleCallback?.(idle); cleanup(); };
+    return () => { disposed = true; io.disconnect(); near.disconnect(); removeEventListener('load', afterLoad); intents.forEach(t => removeEventListener(t, begin)); cleanup(); };
   }, [variant, screen]);
 
   return <div ref={host} className={'hp-phone ' + className} data-state={state} aria-hidden="true">

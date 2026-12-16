@@ -106,7 +106,7 @@
 .hp-proof[data-done]{height:100svh!important}
 /* Desktop plays the run on a timer to its resting state (phone at 100%, four stats around it); the short pin
    after that is the scroll that zooms into the screen (home-motion.js data-autoplay). */
-@media (min-width:761px){.hp-proof[data-autoplay]:not([data-done]){height:460vh}}
+@media (min-width:761px){.hp-proof[data-autoplay]:not([data-done]){height:280vh}}
 .hp-proof{position:relative;height:560vh;background:var(--navy-950);color:#fff;
   --a:clamp(0,(var(--p,0) - .03) * 20,1);--b:clamp(0,(var(--p,0) - .19) * 7,1);--o:clamp(0,(var(--p,0) - .45) * 7,1);
   --ts:clamp(0,(var(--p,0) - .6) * 10,1);--z:clamp(0,(var(--p,0) - .6) * 7,1);--c:clamp(0,(var(--p,0) - .72) * 6,1)}

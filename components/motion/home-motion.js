@@ -45,20 +45,6 @@ export default function HomeMotion() {
       window[fn]('wheel', block, { passive: false }); window[fn]('touchmove', block, { passive: false }); window[fn]('keydown', blockKeys);
       if (window.__lenis) on ? window.__lenis.stop() : window.__lenis.start();
     };
-    // data-autoplay-scroll ("scroll progress, ..."): how the scroll after the resting state maps onto the rest of
-    // the run, piecewise linear, so slow stretches can be given more scroll distance.
-    const maps = new Map();
-    const scrollMap = el => {
-      if (!maps.has(el)) {
-        const pts = (el.dataset.autoplayScroll || '0 0, 1 1').split(',').map(s => s.trim().split(/\s+/).map(Number));
-        maps.set(el, s => {
-          let i = 0; while (i < pts.length - 2 && s > pts[i + 1][0]) i++;
-          const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
-          return y0 + (y1 - y0) * Math.min(1, Math.max(0, (s - x0) / (x1 - x0)));
-        });
-      }
-      return maps.get(el);
-    };
     const timelines = new Map();
     const timeline = el => {
       if (timelines.has(el)) return timelines.get(el);
@@ -110,12 +96,13 @@ export default function HomeMotion() {
           }
           if (auto.has(el)) {
             // The timer plays up to the timeline's last point (the resting state). Past that, scrolling drives the
-            // rest of the run: after a tiny dead zone (so a stray trackpad flick at release doesn't count),
-            // the remaining pin maps onto the rest of the run through data-autoplay-scroll.
+            // rest of the run: after a short dead zone (so the swipe that brought the section in doesn't count),
+            // the remaining pin maps onto whatever progress is left, so scrolling early carries on smoothly from
+            // wherever the timer has got to.
             const { f, end } = timeline(el), ms = performance.now() - auto.get(el);
-            const dead = vh * 0.04, run = Math.max(1, r.height - vh - dead);
+            const dead = vh * 0.3, run = Math.max(1, r.height - vh - dead);
             const s = Math.min(1, Math.max(0, (-r.top - dead) / run));
-            const v = Math.min(1, Math.max(f(ms), scrollMap(el)(s))).toFixed(4);
+            const base = f(ms), v = Math.min(1, base + s * (1 - base)).toFixed(4);
             if (last.get(el) !== v) { last.set(el, v); el.style.setProperty('--p', v); }
             if (ms < end) {
               if (window.__lenis && !window.__lenis.isStopped) window.__lenis.stop();

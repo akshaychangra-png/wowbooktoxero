@@ -68,11 +68,17 @@ export default function DashStage() {
         state.textContent = key >= 100 ? 'Balanced' : 'AI-Validated';
       }
       if (overlay) {
-        const r = win.getBoundingClientRect();
-        const top = r.bottom - r.height * sheet, rad = 22 * s;
+        // The clip is in the overlay's own box (it moves with the sticky stage once the section scrolls away),
+        // so measure the window relative to it, not to the viewport.
+        const r = win.getBoundingClientRect(), o = overlay.getBoundingClientRect();
+        const l = r.left - o.left, t = r.top - o.top, b = r.bottom - o.top, rt = r.right - o.left;
+        const top = b - (b - t) * sheet, rad = 22 * s;
         overlay.style.clipPath = sheet <= 0 ? 'inset(50% 50% 50% 50%)'
-          : `inset(${Math.max(0, top).toFixed(1)}px ${Math.max(0, vw - r.right).toFixed(1)}px ${Math.max(0, vh - r.bottom).toFixed(1)}px ${Math.max(0, r.left).toFixed(1)}px round ${rad.toFixed(1)}px)`;
+          : sheet >= 1 && t <= 0 && l <= 0 && rt >= o.width && b >= o.height ? 'none'
+          : `inset(${Math.max(0, top).toFixed(1)}px ${Math.max(0, o.width - rt).toFixed(1)}px ${Math.max(0, o.height - b).toFixed(1)}px ${Math.max(0, l).toFixed(1)}px round ${rad.toFixed(1)}px)`;
         overlay.inert = sheet < 0.98;
+        // Fully under the sheet: hide the window so nothing of it can show at the edges.
+        win.style.visibility = sheet >= 1 ? 'hidden' : '';
       }
     };
     const frame = time => { raf = 0; paint(time); if (visible && !reduce) raf = requestAnimationFrame(frame); };

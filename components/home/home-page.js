@@ -6,6 +6,7 @@ import Footer from '@/components/layout/footer';
 import PhoneStage from '@/components/home/phone-stage';
 import BuiltLaptop from '@/components/home/built-laptop';
 import ProcessDeck from '@/components/home/process-deck';
+import PlanQuote from '@/components/home/plan-quote';
 import HomeMotion from '@/components/motion/home-motion';
 import * as c from '@/content/home';
 import '@/styles/home.css';
@@ -96,15 +97,15 @@ export default function HomePage() {
             <figure className="hp-screen-inner">
               <span className="hp-quote-mark" aria-hidden="true">“</span>
               <blockquote>{c.testimonial.quote}</blockquote>
-              <div className="hp-screen-cards">
-                <figcaption className="hp-quote-card hp-fly hp-fly-l">
+              <div className="hp-screen-cards hp-fly">
+                <figcaption className="hp-quote-card">
                   <span className="hp-avatar" aria-hidden="true"><img src={c.testimonial.photo} alt="" width="160" height="160" loading="lazy" decoding="async" /></span>
                   <span><strong>{c.testimonial.name}</strong><small>{c.testimonial.role}</small></span>
                   <span className="hp-stars" aria-hidden="true">★★★★★</span>
                 </figcaption>
-                <aside className="hp-quote-cta hp-fly hp-fly-r">
-                  <h3>{c.testimonial.ctaTitle}</h3>
-                  <p>{c.testimonial.ctaText}</p>
+                <aside className="hp-quote-cta">
+                  <div><h3>{c.testimonial.ctaTitle}</h3>
+                  <p>{c.testimonial.ctaText}</p></div>
                   <a className="hp-btn hp-btn-dark" href={c.testimonial.ctaHref}>{c.testimonial.ctaLabel}<Arrow /></a>
                 </aside>
               </div>
@@ -185,6 +186,12 @@ export default function HomePage() {
             <span className="hp-eyebrow">{c.pricing.eyebrow}</span>
             <Blur id="pricing-title" lines={c.pricing.title} />
             <p className="hp-rise" data-reveal>{c.pricing.lead}</p>
+            <ul className="hp-routes" aria-label="Migration paths">
+              {c.pricing.routes.map(([from, to, label, href]) => <li key={href}><a href={href}>
+                <span className="hp-route-marks"><Logo brand={from} /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg><Logo brand={to} /></span>
+                <span>{label}</span>
+              </a></li>)}
+            </ul>
           </div>
           <div className="hp-plan-stage" data-reveal>
             <span className="hp-plan-ghost hp-plan-ghost-0" aria-hidden="true" />
@@ -194,7 +201,7 @@ export default function HomePage() {
               <p>{c.pricing.scope}</p>
               <div className="hp-price"><strong>{c.pricing.price}</strong><span>{c.pricing.unit}</span></div>
               <ul>{c.pricing.features.map(f => <li key={f}><Check />{f}</li>)}</ul>
-              <a className="hp-btn hp-btn-primary" href={c.pricing.href}>{c.pricing.label}<Arrow /></a>
+              <PlanQuote />
             </article>
           </div>
         </div>

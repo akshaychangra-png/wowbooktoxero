@@ -172,25 +172,27 @@
 .hp-quote-mark{display:block;height:.55em;font-size:150px;line-height:1;font-weight:800;background:linear-gradient(140deg,var(--cobalt-2),var(--xero));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hp-screen blockquote{margin:0;font-size:clamp(22px,3vw,44px);line-height:1.22;letter-spacing:-.03em;font-weight:750;
   color:color-mix(in srgb,var(--ink) calc(45% + var(--z) * 55%),#8d9ab4);filter:blur(calc((1 - var(--z)) * 2.5px))}
-.hp-screen-cards{display:flex;justify-content:center;align-items:flex-start;gap:clamp(16px,4vw,56px);margin-top:clamp(24px,4vh,48px);text-align:left;perspective:1000px}
-.hp-quote-card{display:inline-flex;align-items:center;gap:14px;padding:12px 20px 12px 12px;border-radius:999px;background:#fff;box-shadow:0 20px 50px -24px rgba(11,26,68,.45);flex:none}
+.hp-screen-cards{display:flex;align-items:center;gap:clamp(20px,3vw,40px);width:min(1040px,100%);margin:clamp(24px,4vh,48px) auto 0;padding:clamp(18px,2vw,24px) clamp(18px,2.4vw,28px);text-align:left;border-radius:28px;background:#fff;border:1px solid #e1eaf8;box-shadow:0 40px 80px -36px rgba(11,26,68,.45)}
+.hp-quote-card{display:flex;align-items:center;gap:14px;flex:none;padding-right:clamp(20px,3vw,40px);border-right:1px solid #e3eaf6}
 .hp-quote-card strong{display:block;font-size:17px}.hp-quote-card small{display:block;color:var(--muted);font-size:13px}
 .hp-avatar{flex:none;display:grid;place-items:center;width:52px;height:52px;padding:2.5px;border-radius:50%;background:linear-gradient(140deg,var(--cobalt),var(--xero));box-shadow:0 8px 18px rgba(21,89,245,.28)}
 .hp-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff}
 .hp-stars{color:#f5b301;letter-spacing:2px;font-size:14px;margin-left:6px}
-.hp-quote-cta{width:min(400px,100%);padding:28px;border-radius:28px;background:#fff;box-shadow:0 40px 80px -36px rgba(11,26,68,.45);border:1px solid #e1eaf8}
+.hp-quote-cta{flex:1;display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);min-width:0}
+.hp-quote-cta>div{flex:1;min-width:0}
+.hp-quote-cta .hp-btn{flex:none}
 .hp-quote-cta h3{font-size:22px;letter-spacing:-.03em;line-height:1.15}
-.hp-quote-cta p{color:var(--muted);margin:10px 0 20px;line-height:1.55;font-size:15px}
-.hp-fly{opacity:var(--c);will-change:transform}
-.hp-fly-l{transform:translate3d(calc((1 - var(--c)) * -30vw),calc((1 - var(--c)) * 40vh),0) rotateX(calc((1 - var(--c)) * 40deg)) rotate(calc((1 - var(--c)) * -24deg - 3deg))}
-.hp-fly-r{transform:translate3d(calc((1 - var(--c)) * 30vw),calc((1 - var(--c)) * 50vh),0) rotateX(calc((1 - var(--c)) * 40deg)) rotate(calc((1 - var(--c)) * 22deg + 2.5deg))}
+.hp-quote-cta p{color:var(--muted);margin:6px 0 0;line-height:1.55;font-size:15px}
+.hp-fly{opacity:var(--c);will-change:transform;transform:translate3d(0,calc((1 - var(--c)) * 22vh),0)}
 @media (max-width:760px){
   .hp-screen{padding:100px 18px 24px}
   .hp-screen-inner{transform:translate3d(0,calc(var(--c) * -2vh),0) scale(calc(.86 + var(--ts) * .14))}
   .hp-quote-mark{font-size:100px}
   .hp-screen blockquote{font-size:20px}
-  .hp-screen-cards{flex-direction:column;align-items:center;gap:14px}
-  .hp-quote-cta{padding:20px;border-radius:22px}.hp-quote-cta h3{font-size:18px}.hp-quote-cta p{font-size:14px;margin:6px 0 14px}
+  .hp-screen-cards{flex-direction:column;align-items:stretch;gap:16px;padding:18px;border-radius:22px}
+  .hp-quote-card{padding:0 0 16px;border-right:0;border-bottom:1px solid #e3eaf6}
+  .hp-quote-cta{flex-direction:column;align-items:stretch;gap:14px}
+  .hp-quote-cta h3{font-size:18px}.hp-quote-cta p{font-size:14px}
   .hp-quote-cta .hp-btn{padding:12px 18px;font-size:15px}
 }
 @media (max-height:720px) and (min-width:761px){.hp-screen blockquote{font-size:clamp(20px,2.4vw,34px)}.hp-quote-cta p{display:none}}
@@ -461,7 +463,33 @@
 .hp-plan ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
 .hp-plan li{display:flex;gap:10px;align-items:center;font-weight:600}
 .hp-plan li svg{width:22px;height:22px;padding:4px;border-radius:50%;background:#e4f5e1;fill:none;stroke:var(--qb-dark);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.hp-plan .hp-btn{width:100%;justify-content:center}
+.hp-plan .hp-btn{width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit}
+.hp-plan .hp-btn:disabled{opacity:.7;cursor:progress}
+.hp-plan ul{margin-bottom:22px}
+/* Quote form inside the plan card */
+.hp-plan-form{border-top:1px solid #e3eaf6;padding-top:20px}
+.hp-plan-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.hp-plan-fields label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--ink);min-width:0}
+.hp-plan-wide{grid-column:1 / -1}
+.hp-plan-fields input,.hp-plan-fields select{width:100%;min-width:0;height:44px;padding:0 14px;border-radius:12px;border:1px solid #d5e0f2;background:#f7faff;font:inherit;font-size:15px;font-weight:500;color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.hp-plan-fields select{appearance:none;padding-right:36px;background:#f7faff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234e5a74' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/16px no-repeat}
+.hp-plan-fields input:focus,.hp-plan-fields select:focus{outline:none;border-color:var(--cobalt);background-color:#fff;box-shadow:0 0 0 4px rgba(8,72,220,.12)}
+.hp-plan .hp-plan-est{align-self:end;display:flex;flex-direction:column;justify-content:center;height:44px;padding:0 14px;border-radius:12px;background:#eef4ff;margin:0!important}
+.hp-plan-est small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hp-plan-est strong{font-size:17px;line-height:1.1;color:var(--cobalt)}
+.hp-plan .hp-plan-note{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center}
+.hp-plan-note a{color:var(--cobalt);font-weight:700}
+.hp-plan-done{border-top:1px solid #e3eaf6;padding-top:20px;text-align:center}
+.hp-plan-done strong{display:block;font-size:18px}.hp-plan .hp-plan-done p{color:var(--muted);margin-top:6px;font-size:15px}
+@media (max-width:420px){.hp-plan{padding:24px}.hp-plan-fields{grid-template-columns:1fr}}
+/* The four paths under the pricing lead */
+.hp-routes{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp-routes a{display:flex;flex-direction:column;gap:10px;height:100%;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid #dfe8f7;box-shadow:0 18px 36px -28px rgba(11,26,68,.4);text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;line-height:1.35;transition:transform .25s var(--ease),border-color .25s ease,box-shadow .25s ease}
+.hp-routes a:hover{transform:translateY(-3px);border-color:#b9cdf2;box-shadow:0 24px 40px -26px rgba(11,26,68,.45)}
+.hp-route-marks{display:flex;align-items:center;gap:6px}
+.hp-route-marks svg{width:16px;height:16px;fill:none;stroke:#8da0c4;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hp-routes .hp-qb,.hp-routes .hp-xero{width:30px;height:30px}
+@media (max-width:420px){.hp-routes{grid-template-columns:1fr}.hp-routes a{flex-direction:row;align-items:center}}
 @media (max-width:900px){.hp-pricing-grid{grid-template-columns:1fr}}
 
 /* 9. Deadline --------------------------------------------------------------- */
@@ -476,12 +504,16 @@
 .hp-ring-0{inset:6%;animation:hp-spin 40s linear infinite}.hp-ring-1{inset:24%;border-style:solid;border-color:rgba(150,190,255,.18)}
 .hp-orbit-core{position:relative;z-index:1;display:grid;place-items:center;gap:8px;width:42%;aspect-ratio:1;border-radius:50%;text-align:center;
   background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 14px rgba(255,181,71,.06),0 30px 60px -20px rgba(0,0,0,.6);align-content:center}
-.hp-orbit-core .hp-qb{width:66px;height:66px;filter:grayscale(.75) brightness(.85)}
+.hp-orbit-core .hp-qb{width:66px;height:66px;box-shadow:0 10px 24px -8px rgba(44,160,28,.6)}
 .hp-orbit-core small{font-weight:700;color:rgba(220,232,255,.7);font-size:13px}
-.hp-orbiter{position:absolute;inset:6%;animation:hp-spin 22s linear infinite}
+.hp-orbiter{position:absolute;inset:6%;animation:hp-orbit 22s linear infinite}
 .hp-orbiter-1{animation-delay:-11s}
+/* Each badge turns back by exactly what its ring turns (same duration and delay, on the separate rotate
+   property so the centring translate is untouched), so logos and labels always stay upright. */
+@keyframes hp-orbit{from{rotate:0deg}to{rotate:360deg}}
+@keyframes hp-upright{from{rotate:0deg}to{rotate:-360deg}}
 .hp-orbiter>span{position:absolute;left:50%;top:0;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;
-  transform:translate(-50%,-50%);animation:hp-spin 22s linear infinite reverse;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+  translate:-50% -50%;animation:hp-upright 22s linear infinite;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
 .hp-orbiter-1>span{animation-delay:-11s}
 .hp-orbiter-0>span{padding:8px}
 .hp-orbiter .hp-xero,.hp-orbiter .hp-qb{width:40px;height:40px}

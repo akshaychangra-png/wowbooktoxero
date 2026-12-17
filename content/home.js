@@ -119,6 +119,13 @@ export const pricing = {
   features: ['Class tracking & formatting preserved', 'Multi-currency transaction support', 'AI-validated to the penny', 'Reviewed by a certified accountant', '6 months free WOW Backup included'],
   label: 'Get started',
   href: '/get-quote',
+  // The four paths the flat rate covers, shown as logo chips under the lead: [from, to, label, link].
+  routes: [
+    ['qb', 'xero', 'QuickBooks Desktop to Xero', '/quickbooks-desktop-to-xero'],
+    ['qb', 'qb', 'QuickBooks Desktop to QuickBooks Online', '/quickbooks-desktop-to-quickbooks-online'],
+    ['qb', 'xero', 'QuickBooks Online to Xero', '/quickbooks-online-to-xero'],
+    ['xero', 'qb', 'Xero to QuickBooks Online', '/xero-to-quickbooks-online'],
+  ],
 };
 
 export const deadline = {

@@ -18,6 +18,24 @@ function estimateTotal(pricing, files, priorYears) {
 const hubspotPortal = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID;
 const hubspotForm = process.env.NEXT_PUBLIC_HUBSPOT_QUOTE_FORM_ID;
 
+// Sends a quote request the same way everywhere on the site: to the HubSpot form when it is configured, otherwise
+// it prepares an email to support. Returns { state: 'sent' | 'error' | 'draft', draft? }.
+export async function sendQuoteRequest({ name, email, phone, summary, subject }) {
+  if (hubspotPortal && hubspotForm) {
+    const fields = [['firstname', name], ['email', email], ['phone', phone], ['message', summary]]
+      .filter(([, value]) => value).map(([field, value]) => ({ name: field, value: String(value) }));
+    try {
+      const response = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${hubspotPortal}/${hubspotForm}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }),
+      });
+      return { state: response.ok ? 'sent' : 'error' };
+    } catch { return { state: 'error' }; }
+  }
+  const body = ['Name: ' + name, 'Email: ' + email, 'Phone: ' + (phone || '—'), '', summary].join('\n');
+  return { state: 'draft', draft: 'mailto:' + supportEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) };
+}
+
 function QuoteForm({ route, files, years, total }) {
   const [state, setState] = useState('idle');
   const [draft, setDraft] = useState('');
@@ -25,22 +43,10 @@ function QuoteForm({ route, files, years, total }) {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
     const summary = `${route.source} → ${route.target}, ${files} file${files === 1 ? '' : 's'}, ${years} year${years === 1 ? '' : 's'} of history, estimate ${total}`;
-    if (hubspotPortal && hubspotForm) {
-      setState('sending');
-      const fields = [['firstname', values.get('name')], ['email', values.get('email')], ['phone', values.get('phone')], ['message', summary]]
-        .filter(([, value]) => value).map(([name, value]) => ({ name, value: String(value) }));
-      try {
-        const response = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${hubspotPortal}/${hubspotForm}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }),
-        });
-        setState(response.ok ? 'sent' : 'error');
-      } catch { setState('error'); }
-      return;
-    }
-    const body = ['Name: ' + values.get('name'), 'Email: ' + values.get('email'), 'Phone: ' + (values.get('phone') || '—'), '', summary].join('\n');
-    setDraft('mailto:' + supportEmail + '?subject=' + encodeURIComponent(`${route.source} to ${route.target} quote request`) + '&body=' + encodeURIComponent(body));
-    setState('draft');
+    if (hubspotPortal && hubspotForm) setState('sending');
+    const result = await sendQuoteRequest({ name: values.get('name'), email: values.get('email'), phone: values.get('phone'), summary, subject: `${route.source} to ${route.target} quote request` });
+    if (result.draft) setDraft(result.draft);
+    setState(result.state);
   }
   if (state === 'sent') return <div className="quote-form quote-done" role="status"><strong>Thanks, your request is in.</strong><p>We’ll email a formal quote within 2 business hours.</p></div>;
   return <form className="quote-form" onSubmit={submit}>

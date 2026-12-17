@@ -1,21 +1,23 @@
-// Homepage copy, taken word for word from the live wowbookswitch.com homepage (Dec 2026).
-// The redesign changes layout and motion only. Edit wording here, not in the sections.
+// Homepage copy. It started word for word from the live wowbookswitch.com homepage (Dec 2026); on 17 Dec 2026
+// the client's meeting notes asked for clearer, direction-specific wording (migrate from QuickBooks to Xero and
+// back, not "QuickBooks conversion"), fixed grammar, no 24/7 or zero-data-loss claims, and a renamed process.
+// Edit wording here, not in the sections.
 
 const live = 'https://wowbookswitch.com';
 
 export const meta = {
-  // Title, description and social tags match the live homepage word for word (Dec 2026), for SEO parity at cutover.
+  // Title as on the live homepage; the description now names the migration directions (17 Dec 2026 notes).
   title: 'QuickBooks Migration & Xero Migration | WOW BookSwitch',
-  description: 'AI-validated accounting software migration for QuickBooks Online migration, QuickBooks conversion, and Xero migration. $399 flat in 1-3 business days.',
+  description: 'AI-validated, CPA-reviewed migration between QuickBooks and Xero: QuickBooks Desktop or Online to Xero, Xero to QuickBooks Online, and QuickBooks Desktop to Online. $399 flat in 1-3 business days.',
   ogTitle: 'QuickBooks Migration & Xero Migration | WOW BookSwitch',
-  ogDescription: 'AI-validated accounting software migration for QuickBooks Online migration, QuickBooks conversion, and Xero migration. $399 flat in 1-3 business days.',
+  ogDescription: 'AI-validated, CPA-reviewed migration between QuickBooks and Xero: QuickBooks Desktop or Online to Xero, Xero to QuickBooks Online, and QuickBooks Desktop to Online. $399 flat in 1-3 business days.',
 };
 
 export const hero = {
-  // H1 word for word from the live homepage (Dec 2026).
-  title: 'Accounting software migration made easy.',
-  accent: 'easy.',   // the word the headline highlights (the promise); the text itself is unchanged
-  lead: 'Choose your QuickBooks migration, QuickBooks Online migration, or Xero migration path below. Our AI validation and CPA-reviewed QuickBooks conversion guarantees 95%+ accuracy in 1-3 business days.',
+  // The H1 names both platforms so the four paths below read at once (17 Dec 2026 notes).
+  title: 'QuickBooks and Xero migration made easy.',
+  accent: 'easy.',   // the word the headline highlights (the promise)
+  lead: 'Pick your path below to migrate between QuickBooks and Xero. Every file is AI-validated and reviewed by a CPA, with 95%+ accuracy guaranteed in 1-3 business days.',
 };
 
 // [from, to, href, fromBrand, toBrand]
@@ -30,18 +32,19 @@ export const trust = ['95% Accuracy Guarantee', 'AI-Validated + CPA-Reviewed', '
 
 export const proof = {
   eyebrow: 'TRUSTED WORLDWIDE',
-  title: 'Proven QuickBooks & Xero Migration at Scale',
+  title: 'Proven Migration Between QuickBooks and Xero',
   // Desktop autoplay pacing, as "ms progress" points (see home-motion.js): the phone rises (0-.25), the stats
   // land while the ring fills (to .38), and the ring reaches 100% with all four stats in place (.445), where it
   // rests. Scrolling on then zooms into the screen for the testimonial.
   timeline: '0 0, 1050 .25, 2100 .38, 3000 .445',
-  lead: 'Join thousands of accounting firms using WOW BookSwitch for AI-validated QuickBooks conversion and Xero migration across client portfolios.',
-  // [figure, label, line, 3D icon]. The first three are the live homepage's stats; the 95%+ card uses the live
-  // site's accuracy guarantee ("We will convert it with 95%+ accuracy or give you a full refund").
+  lead: 'Accounting firms use WOW BookSwitch to move client files between QuickBooks and Xero, with a fully automated process that is AI-validated and checked by a CPA.',
+  // [figure, label, line, 3D icon], positioned top left, top right, bottom right, bottom left. Per the 17 Dec 2026
+  // notes: 1,000+ files, 95% accuracy, CPA-validated, and the most weight on the automated, AI-validated process;
+  // no 24/7 support or zero-data-loss claims.
   stats: [
-    ['10k+', 'Files migrated', 'Securely transitioned to the cloud', '/icons3d/secure-upload.webp'],
-    ['0', 'Data loss', 'Full historical data integrity maintained', '/icons3d/security-shield.webp'],
-    ['24/7', 'Expert support', 'We are here when you need us most', '/icons3d/support-headset.svg'],
+    ['1,000+', 'Files migrated', 'Moved between QuickBooks and Xero', '/icons3d/secure-upload.webp'],
+    ['AI', 'Fully automated', 'AI validates every balance against your source file', '/icons3d/custom-reports.webp'],
+    ['CPA', 'CPA-validated', 'A certified accountant reviews every file', '/story-icons/verified.webp'],
     ['95%+', 'Accuracy guarantee', 'Converted with 95%+ accuracy or a full refund', '/icons3d/reconciled-status.webp'],
   ],
 };
@@ -55,24 +58,30 @@ export const testimonial = {
   ctaText: 'Replace migration headaches with sheer relief. You deserve a transition this smooth.',
   ctaLabel: 'Experience it yourself',
   ctaHref: '/get-quote',
+  // Joni's conversation video (the landscape one on the service pages), played in the quote box.
+  video: '/testimonial.mp4',
+  poster: '/testimonial-poster.webp',
+  videoLabel: 'Watch the full conversation with Joni',
 };
 
 export const process = {
-  title: 'Our QuickBooks Migration & Xero Conversion Process',
-  lead: 'Every accounting software migration follows our four-stage process. Whether it’s a QuickBooks migration to Xero or a QuickBooks Online migration to a different platform, the steps below ensure your data arrives accurate and audit-ready.',
+  title: 'How We Migrate Between QuickBooks and Xero',
+  lead: 'Every migration follows the same four steps, whether you are moving from QuickBooks to Xero or from Xero to QuickBooks Online. Each step makes sure your data arrives accurate and audit-ready.',
+  // Step order and names from the 17 Dec 2026 notes: secure data extraction, AI validation and mapping, migrate
+  // data, then CPA review and delivery.
   steps: [
-    { tab: 'Extract & Parse Source Data', title: 'Secure Data Extraction', icon: 'secure-upload',
-      text: 'We start by securely connecting to your legacy software to extract every line of historical data. Our system parses years of messy records, standardizing the format and preparing it for seamless transfer without losing a single transaction.',
-      points: ['Secure, read-only data extraction', 'Complete historical record preservation', 'Class tracking & formatting preserved'] },
+    { tab: 'Secure Data Extraction', title: 'Secure Data Extraction', icon: 'secure-upload',
+      text: 'We start by securely connecting to your current software with read-only access and extracting every line of your historical data, ready for the move.',
+      points: ['Secure, read-only data extraction', 'Complete historical records', 'Class tracking & formatting preserved'] },
     { tab: 'AI Validation & Mapping', title: 'AI Validation + Mapping', icon: 'custom-reports',
-      text: 'Most tools just run scripts and hope for the best. We use proprietary AI to intelligently map your Chart of Accounts and instantly validate your Trial Balance, Balance Sheet, and P&L against the source data to catch discrepancies before they happen.',
-      points: ['Trial balance matched to the penny', 'Chart of accounts perfectly mapped', 'Multi-currency transactions validated'] },
-    { tab: 'Human CPA Review', title: 'Expert Human CPA Review', icon: 'reconciled-status',
-      text: 'AI does the heavy lifting, but human expertise ensures perfection. Our in-house CPAs manually review your reconciled accounts, investigate any anomalies, and make necessary correcting entries to guarantee your books are audit-ready.',
-      points: ['Manual anomaly investigation', 'Expert correcting journal entries', 'Audit-ready verification'] },
-    { tab: 'Delivery of Balanced File', title: 'Seamless Handover', icon: 'security-shield',
-      text: 'Once verified, we securely hand over the keys to your new, perfectly balanced accounting file. You and your clients can immediately log in and pick up exactly where you left off, with zero downtime and absolute confidence in the numbers.',
-      points: ['Zero downtime transition', 'Immediate login access', '100% data integrity guarantee'] },
+      text: 'Most tools just run scripts and hope for the best. Our proprietary AI maps your chart of accounts and validates your trial balance, balance sheet and P&L against the source data, so discrepancies are caught before anything moves.',
+      points: ['Trial balance matched to the penny', 'Chart of accounts mapped', 'Multi-currency transactions validated'] },
+    { tab: 'Migrate Data', title: 'Fully Automated Migration', icon: 'switch',
+      text: 'With the mapping validated, our fully automated process moves your lists, transactions and history into the new platform. No one re-keys your data by hand.',
+      points: ['Fully automated, no manual data entry', 'Lists, transactions and history moved together', 'Formatting and class tracking kept'] },
+    { tab: 'CPA Review & Delivery', title: 'CPA Review & Delivery', icon: 'reconciled-status',
+      text: 'Our in-house CPAs review your reconciled accounts, investigate any anomalies and post correcting entries. Then we hand over your balanced file, so you and your clients can log in and pick up where you left off.',
+      points: ['Manual anomaly investigation', 'Expert correcting journal entries', 'Balanced, audit-ready file delivered'] },
   ],
 };
 
@@ -91,8 +100,8 @@ export const challenge = {
 };
 
 export const compare = {
-  title: 'QuickBooks Conversion & Xero Migration: How WOW BookSwitch Compares',
-  lead: 'For QuickBooks migration and Xero migration, accounting firms choose WOW BookSwitch for verified accounting software migration over DIY scripts and manual entry. Here’s why.',
+  title: 'Migrating Between QuickBooks and Xero: How WOW BookSwitch Compares',
+  lead: 'To migrate from QuickBooks to Xero, or from Xero to QuickBooks Online, accounting firms choose WOW BookSwitch over DIY scripts and manual entry. Here’s why.',
   features: ['Turnaround Time', 'Accuracy Guarantee', 'Data Security', 'Human CPA Review', 'AI Validation'],
   columns: [
     ['DIY / Scripts', ['Weeks (Your time)', 'None', 'Local / Varies', 'No', 'No']],
@@ -111,7 +120,7 @@ export const builtBy = {
 export const pricing = {
   eyebrow: 'TRANSPARENT PRICING',
   title: ['One flat rate.', 'All four paths.'],
-  lead: 'One flat rate covers every accounting software migration path: QuickBooks Desktop migration to Xero, QuickBooks Online migration to Xero, Xero to QuickBooks Online, and conversion from QuickBooks Desktop to QuickBooks Online. Simple, predictable pricing.',
+  lead: 'One flat rate covers all four migration paths: QuickBooks Desktop to Xero, QuickBooks Online to Xero, Xero to QuickBooks Online, and QuickBooks Desktop to QuickBooks Online. Simple, predictable pricing.',
   plan: 'Standard Migration',
   scope: 'Up to 3 years history + current year',
   price: '$399',
@@ -131,7 +140,7 @@ export const pricing = {
 export const deadline = {
   eyebrow: 'CRITICAL DEADLINE',
   title: 'QuickBooks Desktop End of Life: Time for a Clean QuickBooks Migration',
-  text: 'Intuit has ended support for legacy QuickBooks Desktop versions (2022 in May 2025 and 2023 on May 31, 2026) and stopped new Pro and Premier US sales. Operating on unsupported software exposes your firm to security risks and failed bank feeds. The cleanest next step is a QuickBooks migration to Xero or a QuickBooks Online migration—and WOW BookSwitch handles every QuickBooks conversion with full historical data.',
+  text: 'Intuit has ended support for legacy QuickBooks Desktop versions (2022 in May 2025 and 2023 on May 31, 2026) and stopped new Pro and Premier US sales. Operating on unsupported software exposes your firm to security risks and failed bank feeds. The cleanest next step is to migrate from QuickBooks Desktop to Xero or to QuickBooks Online, and WOW BookSwitch moves your historical data with it.',
   label: 'Migrate now',
   href: '/quickbooks-desktop-to-quickbooks-online',
   timeline: [

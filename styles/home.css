@@ -71,11 +71,12 @@
 @keyframes sp-shimmer{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .hp-hero-copy p{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:rgba(225,235,255,.82);max-width:600px;margin:26px auto 0}
 .hp-paths{list-style:none;margin:0;padding:0}
-.hp-path{perspective:900px;animation:hp-flip-in 1.2s var(--ease) both,hp-bob 6s ease-in-out infinite;animation-delay:calc(.25s + var(--i) * .12s),calc(var(--i) * -1.4s)}
-.hp-path a{position:relative;display:grid;gap:4px;width:230px;padding:18px 18px 16px;border-radius:24px;text-decoration:none;color:var(--ink);
+.hp-path{animation:hp-path-in .9s var(--ease) both;animation-delay:calc(.35s + var(--i) * .1s)}
+@keyframes hp-path-in{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
+.hp-path a{position:relative;display:grid;gap:4px;height:100%;padding:18px 18px 16px;border-radius:24px;text-decoration:none;color:var(--ink);
   background:linear-gradient(150deg,#fff,#e9f1ff);box-shadow:0 30px 60px -22px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.7);
-  transform:var(--tilt) translate3d(calc(var(--dx) * var(--p,0) * 46vw),calc(var(--p,0) * -26vh),0) rotate(calc(var(--dr) * var(--p,0) * 1deg));
-  opacity:calc(1 - var(--p,0) * 1.2);transition:box-shadow .3s}
+  transform:translate3d(0,calc(var(--p,0) * -8vh),0);opacity:calc(1 - var(--p,0) * 1.2);transition:box-shadow .3s,translate .3s var(--ease)}
+.hp-path a:hover{translate:0 -4px}
 .hp-path a:hover{box-shadow:0 34px 70px -20px rgba(19,181,234,.55),inset 0 0 0 2px var(--xero)}
 .hp-path-logos{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .hp-path-logos svg{width:18px;height:18px;fill:none;stroke:#8aa0c8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -83,20 +84,9 @@
 .hp-path strong{font-size:19px;letter-spacing:-.02em}
 .hp-path-go{position:absolute;right:16px;top:18px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;transition:transform .3s var(--ease),background .3s}
 .hp-path a:hover .hp-path-go{transform:rotate(-45deg);background:var(--cobalt)}
-@media (min-width:1180px){
-  .hp-paths{position:absolute;inset:0;pointer-events:none}
-  .hp-path{position:absolute;pointer-events:auto}
-  .hp-path-0{left:max(2.5%,calc(50% - 640px));top:13%;--tilt:rotateY(24deg) rotateZ(-7deg);--dx:-1;--dr:-30}
-  .hp-path-1{left:max(5%,calc(50% - 600px));bottom:12%;--tilt:rotateY(18deg) rotateZ(6deg);--dx:-1;--dr:24}
-  .hp-path-2{right:max(2.5%,calc(50% - 640px));top:13%;--tilt:rotateY(-24deg) rotateZ(7deg);--dx:1;--dr:30}
-  .hp-path-3{right:max(5%,calc(50% - 600px));bottom:12%;--tilt:rotateY(-18deg) rotateZ(-6deg);--dx:1;--dr:-24}
-}
-@media (max-width:1179px){
-  .hp-hero-inner{gap:40px;align-content:center}
-  .hp-paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(1000px,100%)}
-  .hp-path a{width:auto;--dx:0;--dr:0;--tilt:rotateX(8deg)}
-  .hp-path:nth-child(odd) a{--tilt:rotateY(10deg) rotateZ(-2deg)}.hp-path:nth-child(even) a{--tilt:rotateY(-10deg) rotateZ(2deg)}
-}
+/* The four paths sit straight, in one row under the headline (two by two on phones). */
+.hp-hero-inner{gap:clamp(32px,5vh,52px);align-content:center}
+.hp-paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:min(1080px,100%)}
 @media (max-width:860px){.hp-paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.hp-path a{padding:14px;border-radius:20px}.hp-path strong{font-size:16px}.hp-path-from{font-size:12px}.hp-path-go{width:26px;height:26px;right:12px;top:14px}.hp-qb,.hp-xero{width:28px;height:28px}}
 @keyframes hp-flip-in{from{opacity:0;transform:rotateY(88deg) translateY(30px) scale(.7)}to{opacity:1;transform:none}}
@@ -180,6 +170,9 @@
 .hp-screen blockquote{margin:0;font-size:clamp(22px,3vw,44px);line-height:1.22;letter-spacing:-.03em;font-weight:750;
   color:color-mix(in srgb,var(--ink) calc(45% + var(--z) * 55%),#8d9ab4);filter:blur(calc((1 - var(--z)) * 2.5px))}
 .hp-screen-cards{display:flex;align-items:center;gap:clamp(20px,3vw,40px);width:min(1040px,100%);margin:clamp(24px,4vh,48px) auto 0;padding:clamp(18px,2vw,24px) clamp(18px,2.4vw,28px);text-align:left;border-radius:28px;background:#fff;border:1px solid #e1eaf8;box-shadow:0 40px 80px -36px rgba(11,26,68,.45)}
+.hp-quote-video{flex:none;width:clamp(200px,24vw,300px);aspect-ratio:16/9;border-radius:16px;background:#0b1a44;object-fit:cover;box-shadow:0 18px 36px -20px rgba(11,26,68,.6)}
+.hp-quote-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.hp-quote-body .hp-quote-card{padding:0 0 14px;border-right:0;border-bottom:1px solid #e3eaf6}
 .hp-quote-card{display:flex;align-items:center;gap:14px;flex:none;padding-right:clamp(20px,3vw,40px);border-right:1px solid #e3eaf6}
 .hp-quote-card strong{display:block;font-size:17px}.hp-quote-card small{display:block;color:var(--muted);font-size:13px}
 .hp-avatar{flex:none;display:grid;place-items:center;width:52px;height:52px;padding:2.5px;border-radius:50%;background:linear-gradient(140deg,var(--cobalt),var(--xero));box-shadow:0 8px 18px rgba(21,89,245,.28)}
@@ -198,6 +191,7 @@
   .hp-screen blockquote{font-size:20px}
   .hp-screen-cards{flex-direction:column;align-items:stretch;gap:16px;padding:18px;border-radius:22px}
   .hp-quote-card{padding:0 0 16px;border-right:0;border-bottom:1px solid #e3eaf6}
+  .hp-quote-video{width:100%}
   .hp-quote-cta{flex-direction:column;align-items:stretch;gap:14px}
   .hp-quote-cta h3{font-size:18px}.hp-quote-cta p{font-size:14px}
   .hp-quote-cta .hp-btn{padding:12px 18px;font-size:15px}
@@ -432,6 +426,50 @@
 .hp-lap-total,.hp-lap-match{opacity:0}
 @keyframes hp-lap-tick{from{transform:scale(0)}to{transform:scale(1)}}
 @keyframes hp-lap-in{from{opacity:0;transform:translateY(1.4cqw)}to{opacity:1;transform:none}}
+/* Screen only (no laptop): copy on the left, the split screen on the right; stacked on phones. The screen rises
+   in once it's mostly on screen, then the ticks run (the same timings as on the laptop). */
+.hp-built-bare .hp-built-sticky{height:auto;min-height:0;padding:clamp(80px,10vw,130px) 0}
+.hp-built-bare .hp-built-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hp-built-bare .hp-built-copy{max-width:none}
+.hp-built-bare .hp-stagger .hp-line-1,.hp-built-bare .hp-built-copy p{padding-left:0}
+.hp-lap.hp-lap-bare{position:relative;left:auto;top:auto;width:100%;translate:none;transform:none!important;aspect-ratio:16/10.4;pointer-events:none}
+.hp-lap-bare .hp-lap-screen{left:0;top:0;width:100%;height:100%;border-radius:24px;border:1px solid rgba(160,195,255,.35);
+  box-shadow:0 0 0 8px rgba(130,170,255,.06),0 50px 100px -40px rgba(0,0,0,.8),0 0 80px -20px rgba(47,107,255,.55);
+  opacity:0;transform:translate3d(0,40px,0) scale(.97);transition:opacity .7s ease,transform .9s var(--ease)}
+.hp-lap-bare[data-phase='open'] .hp-lap-screen{opacity:1;transform:none}
+.hp-lap-pill.is-ok{color:#1f7a1a;background:rgba(44,160,28,.12)}
+.hp-lap-rows li.is-off{background:rgba(217,45,32,.07);border-radius:1cqw;padding-inline:.8cqw;margin-inline:-.8cqw}
+.hp-lap-rows li.is-off b{color:#d92d20}
+.hp-lap-before .hp-lap-rows li{border-bottom-color:#f5e6e8}
+.hp-lap-flag{flex:none;width:2.1cqw;height:2.1cqw;border-radius:50%;background:#d92d20;color:#fff;font-style:normal;font-weight:900;font-size:1.3cqw;display:grid;place-items:center}
+.hp-lap-dot{flex:none;width:2.1cqw;height:2.1cqw;border-radius:50%;border:.18cqw solid #ecd3d6;box-sizing:border-box}
+.hp-lap-total.is-off b{color:#d92d20}
+.hp-lap-miss{display:flex;align-items:center;gap:1.2cqw;margin-top:auto;font-size:1.5cqw;font-weight:800;color:#b42318;background:rgba(217,45,32,.1);border-radius:1.6cqw;padding:1.3cqw 1.6cqw}
+.hp-lap-miss .hp-lap-flag{background:#d92d20}
+.hp-lap-before .hp-lap-total{opacity:1;border-top-color:#b42318}
+.hp-lap-bare[data-phase='open'] .hp-lap-rows .hp-lap-tick::after{animation:hp-lap-tick .3s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.8s + var(--i) * .12s)}
+.hp-lap-bare[data-phase='open'] .hp-lap-after .hp-lap-total,.hp-lap-bare[data-phase='open'] .hp-lap-match{animation:hp-lap-in .4s ease both;animation-delay:1.6s}
+.hp-lap-bare[data-phase='open'] .hp-lap-match .hp-lap-tick::after{animation:hp-lap-tick .3s cubic-bezier(.34,1.56,.64,1) both;animation-delay:1.8s}
+@media (max-width:860px){
+  .hp-built-bare .hp-built-sticky{padding:72px 0}
+  .hp-built-bare .hp-built-grid{grid-template-columns:1fr;gap:28px}
+  .hp-lap.hp-lap-bare{aspect-ratio:auto;width:100%}
+  .hp-lap-bare .hp-lap-screen{position:relative;height:auto;border-radius:18px}
+  .hp-lap-bare .hp-lap-split{grid-template-columns:1fr;gap:12px;padding:12px}
+  /* Stacked panes get readable px sizes (the desktop sizes scale with the screen's width). */
+  .hp-lap-bare .hp-lap-pane{padding:16px;border-radius:16px}
+  .hp-lap-bare .hp-lap-route{font-size:11px}
+  .hp-lap-bare .hp-lap-title{font-size:22px;margin-top:2px!important}
+  .hp-lap-bare .hp-lap-pill{font-size:11px;padding:4px 10px;margin-top:8px}
+  .hp-lap-bare .hp-lap-rows{margin-top:10px!important}
+  .hp-lap-bare .hp-lap-rows li{font-size:13px;gap:8px;padding:7px 0}
+  .hp-lap-bare .hp-lap-rows li.is-off{padding-inline:6px;margin-inline:-6px;border-radius:8px}
+  .hp-lap-bare .hp-lap-tick,.hp-lap-bare .hp-lap-flag,.hp-lap-bare .hp-lap-dot{width:16px;height:16px}
+  .hp-lap-bare .hp-lap-tick,.hp-lap-bare .hp-lap-dot{border-width:1.5px}
+  .hp-lap-bare .hp-lap-flag{font-size:10px}
+  .hp-lap-bare .hp-lap-total{font-size:14px;margin-top:8px;padding-top:8px;border-top-width:2px}
+  .hp-lap-bare .hp-lap-miss,.hp-lap-bare .hp-lap-match{font-size:13px;gap:8px;padding:10px 12px;border-radius:12px;margin-top:12px}
+}
 
 @media (max-width:860px){
   /* On phones the section is only as tall as the copy plus the laptop at rest (the slot), so there is no
@@ -591,6 +629,7 @@
 
 /* Reduced motion: everything visible and still; the phones hold a resting pose. */
 @media (prefers-reduced-motion:reduce){
+  .hp-path{animation:none}
   .hp *,.hp *::before,.hp *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .bw,.hp-rise,.hp-faq-list details,.hp-backup-card,.hp-plan{opacity:1;filter:none;transform:none}
   .hp-hero .bw,.hp-hero .hp-rise,.hp-hero h1 .bw.is-accent{animation:none}
@@ -612,7 +651,7 @@
    never loads) and becomes a plain column: head, the four stats as a sideways strip, then the testimonial.
    The comparison cards sit straight in a sideways strip with icons; the laptop settles quickly. */
 @media (max-width:760px){
-  .hp-path a{transform:var(--tilt);opacity:1}
+  .hp-path a{transform:none;opacity:1}
   .hp-hero-copy{transform:none;filter:none;opacity:1}
   .hp-fan{flex-direction:row;justify-content:flex-start;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;
     margin-inline:-24px;padding:10px 24px 26px;perspective:none;scrollbar-width:none;overscroll-behavior-x:contain}

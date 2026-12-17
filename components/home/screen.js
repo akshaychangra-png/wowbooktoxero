@@ -1,7 +1,7 @@
 // Draws the phone's screen: a small migration app whose progress follows the scroll.
 // The phone is decorative (aria-hidden); every word here also appears in the page's own text.
 
-const steps = ['Extract & Parse Source Data', 'AI Validation & Mapping', 'Human CPA Review', 'Delivery of Balanced File'];
+const steps = ['Secure Data Extraction', 'AI Validation & Mapping', 'Migrate Data', 'CPA Review & Delivery'];
 const font = (weight, size) => `${weight} ${size}px "Plus Jakarta Sans", system-ui, sans-serif`;
 
 function rr(ctx, x, y, w, h, r) {
@@ -31,10 +31,6 @@ export function drawScreen(ctx, W, H, { progress = 0, scroll = 0, wash = 0, scre
   ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
 
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-  ctx.fillStyle = '#fff'; ctx.font = font(700, 26); ctx.fillText('9:41', 52, 62);
-  ctx.fillStyle = 'rgba(255,255,255,.9)';
-  rr(ctx, 430, 44, 44, 20, 6); ctx.fill();
-  [0, 1, 2, 3].forEach(i => { rr(ctx, 380 + i * 9, 60 - (i + 1) * 4.5, 6, (i + 1) * 4.5, 2); ctx.fill(); });
 
   // As the phone zooms in, the app scrolls up under the sheet rising from the bottom.
   ctx.save();
@@ -120,9 +116,6 @@ function drawLedger(ctx, W, H, { reveal = 1, check = 1, done = 1 } = {}) {
   bg.addColorStop(0, '#f6f9ff'); bg.addColorStop(1, '#e8f0ff');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-  ctx.fillStyle = '#0b1a44'; ctx.font = font(700, 26); ctx.fillText('9:41', 52, 62);
-  rr(ctx, 430, 44, 44, 20, 6); ctx.fill();
-  [0, 1, 2, 3].forEach(i => { rr(ctx, 380 + i * 9, 60 - (i + 1) * 4.5, 6, (i + 1) * 4.5, 2); ctx.fill(); });
 
   ctx.font = font(700, 18); ctx.fillStyle = '#0848dc'; ctx.fillText('QuickBooks Desktop  →  Xero', 44, 140);
   ctx.font = font(800, 40); ctx.fillStyle = '#0b1a44'; ctx.fillText('Trial Balance', 44, 190);

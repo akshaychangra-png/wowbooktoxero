@@ -4,7 +4,7 @@ import SiteHeader from '@/components/layout/site-header';
 import SmoothScroll from '@/components/layout/smooth-scroll';
 import Footer from '@/components/layout/footer';
 import PhoneStage from '@/components/home/phone-stage';
-import BuiltLaptop from '@/components/home/built-laptop';
+import BuiltScreen from '@/components/home/built-screen';
 import ProcessDeck from '@/components/home/process-deck';
 import PlanQuote from '@/components/home/plan-quote';
 import HomeMotion from '@/components/motion/home-motion';
@@ -98,6 +98,8 @@ export default function HomePage() {
               <span className="hp-quote-mark" aria-hidden="true">“</span>
               <blockquote>{c.testimonial.quote}</blockquote>
               <div className="hp-screen-cards hp-fly">
+                <video className="hp-quote-video" controls playsInline preload="none" poster={c.testimonial.poster} src={c.testimonial.video} aria-label={c.testimonial.videoLabel} />
+                <div className="hp-quote-body">
                 <figcaption className="hp-quote-card">
                   <span className="hp-avatar" aria-hidden="true"><img src={c.testimonial.photo} alt="" width="160" height="160" loading="lazy" decoding="async" /></span>
                   <span><strong>{c.testimonial.name}</strong><small>{c.testimonial.role}</small></span>
@@ -108,6 +110,7 @@ export default function HomePage() {
                   <p>{c.testimonial.ctaText}</p></div>
                   <a className="hp-btn hp-btn-dark" href={c.testimonial.ctaHref}>{c.testimonial.ctaLabel}<Arrow /></a>
                 </aside>
+                </div>
               </div>
             </figure>
           </div>
@@ -162,9 +165,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Built by accountants: a laptop opens (once, on its own timer) on a split screen, the manual import that
-          won't balance beside the matched Trial Balance, then moves beside the copy as it comes into focus. */}
-      <section className="hp-built">
+      {/* 7. Built by accountants: the copy beside a split screen, a manual conversion whose trial balance is off next
+          to WOW BookSwitch's, which matches to the penny. */}
+      <section className="hp-built hp-built-bare">
         <div className="hp-built-sticky">
           <div className="hp-dots" aria-hidden="true" />
           <span className="hp-built-glow" aria-hidden="true" />
@@ -173,9 +176,8 @@ export default function HomePage() {
               <Blur lines={c.builtBy.title} className="hp-stagger" />
               <p className="hp-rise" data-reveal>{c.builtBy.text}</p>
             </div>
-            <div className="hp-lap-slot" aria-hidden="true" />
+            <BuiltScreen />
           </div>
-          <BuiltLaptop />
         </div>
       </section>
 

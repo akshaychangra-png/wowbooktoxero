@@ -164,7 +164,9 @@ export default function PhoneStage({ variant = 'dive', screen = 'migrate', class
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 });
-        phone.traverse(o => { if (o.isMesh && o.name === 'Object_18') { o.material = mat; o.renderOrder = -1; } });
+        // Only the screen is shown, with no phone body around it (17 Dec 2026 notes: the phone frame made it
+        // look like a mobile app); it still rises, tilts and dives exactly as the phone did.
+        phone.traverse(o => { if (!o.isMesh) return; if (o.name === 'Object_18') { o.material = mat; o.renderOrder = -1; } else o.visible = false; });
         return { name, phone, pivot, ctx, tex, mat, last: '' };
       });
       const phone = units[0].phone;

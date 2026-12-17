@@ -128,17 +128,24 @@
 .hp-proof-head .hp-eyebrow{color:#7fb1ff}
 .hp-proof-head p{color:rgba(220,232,255,.78);font-size:18px;line-height:1.6;margin-top:16px}
 .hp-stats{margin:0;position:absolute;inset:0;z-index:2;pointer-events:none}
-.hp-stat{position:absolute;width:250px;padding:20px 22px;border-radius:24px;pointer-events:auto;
-  background:linear-gradient(160deg,rgba(30,62,150,.55),rgba(10,24,68,.6));border:1px solid rgba(130,170,255,.24);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);
-  opacity:var(--b)}
-.hp-stat dt{display:grid;gap:10px}
-.hp-stat strong{font-size:52px;line-height:1;letter-spacing:-.05em;background:linear-gradient(120deg,#fff,#8fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hp-stat dt span{justify-self:start;font-size:13px;font-weight:750;padding:6px 12px;border-radius:999px;background:rgba(19,181,234,.18);color:#bfe9ff}
-.hp-stat dd{margin:12px 0 0;font-size:14px;line-height:1.5;color:rgba(220,232,255,.75)}
-.hp-stat-1 dt span{background:rgba(44,160,28,.22);color:#c6f2bd}
-.hp-stat-icon{position:absolute;top:-26px;right:-14px;width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));pointer-events:none}
-.hp-stat-3 dt span{background:rgba(124,92,255,.24);color:#ddd3ff}
+/* Glass stat cards, each in its own colour (--h: glow and border, --pill: label): a tinted glass panel with a
+   lit border, a big white figure, a solid pill, and a soft wave of the card's colour in the bottom corner. */
+.hp-stat{--h:47,128,255;--pill:linear-gradient(90deg,#2f8bff,#1fb6ff);
+  position:absolute;width:260px;padding:22px 24px 24px;border-radius:26px;pointer-events:auto;overflow:hidden;isolation:isolate;
+  background:linear-gradient(150deg,rgba(var(--h),.30),rgba(var(--h),.08) 55%,rgba(8,18,52,.55)),rgba(8,18,52,.55);
+  border:1.5px solid rgba(var(--h),.75);
+  box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 0 28px -4px rgba(var(--h),.55),0 30px 60px -30px rgba(0,0,0,.85);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:var(--b)}
+.hp-stat::after{content:'';position:absolute;z-index:-1;right:-12%;bottom:-28%;width:80%;height:62%;border-radius:50% 50% 0 0 / 70% 70% 0 0;
+  background:linear-gradient(160deg,rgba(var(--h),.55),rgba(var(--h),.05) 70%);transform:rotate(-14deg);filter:blur(.5px);opacity:.75}
+.hp-stat dt{display:grid;gap:12px}
+.hp-stat strong{font-size:54px;line-height:1;letter-spacing:-.05em;color:#fff;text-shadow:0 2px 18px rgba(var(--h),.35)}
+.hp-stat dt span{justify-self:start;font-size:13.5px;font-weight:750;padding:6px 14px;border-radius:999px;background:var(--pill);color:#fff;box-shadow:0 6px 16px -6px rgba(var(--h),.8)}
+.hp-stat dd{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:rgba(232,240,255,.88)}
+.hp-stat-1{--h:28,200,140;--pill:linear-gradient(90deg,#14a86a,#1ec98d)}
+.hp-stat-2{--h:255,166,40;--pill:linear-gradient(90deg,#e08a12,#f5a524)}
+.hp-stat-3{--h:150,104,255;--pill:linear-gradient(90deg,#7a4dff,#a46bff)}
+.hp-stat-icon{position:absolute;top:10px;right:10px;width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));pointer-events:none}
 /* Two cards each side of the phone, staggered; each exits upward at its own speed. */
 .hp-stat-0{right:calc(50% + 190px);top:23%;transform:translate3d(calc((1 - var(--b)) * -140px),calc(var(--o) * -105vh),0) rotate(calc((1 - var(--b)) * -8deg))}
 .hp-stat-1{left:calc(50% + 190px);top:19%;transform:translate3d(calc((1 - var(--b)) * 140px),calc(var(--o) * -95vh),0) rotate(calc((1 - var(--b)) * 8deg))}
@@ -639,7 +646,7 @@
   .hp-proof .hp-stat dt{gap:8px}
   .hp-proof .hp-stat dt span{font-size:11.5px;padding:4px 10px}
   .hp-proof .hp-stat dd{display:block;font-size:13px;margin-top:10px}
-  .hp-proof .hp-stat-icon{top:-18px;right:-4px;width:54px;height:54px}
+  .hp-proof .hp-stat-icon{top:12px;right:12px;width:56px;height:56px}
   .hp-proof .hp-screen{position:relative;inset:auto;opacity:1;clip-path:none!important;padding:56px 18px 64px;--ts:1;--z:1;--c:1}
   .hp-proof .hp-screen-inner,.hp-proof .hp-fly{opacity:1}
   .hp-proof .hp-screen-inner,.hp-proof .hp-fly{transform:none}

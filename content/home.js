@@ -41,7 +41,7 @@ export const proof = {
   stats: [
     ['10k+', 'Files migrated', 'Securely transitioned to the cloud', '/icons3d/secure-upload.webp'],
     ['0', 'Data loss', 'Full historical data integrity maintained', '/icons3d/security-shield.webp'],
-    ['24/7', 'Expert support', 'We are here when you need us most', '/story-icons/recommendation.webp'],
+    ['24/7', 'Expert support', 'We are here when you need us most', '/icons3d/support-headset.svg'],
     ['95%+', 'Accuracy guarantee', 'Converted with 95%+ accuracy or a full refund', '/icons3d/reconciled-status.webp'],
   ],
 };

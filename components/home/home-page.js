@@ -3,7 +3,7 @@ import { organization } from '@/lib/seo';
 import SiteHeader from '@/components/layout/site-header';
 import SmoothScroll from '@/components/layout/smooth-scroll';
 import Footer from '@/components/layout/footer';
-import PhoneStage from '@/components/home/phone-stage';
+import DashStage from '@/components/home/dash-stage';
 import BuiltScreen from '@/components/home/built-screen';
 import ProcessDeck from '@/components/home/process-deck';
 import PlanQuote from '@/components/home/plan-quote';
@@ -74,11 +74,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Proof: the phone rises, side panels slide in, then the camera dives into the screen, where the testimonial waits. */}
+      {/* 2. Proof: the app window rises and runs the migration with the four stats on its corners, then zooms in to the testimonial. */}
       <section className="hp-proof" data-track="pin" data-phone-track="pin" data-once data-autoplay="(min-width: 1001px) and (min-height: 601px)" data-autoplay-timeline={c.proof.timeline} data-phone-skip="(max-width: 1000px), (max-height: 600px)" data-rest="0.45" aria-labelledby="proof-title">
         <div className="hp-sticky">
           <div className="hp-dots" aria-hidden="true" />
-          <PhoneStage variant="dive" />
+          <DashStage />
           <div className="hp-proof-head">
             <span className="hp-eyebrow">{c.proof.eyebrow}</span>
             <Blur id="proof-title" text={c.proof.title} />
@@ -95,11 +95,12 @@ export default function HomePage() {
               the phone zooms, the quote sharpens once the screen fills the view, then two cards fly in. */}
           <div className="hp-screen" data-screen>
             <figure className="hp-screen-inner">
+              {/* Joni's portrait video on the left; the quote and the card with her name and the CTA on the right. */}
+              <video className="hp-quote-video hp-fly" controls playsInline preload="none" poster={c.testimonial.poster} src={c.testimonial.video} aria-label={c.testimonial.videoLabel} />
+              <div className="hp-quote-main">
               <span className="hp-quote-mark" aria-hidden="true">“</span>
               <blockquote>{c.testimonial.quote}</blockquote>
               <div className="hp-screen-cards hp-fly">
-                <video className="hp-quote-video" controls playsInline preload="none" poster={c.testimonial.poster} src={c.testimonial.video} aria-label={c.testimonial.videoLabel} />
-                <div className="hp-quote-body">
                 <figcaption className="hp-quote-card">
                   <span className="hp-avatar" aria-hidden="true"><img src={c.testimonial.photo} alt="" width="160" height="160" loading="lazy" decoding="async" /></span>
                   <span><strong>{c.testimonial.name}</strong><small>{c.testimonial.role}</small></span>
@@ -110,7 +111,7 @@ export default function HomePage() {
                   <p>{c.testimonial.ctaText}</p></div>
                   <a className="hp-btn hp-btn-dark" href={c.testimonial.ctaHref}>{c.testimonial.ctaLabel}<Arrow /></a>
                 </aside>
-                </div>
+              </div>
               </div>
             </figure>
           </div>

@@ -58,10 +58,10 @@ export const testimonial = {
   ctaText: 'Replace migration headaches with sheer relief. You deserve a transition this smooth.',
   ctaLabel: 'Experience it yourself',
   ctaHref: '/get-quote',
-  // Joni's conversation video (the landscape one on the service pages), played in the quote box.
-  video: '/testimonial.mp4',
-  poster: '/testimonial-poster.webp',
-  videoLabel: 'Watch the full conversation with Joni',
+  // Joni's 45-second portrait video (the one on the service pages), beside the quote.
+  video: '/testimonial-short.mp4',
+  poster: '/testimonial-short-poster.webp',
+  videoLabel: 'Watch Joni’s 45-second story',
 };
 
 export const process = {

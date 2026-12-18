@@ -37,7 +37,7 @@ export default function Footer() {
         <ul className="footer-contact">
           <li><Icon d={icons.phone} /><a href="tel:+18662522604">+1 (866) 252-2604</a></li>
           <li><Icon d={icons.mail} /><a href="mailto:support@wowzer.tech">support@wowzer.tech</a></li>
-          <li><Icon d={icons.pin} /><address>45 – 15898 27 Avenue<br />Surrey, British Columbia V3Z 0T2, Canada</address></li>
+          <li><Icon d={icons.pin} /><address>45 – 15898 27 Avenue,<br />Surrey, BC  V3Z 0T2<br />Canada</address></li>
         </ul>
         <div className="footer-social">
           {social.map(([name, href, d]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={'WOW BookSwitch on ' + name} title={name}><Icon d={d} /></a>)}

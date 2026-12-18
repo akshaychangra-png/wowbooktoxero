@@ -32,7 +32,7 @@ export default function ContactSections() {
             <div><dt>Company</dt><dd>Wowzer Technologies</dd></div>
             <div><dt>Email</dt><dd><a href="mailto:support@wowzer.tech">support@wowzer.tech</a></dd></div>
             <div><dt>Phone</dt><dd><a href="tel:+18662522604">+1 (866) 252-2604</a></dd></div>
-            <div><dt>Address</dt><dd>45 – 15898 27 Avenue<br />Surrey, British Columbia<br />V3Z 0T2, Canada</dd></div>
+            <div><dt>Address</dt><dd>45 – 15898 27 Avenue,<br />Surrey, BC  V3Z 0T2<br />Canada</dd></div>
           </dl>
           <ul>{['95% accuracy guarantee', '1-3 day turnaround', 'CPA-reviewed migrations'].map(item => <li key={item}><Check />{item}</li>)}</ul>
         </aside>

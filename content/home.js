@@ -178,7 +178,7 @@ export const footer = {
   blurb: 'The trusted migration partner for conversion between QuickBooks and Xero. AI-validated conversion from QuickBooks Desktop to Xero, QuickBooks Online migration to Xero, QuickBooks Desktop to QuickBooks Online, and Xero to QuickBooks Online. CPA-reviewed, Fully Automated. Delivered in 1-3 business days.',
   phone: ['+1 (866) 252-2604', 'tel:+18662522604'],
   email: 'support@wowzer.tech',
-  address: ['45 – 15898 27 Avenue', 'Surrey, British Columbia', 'V3Z 0T2, Canada'],
+  address: ['45 – 15898 27 Avenue,', 'Surrey, BC  V3Z 0T2', 'Canada'],
   social: [['LinkedIn', 'https://www.linkedin.com/company/wowzer-technologies/'], ['Instagram', 'https://www.instagram.com/wowzertechnologies/'], ['Facebook', 'https://www.facebook.com/BestCloudAccounting/']],
   groups: [
     ['SERVICES', [['QuickBooks Desktop to Xero', '/quickbooks-desktop-to-xero'], ['QuickBooks Desktop to QuickBooks Online', '/quickbooks-desktop-to-quickbooks-online'], ['Xero to QuickBooks Online', '/xero-to-quickbooks-online'], ['QuickBooks Online to Xero', '/quickbooks-online-to-xero']]],

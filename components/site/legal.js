@@ -4,7 +4,7 @@ import SitePage, { Hero } from '@/components/site/shell';
 function Block([kind, value]) {
   if (kind === 'h3') return <h3 key={value}>{value}</h3>;
   if (kind === 'ul') return <ul key={value[0]}>{value.map(item => <li key={item}>{item}</li>)}</ul>;
-  if (kind === 'address') return <address key="address">WOWzer Technologies Inc.<br />45 – 15898 27 Avenue<br />Surrey, BC V3Z 0T2, Canada<br />Email: <a href="mailto:support@wowzer.tech">support@wowzer.tech</a><br />Phone: <a href="tel:+18662522604">1-866-252-2604</a></address>;
+  if (kind === 'address') return <address key="address">WOWzer Technologies Inc.<br />45 – 15898 27 Avenue,<br />Surrey, BC  V3Z 0T2<br />Canada<br />Email: <a href="mailto:support@wowzer.tech">support@wowzer.tech</a><br />Phone: <a href="tel:+18662522604">1-866-252-2604</a></address>;
   if (kind === 'caps') return <p key="caps" className="sp-caps">{value}</p>;
   return <p key={value}>{value}</p>;
 }

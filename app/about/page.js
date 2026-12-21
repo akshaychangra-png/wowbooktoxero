@@ -21,10 +21,10 @@ const why = [
   ['Real Accounting Expertise', 'When you need support, you talk to people who understand accounting, not just tech support. We speak your language and understand the stakes of getting your data right the first time.', 'recommendation'],
 ];
 const slug = name => name.toLowerCase().replace(/ /g, '-');
-const founders = [['Mark Kennedy', 'CEO/CSO'], ['Vincenzo Schembri', 'CFO/CPO'], ['Amit Gupta', 'CTO/CIO'], ['Jeff Felsinger', 'COO/CDO']];
-const developers = [['Deepak Vinayak', 'Engineering Manager'], ['Akshay Srivastava', 'Lead Developer'], ['Akshat Gurani', 'AI Engineer'], ['Prakash Chandra', 'DevOps Engineer']];
-const Team = ({ people }) => <ul className="sp-team sp-fly" role="list" data-reveal>{people.map(([name, role], k) => <li key={name} className="sp-person" style={{ '--k': k }}>
-  <img src={`/team/team-${slug(name)}.webp`} alt={`${name}, ${role} at WOWzer Technologies`} width="280" height="280" loading="lazy" decoding="async" />
+const founders = [['Mark Kennedy', 'CEO/CSO'], ['Vincenzo Schembri', 'CFO/CPO'], ['Amit Gupta', 'CTO/CIO']];
+const developers = [['Akshay Srivastava', 'Lead Developer'], ['Akshat Gurani', 'AI Engineer'], ['Prakash Chandra', 'DevOps Engineer', 'center 32%']];
+const Team = ({ people }) => <ul className="sp-team sp-fly" role="list" data-reveal>{people.map(([name, role, portraitPosition], k) => <li key={name} className="sp-person" style={{ '--k': k }}>
+  <img src={`/team/team-${slug(name)}.webp`} alt={`${name}, ${role} at WOWzer Technologies`} style={portraitPosition ? { objectPosition: portraitPosition } : undefined} width="280" height="280" loading="lazy" decoding="async" />
   <div><h4>{name}</h4><p>{role}</p></div>
 </li>)}</ul>;
 

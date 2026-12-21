@@ -51,7 +51,7 @@ export default function ProcessStory({ steps, route, screens, intro }) {
   useEffect(() => {
     const root = section.current;
     const row = track.current;
-    const wide = matchMedia('(min-width: 851px) and (prefers-reduced-motion: no-preference)');
+    const wide = matchMedia('(min-width: 851px) and (min-height: 800px) and (prefers-reduced-motion: no-preference)');
     let distance = 0;
     let frame = 0;
     function measure() {

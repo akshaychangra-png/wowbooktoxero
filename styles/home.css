@@ -22,8 +22,8 @@
   mask-image:radial-gradient(70% 60% at 100% 100%,#000,transparent 70%),radial-gradient(55% 50% at 0 0,#000,transparent 70%)}
 
 /* Blur-to-sharp headline words */
-.hp-blur{font-weight:800;letter-spacing:-.04em;line-height:1.05;font-size:clamp(32px,4.6vw,64px)}
-.bw{display:inline-block;opacity:0;filter:blur(14px);transform:translate3d(0,.32em,0);
+.hp-blur{font-weight:800;letter-spacing:-.04em;line-height:1.12;font-size:clamp(32px,4.6vw,64px)}
+.bw{display:inline-block;max-width:100%;overflow-wrap:anywhere;opacity:0;filter:blur(14px);transform:translate3d(0,.32em,0);
   transition:opacity .8s ease,filter .9s ease,transform 1s var(--ease);transition-delay:calc(var(--i) * 55ms)}
 .is-in .bw{opacity:1;filter:blur(0);transform:none}
 .hp-line{display:block}
@@ -61,10 +61,11 @@
 .hp-hero-inner{position:relative;z-index:1;flex:1;display:grid;place-items:center;padding:clamp(48px,8vh,96px) 24px clamp(40px,6vh,72px)}
 .hp-hero-copy{text-align:center;max-width:860px;
   transform:translate3d(0,calc(var(--p,0) * -14vh),0) scale(calc(1 - var(--p,0) * .12));filter:blur(calc(var(--p,0) * 10px));opacity:calc(1 - var(--p,0) * 1.3)}
-.hp-hero h1{font-size:clamp(42px,6vw,88px);line-height:.98;letter-spacing:-.05em}
+.hp-hero h1{font-size:clamp(42px,6vw,88px);line-height:1.1;letter-spacing:-.05em}
 /* Brushed-silver headline: each word is clipped to a top-lit white-to-steel gradient (same on every word, so
    the lines read as one surface); the promise word gets a slow cyan-white shimmer, as on the service pages. */
-.hp-hero h1 .bw{padding-bottom:.08em;margin-bottom:-.08em;color:transparent;-webkit-background-clip:text;background-clip:text;
+.hp-hero h1 .bw,.hp-stagger .hp-line-1 .bw,.sp-hero .hp-line-1 .bw{padding-block:.08em .18em;margin-block:-.08em -.18em}
+.hp-hero h1 .bw{color:transparent;-webkit-background-clip:text;background-clip:text;
   background-image:linear-gradient(180deg,#ffffff 0%,#f1f4fa 38%,#c3cbdb 72%,#8e9ab2 100%)}
 .hp-hero h1 .bw.is-accent{background-image:linear-gradient(100deg,#8fd8ff 0%,#ffffff 50%,#8fd8ff 100%);background-size:300% 100%;
   animation:hp-bw-in 1s var(--ease) both,sp-shimmer 5s ease-in-out infinite;animation-delay:calc(var(--i) * 55ms),0s}
@@ -426,7 +427,7 @@
 .hp-built-copy{max-width:min(560px,44%);opacity:0;filter:blur(12px);translate:0 28px;
   transition:opacity .9s ease .35s,filter .9s ease .35s,translate 1s cubic-bezier(.22,1,.36,1) .35s}
 .hp-built[data-lap='settled'] .hp-built-copy{opacity:1;filter:none;translate:0 0}
-.hp-built h2{font-size:clamp(32px,3.8vw,58px);letter-spacing:-.05em;line-height:1.04}
+.hp-built h2{font-size:clamp(32px,3.8vw,58px);letter-spacing:-.05em;line-height:1.12}
 .hp-stagger .hp-line-1{margin-top:.12em;padding-left:clamp(0px,4vw,60px);background:linear-gradient(100deg,#9fd9ff,#fff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hp-stagger .hp-line-1 .bw{color:transparent;background:inherit;-webkit-background-clip:text;background-clip:text}
 .hp-built-copy p{font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:rgba(220,232,255,.82);margin-top:28px;padding-left:clamp(0px,4vw,60px);max-width:480px;box-sizing:content-box}

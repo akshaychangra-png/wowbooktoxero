@@ -24,11 +24,9 @@ export default function NewsPage() {
   return <SitePage crumbs={[['Home', '/'], ['Resources', '/resources'], ['News', '/resources/news']]}>
     <Hero eyebrow="Articles & Guides" lines={['News and updates', 'from WOW BookSwitch.']} lead="Product updates, QuickBooks Desktop discontinuation coverage, and industry news for accounting firms." actions={false} floats={['bank-feeds', 'concern', 'custom-reports', 'verified']} compact />
     <Section title={`All ${news.length} articles`}>
-      <div className="sp-feature sp-fly" data-reveal>
-        <PostCard post={cards[0]} k={0} tag={cards[0].tag} heading="h2" />
-        <div className="sp-stack">{cards.slice(1, 3).map((card, k) => <PostCard key={card.slug} post={card} k={k + 1} tag={card.tag} heading="h2" />)}</div>
+      <div className="sp-tiles sp-fly cols-3 sp-post-grid" data-reveal>
+        {cards.map((card, k) => <PostCard key={card.slug} post={card} k={k} tag={card.tag} heading="h2" />)}
       </div>
-      <div className="sp-tiles sp-fly cols-3" data-reveal>{cards.slice(3).map((card, k) => <PostCard key={card.slug} post={card} k={k} tag={card.tag} heading="h2" />)}</div>
       <p className="sp-note">Want more depth? Browse the full <a href="/resources/blog">migration blog</a> or compare <a href="/services">migration services</a>.</p>
     </Section>
     <Closing title="Ready to migrate?" text="Flawless accounting data migrations between QuickBooks and Xero. AI-validated, CPA-reviewed, and delivered in 3 business days." />

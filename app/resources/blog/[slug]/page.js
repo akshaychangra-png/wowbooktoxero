@@ -79,7 +79,7 @@ export default async function BlogPostPage({ params }) {
       </div>
     </section>
     {related.length > 0 && <Section title="More Articles" intro="Continue reading our latest insights and migration guides.">
-      <div className="sp-tiles sp-fly cols-3" data-reveal>{related.map((other, k) => <PostCard key={other.slug} post={other} k={k} />)}</div>
+      <div className="sp-tiles sp-fly cols-3 sp-post-grid" data-reveal>{related.map((other, k) => <PostCard key={other.slug} post={other} k={k} />)}</div>
     </Section>}
     <Panel title="Send us your most complex file." text="We are so confident in our process that we invite you to send us your messiest, most complex QuickBooks Desktop file. We will convert it to Xero with 95%+ accuracy or give you a full refund." label="Get quote" href={quoteUrl} />
     <Closing title="Secure Your Data with WOW Backup & Restore" text="Automated daily backups and one-click restore to a brand-new Xero or QuickBooks Online organisation — attachments included, encrypted, and validated to the cent. From our sister service, WOW Backup & Restore." primary={['Explore WOW Backup & Restore', 'https://wowbackupandrestore.com/']} />

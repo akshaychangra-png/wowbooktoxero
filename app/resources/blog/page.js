@@ -24,13 +24,13 @@ export default function BlogPage() {
           <a href="#all" aria-current="true">All <b>{posts.length}</b></a>
           {categories.map(([name, id]) => <a key={id} href={'#' + id}>{name} <b>{posts.filter(post => post.category === name).length}</b></a>)}
         </nav>
-        <div className="sp-feature sp-fly" data-reveal>
+        <div className="sp-tiles sp-fly cols-3 sp-post-grid" data-reveal>
           <PostCard post={lead} k={0} tag="Latest" />
-          <div className="sp-stack">{recent.slice(0, 2).map((post, k) => <PostCard key={post.slug} post={post} k={k + 1} />)}</div>
+          {recent.slice(0, 2).map((post, k) => <PostCard key={post.slug} post={post} k={k + 1} />)}
         </div>
         {categories.map(([name, id]) => <section key={id} id={id} className="sp-cat" aria-labelledby={id + '-title'}>
           <div className="sp-cat-head"><h2 id={id + '-title'}>{name}</h2></div>
-          <div className="sp-tiles sp-fly cols-3" data-reveal>{posts.filter(post => post.category === name).map((post, k) => <PostCard key={post.slug} post={post} k={k} heading="h2" />)}</div>
+          <div className="sp-tiles sp-fly cols-3 sp-post-grid" data-reveal>{posts.filter(post => post.category === name).map((post, k) => <PostCard key={post.slug} post={post} k={k} heading="h2" />)}</div>
         </section>)}
       </div>
     </section>

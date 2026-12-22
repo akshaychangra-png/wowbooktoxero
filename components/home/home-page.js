@@ -1,3 +1,4 @@
+import QuickBooksMark from './quickbooks-mark';
 import { Fragment } from 'react';
 import { organization } from '@/lib/seo';
 import SiteHeader from '@/components/layout/site-header';
@@ -19,14 +20,14 @@ import '@/styles/home.css';
 // Splits a headline into words that sharpen from a blur one after another.
 function Blur({ as: Tag = 'h2', text, lines, className = '', id, accent }) {
   let i = 0;
-  const words = s => s.split(' ').map((w, n, all) => <Fragment key={n}><span className={w === accent ? 'bw is-accent' : 'bw'} style={{ '--i': i++ }}>{w}</span>{n < all.length - 1 && ' '}</Fragment>);
+  const words = s => s.split(' ').map((w, n, all) => <Fragment key={n}><span data-brand={Tag === 'h1' && (w === 'QuickBooks' || w === 'Xero') ? w : undefined} className={w === accent ? 'bw is-accent' : 'bw'} style={{ '--i': i++ }}>{w}</span>{n < all.length - 1 && ' '}</Fragment>);
   return <Tag id={id} className={'hp-blur ' + className} data-reveal>
     {lines ? lines.map((line, n) => <span key={n} className={'hp-line hp-line-' + n}>{words(line)}</span>) : words(text)}
   </Tag>;
 }
 
-const Logo = ({ brand }) => brand === 'qb'
-  ? <span className="hp-qb"><img src="/quickbooks-brand.svg" alt="" width="777" height="205" /></span>
+const Logo = ({ brand, product }) => brand === 'qb'
+  ? <QuickBooksMark edition={product.endsWith("Desktop") ? "D" : "O"} />
   : <img className="hp-xero" src="/xero-brand.svg" alt="" width="62" height="62" />;
 
 // Organization (with ContactPoint), WebSite and FAQPage structured data, matching the live homepage (Dec 2026).
@@ -61,9 +62,9 @@ export default function HomePage() {
           <ul className="hp-paths">
             {c.paths.map(([from, to, href, a, b], i) => <li key={href} className={'hp-path hp-path-' + i} style={{ '--i': i }}>
               <a href={href}>
-                <span className="hp-path-logos"><Logo brand={a} /><Arrow /><Logo brand={b} /></span>
-                <span className="hp-path-from">Migrate from {from}</span>
-                <strong>To {to}</strong>
+                <span className="hp-path-logos"><Logo brand={a} product={from} /><Arrow /><Logo brand={b} product={to} /></span>
+                <span className="hp-path-from">Migrate from <span className={'hp-name-' + a}>{from}</span></span>
+                <strong>To <span className={'hp-name-' + b}>{to}</span></strong>
                 <span className="hp-path-go" aria-hidden="true">→</span>
               </a>
             </li>)}
@@ -136,7 +137,7 @@ export default function HomePage() {
           <div className="hp-dots" aria-hidden="true" />
           {/* The kind of files we mean: messy QuickBooks and Xero books, with the parts that usually break. */}
           {c.challenge.files.map(([brand, name, meta], i) => <div key={name} className={'hp-file hp-file-' + i} aria-hidden="true">
-            {brand === 'qb' ? <span className="hp-file-qb"><img src="/quickbooks-brand.svg" alt="" width="777" height="205" loading="lazy" /></span>
+            {brand === 'qb' ? <QuickBooksMark edition="D" file />
               : brand === 'xero' ? <img className="hp-file-mark" src="/xero-brand.svg" alt="" width="62" height="62" loading="lazy" />
               : <img className="hp-file-mark hp-file-3d" src={`/icons3d/${brand}.webp`} alt="" width="120" height="120" loading="lazy" />}
             <b>{name}</b><small>{meta}</small><i /><i /><i />
@@ -191,7 +192,7 @@ export default function HomePage() {
             <p className="hp-rise" data-reveal>{c.pricing.lead}</p>
             <ul className="hp-routes" aria-label="Migration paths">
               {c.pricing.routes.map(([from, to, label, href]) => <li key={href}><a href={href}>
-                <span className="hp-route-marks"><Logo brand={from} /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg><Logo brand={to} /></span>
+                <span className="hp-route-marks"><Logo brand={from} product={label.split(' to ')[0]} /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg><Logo brand={to} product={label.split(' to ')[1]} /></span>
                 <span>{label}</span>
               </a></li>)}
             </ul>
@@ -222,9 +223,9 @@ export default function HomePage() {
           </div>
           <div className="hp-orbit-stage" aria-hidden="true">
             <span className="hp-ring hp-ring-0" /><span className="hp-ring hp-ring-1" />
-            <span className="hp-orbit-core"><Logo brand="qb" /><small>Desktop</small></span>
+            <span className="hp-orbit-core"><QuickBooksMark edition="D" /><small>Desktop</small></span>
             <span className="hp-orbiter hp-orbiter-0"><span><img className="hp-xero" src="/xero-brand.svg" alt="" width="62" height="62" loading="lazy" /></span></span>
-            <span className="hp-orbiter hp-orbiter-1"><span><Logo brand="qb" /><b>Online</b></span></span>
+            <span className="hp-orbiter hp-orbiter-1"><span><QuickBooksMark edition="O" /><b>Online</b></span></span>
           </div>
         </div>
         <ol className="hp-wrap hp-timeline">

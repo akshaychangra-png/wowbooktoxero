@@ -127,7 +127,7 @@ export const pricing = {
   unit: 'per file (USD)',
   features: ['Class tracking & formatting preserved', 'Multi-currency transaction support', 'AI-validated to the penny', 'Reviewed by a certified accountant', '6 months free WOW Backup included'],
   label: 'Get started',
-  href: '/get-quote',
+  href: '/portal',
   // The four paths the flat rate covers, shown as logo chips under the lead: [from, to, label, link].
   routes: [
     ['qb', 'xero', 'QuickBooks Desktop to Xero', '/quickbooks-desktop-to-xero'],

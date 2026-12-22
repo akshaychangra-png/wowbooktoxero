@@ -1,5 +1,6 @@
 'use client';
 
+import QuickBooksMark from './quickbooks-mark';
 import { useEffect, useRef } from 'react';
 
 // The proof section's app window (17 Dec 2026: a dashboard instead of a phone, so it doesn't read as a mobile
@@ -101,7 +102,7 @@ export default function DashStage() {
         <ul className="hp-dash-nav">{nav.map(([label, d], i) => <li key={label} className={i === 0 ? 'is-on' : undefined}><Icon d={d} />{label}</li>)}</ul>
         <div className="hp-dash-main">
           <div className="hp-dash-route">
-            <span className="hp-qb"><img src="/quickbooks-brand.svg" alt="" width="777" height="205" /></span>
+            <QuickBooksMark edition="D" />
             <span>QuickBooks<br />Desktop</span>
             <i className="hp-dash-arrow" />
             <img className="hp-xero" src="/xero-brand.svg" alt="" width="62" height="62" />

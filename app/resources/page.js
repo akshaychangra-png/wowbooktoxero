@@ -26,7 +26,7 @@ export default function ResourcesPage() {
       </a>)}</div>
     </Section>
     <Section eyebrow="Latest from the blog" title="New migration guides" tone="white">
-      <div className="sp-tiles sp-fly cols-3" data-reveal>{posts.slice(0, 3).map((post, k) => <PostCard key={post.slug} post={post} k={k} />)}</div>
+      <div className="sp-tiles sp-fly cols-3 sp-post-grid" data-reveal>{posts.slice(0, 3).map((post, k) => <PostCard key={post.slug} post={post} k={k} />)}</div>
       <div className="sp-actions"><a className="hp-btn hp-btn-dark" href="/resources/blog">See all {posts.length} articles</a></div>
     </Section>
     <Panel title="Speak with a migration expert." text="Our team is standing by to answer your questions and help you map out your conversion." label="Contact us" href="/contact" icons={['recommendation', 'secure-upload', 'verified']} />

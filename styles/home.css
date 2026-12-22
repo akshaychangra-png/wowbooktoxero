@@ -62,11 +62,12 @@
 .hp-hero-copy{text-align:center;max-width:860px;
   transform:translate3d(0,calc(var(--p,0) * -14vh),0) scale(calc(1 - var(--p,0) * .12));filter:blur(calc(var(--p,0) * 10px));opacity:calc(1 - var(--p,0) * 1.3)}
 .hp-hero h1{font-size:clamp(42px,6vw,88px);line-height:1.1;letter-spacing:-.05em}
-/* Brushed-silver headline: each word is clipped to a top-lit white-to-steel gradient (same on every word, so
-   the lines read as one surface); the promise word gets a slow cyan-white shimmer, as on the service pages. */
+/* Leave room for glyphs that extend past the gradient box with tight tracking. */
 .hp-hero h1 .bw,.hp-stagger .hp-line-1 .bw,.sp-hero .hp-line-1 .bw{padding-block:.08em .18em;margin-block:-.08em -.18em}
-.hp-hero h1 .bw{color:transparent;-webkit-background-clip:text;background-clip:text;
+.hp-hero h1 .bw{padding-inline:.1em;margin-inline:-.1em;color:transparent;-webkit-background-clip:text;background-clip:text;
   background-image:linear-gradient(180deg,#ffffff 0%,#f1f4fa 38%,#c3cbdb 72%,#8e9ab2 100%)}
+.hp-hero h1 .bw[data-brand="QuickBooks"]{background-image:linear-gradient(180deg,#baffbf 10%,#57ef85 78%)}
+.hp-hero h1 .bw[data-brand="Xero"]{background-image:linear-gradient(180deg,#a7eeff 10%,#44ceff 78%)}
 .hp-hero h1 .bw.is-accent{background-image:linear-gradient(100deg,#8fd8ff 0%,#ffffff 50%,#8fd8ff 100%);background-size:300% 100%;
   animation:hp-bw-in 1s var(--ease) both,sp-shimmer 5s ease-in-out infinite;animation-delay:calc(var(--i) * 55ms),0s}
 @keyframes sp-shimmer{0%,100%{background-position:100% 0}50%{background-position:0 0}}
@@ -82,6 +83,8 @@
 .hp-path-logos{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .hp-path-logos svg{width:18px;height:18px;fill:none;stroke:#8aa0c8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .hp-path-from{font-size:13px;color:var(--muted);font-weight:600}
+.hp-path .hp-name-qb{color:#176827}
+.hp-path .hp-name-xero{color:#00659a}
 .hp-path strong{font-size:19px;letter-spacing:-.02em}
 .hp-path-go{position:absolute;right:16px;top:18px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;transition:transform .3s var(--ease),background .3s}
 .hp-path a:hover .hp-path-go{transform:rotate(-45deg);background:var(--cobalt)}
@@ -620,7 +623,8 @@
 .hp-orbiter>span{position:absolute;left:50%;top:0;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;
   translate:-50% -50%;animation:hp-upright 22s linear infinite;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
 .hp-orbiter-1>span{animation-delay:-11s}
-.hp-orbiter-0>span{padding:8px}
+.hp-orbiter-0>span{padding:6px}
+.hp-orbiter-0>span .hp-xero{width:clamp(52px,6vw,62px);height:auto;aspect-ratio:1}
 .hp-orbiter .hp-xero,.hp-orbiter .hp-qb{width:40px;height:40px}
 .hp-timeline{position:relative;z-index:1;list-style:none;padding:0;margin-top:clamp(56px,7vw,90px);display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .hp-timeline::before{content:'';position:absolute;left:0;right:0;top:7px;height:2px;background:linear-gradient(90deg,#ffb547,var(--cobalt-2),var(--xero));transform-origin:left;transform:scaleX(clamp(0,(var(--p,.6) - .3) * 2.6,1))}
@@ -750,3 +754,20 @@
   .hp-proof .hp-screen-inner,.hp-proof .hp-fly{opacity:1}
   .hp-proof .hp-screen-inner,.hp-proof .hp-fly{transform:none}
 }
+
+/* Keep the edition outside the circular QuickBooks artwork. */
+.hp-edition{display:inline-flex;align-items:flex-end;flex:none;gap:1px}
+.hp-edition sub{position:static;font-family:inherit;font-size:16px;font-weight:850;line-height:1;color:#176827;letter-spacing:0}
+.hp-dash-route .hp-edition sub{font-size:2.8cqw}
+.hp-orbit-core .hp-edition sub{font-size:28px}
+.hp-orbiter .hp-edition sub{font-size:19px}
+.hp-edition .hp-file-qb{margin-bottom:0}
+.hp-file .hp-edition{margin-bottom:10px}
+.hp-path{container-type:inline-size}
+@container (max-width:190px){
+  .hp-path-logos{gap:4px}
+  .hp-path-logos svg{width:14px}
+  .hp-path-logos .hp-edition sub{font-size:14px}
+}
+@container (max-width:155px){.hp-path-go{display:none}}
+.hp-dash-route .hp-edition sub,.hp-file .hp-edition sub,.hp-orbit-core .hp-edition sub{color:inherit}

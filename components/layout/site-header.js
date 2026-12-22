@@ -86,7 +86,7 @@ export default function SiteHeader() {
           ? <a key={link.label} href={link.href} className={mega === link.label ? 'lh-nav-open' : undefined} aria-expanded={mega === link.label} aria-controls="lh-mega" onMouseEnter={() => showMega(link.label)} onMouseLeave={hideMega} onFocus={() => showMega(link.label)}>{link.label}<Chevron /></a>
           : <a key={link.label} href={link.href} onMouseEnter={() => setMega(false)}>{link.label}{link.more && <Chevron />}</a>)}</nav>
         <div className="lh-cta">
-          <a className="lh-btn lh-btn-secondary lh-desk" href="https://app.wowbookswitch.com/" target="_blank" rel="noopener noreferrer">Get started</a>
+          <a className="lh-btn lh-btn-secondary lh-desk" href="/portal">Get started</a>
           <a className="lh-btn lh-btn-primary" href={quoteUrl}>Get quote</a>
           <a className="lh-call" href={phone.href} aria-label={'Call ' + phone.label}><Phone /></a>
           <button className="lh-menu" type="button" aria-label="Menu" aria-expanded={open} aria-controls="lh-drawer" onClick={() => setOpen(!open)}><span /><span /><span /></button>
@@ -111,7 +111,7 @@ export default function SiteHeader() {
           <a href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
           {menus[link.label] && <div className="lh-drawer-sub" aria-label={menus[link.label].title}>{menus[link.label].items.map(([title, , href, icon]) => <a key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={() => setOpen(false)}>{icon.includes('>') ? <><Route route={icon} /><span className="lh-dr-text"><small>{title.split(' to ')[0]}</small><strong>to {title.split(' to ')[1]}</strong></span></> : title}</a>)}</div>}
         </Fragment>)}
-        <a className="lh-btn lh-btn-secondary" href="https://app.wowbookswitch.com/" target="_blank" rel="noopener noreferrer">Get started</a>
+        <a className="lh-btn lh-btn-secondary" href="/portal">Get started</a>
       </div>
     </header>
   </div>;

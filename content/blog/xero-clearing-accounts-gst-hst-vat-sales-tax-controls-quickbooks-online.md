@@ -1,4 +1,6 @@
 ---
+cover: "xero-clearing-tax-controls"
+coverAlt: "A shield protects tax receipts during a move from Xero to QuickBooks Online."
 title: "Handling Xero Clearing Accounts, GST/HST, VAT & Sales Tax Controls in QuickBooks Online"
 seoTitle: "Xero Clearing and Tax Controls in QuickBooks | WOW BookSwitch"
 description: "Prevent duplicate tax control balances, clearing account drift, and cash-basis tax filing errors when converting Xero books to QuickBooks Online."

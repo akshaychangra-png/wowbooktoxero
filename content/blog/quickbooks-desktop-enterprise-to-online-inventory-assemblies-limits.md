@@ -1,4 +1,6 @@
 ---
+cover: "quickbooks-inventory-assemblies"
+coverAlt: "Gears above a box illustrate inventory assemblies moving from QuickBooks Desktop Enterprise to Online."
 title: "QuickBooks Desktop Enterprise to QuickBooks Online: Handling Inventory Assemblies, Limits & Workarounds"
 seoTitle: "Desktop Enterprise to Online Assemblies Guide | WOW BookSwitch"
 description: "Navigate QuickBooks Desktop Enterprise inventory assemblies, bill of materials, list limits, and cloud workarounds before converting to QuickBooks Online."

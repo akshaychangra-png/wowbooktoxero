@@ -15,7 +15,9 @@ export function RouteLogos({ category }) {
 export function PostCard({ post, heading = 'h3', k = 0, tag }) {
   const Heading = heading;
   return <a className={'sp-tile sp-post ' + toneFor(post.category)} href={'/resources/blog/' + post.slug} style={{ '--k': k % 3 }}>
-    <span className="sp-bar" aria-hidden="true" />
+    {post.cover
+      ? <img className="sp-post-cover" src={`/images/blog/${post.cover}-thumb.webp`} width="640" height="360" alt="" loading="lazy" decoding="async" />
+      : <span className="sp-bar" aria-hidden="true" />}
     <span className="sp-post-in">
       <span style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}><RouteLogos category={post.category} /><span className="sp-pill">{tag ?? post.category}</span></span>
       <Heading>{post.title}</Heading>

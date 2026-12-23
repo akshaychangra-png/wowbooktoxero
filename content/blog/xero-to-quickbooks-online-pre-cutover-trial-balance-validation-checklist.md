@@ -1,4 +1,6 @@
 ---
+cover: "xero-trial-balance-checklist"
+coverAlt: "Balanced ledgers illustrate a trial balance check after moving from Xero to QuickBooks Online."
 title: "Xero to QuickBooks Online Pre-Cutover and Trial Balance Validation Checklist"
 seoTitle: "Xero to QuickBooks Trial Balance Checklist | WOW BookSwitch"
 description: "Step-by-step pre-cutover preparation and post-conversion Trial Balance, Balance Sheet, and Profit and Loss validation checklist for Xero to QuickBooks Online."

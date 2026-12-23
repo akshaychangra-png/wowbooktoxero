@@ -48,6 +48,11 @@ export default async function BlogPostPage({ params }) {
     <section className="sp-section is-white">
       <div className="hp-wrap is-wide sp-article">
         <article className="hp-rise" data-reveal>
+          {post.cover && <img className="sp-article-cover"
+            src={`/images/blog/${post.cover}.webp`}
+            srcSet={`/images/blog/${post.cover}-thumb.webp 640w, /images/blog/${post.cover}.webp 1600w`}
+            sizes="(max-width: 980px) 94vw, (max-width: 1440px) 65vw, 940px"
+            width="1600" height="900" alt={post.coverAlt} />}
           {post.lead && <p className="sp-lead">{post.lead}</p>}
           <div className="sp-rich" dangerouslySetInnerHTML={{ __html: post.body }} />
           {post.faqs.length > 0 && <section aria-labelledby="faq-title" style={{ marginTop: 56 }}>

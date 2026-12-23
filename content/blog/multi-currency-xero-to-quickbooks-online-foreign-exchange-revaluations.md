@@ -1,4 +1,6 @@
 ---
+cover: "xero-multi-currency-invoices"
+coverAlt: "Dollar and euro coins surround an invoice during a multi-currency move from Xero to QuickBooks Online."
 title: "Multi-Currency Xero to QuickBooks Online Conversion: Revaluations, Foreign Exchange Gains, and Open Invoices"
 seoTitle: "Multi-Currency Xero to QuickBooks FX Guide | WOW BookSwitch"
 description: "Manage multi-currency revaluations, realized and unrealized foreign exchange gains, and open foreign invoices when converting Xero to QuickBooks Online."

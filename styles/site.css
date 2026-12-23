@@ -229,6 +229,8 @@ a.sp-tile:hover .sp-go::after{transform:rotate(-45deg);background:var(--cobalt)}
 .sp-logos{display:inline-flex;align-items:center;gap:6px}
 .sp-logos svg{width:16px;height:16px;fill:none;stroke:#8aa0c8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sp-post{--tone:var(--cobalt);padding:0;overflow:hidden;gap:0}
+.sp-post-cover,.sp-article-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;flex:none}
+.sp-article-cover{border-radius:clamp(14px,2vw,24px);margin-bottom:clamp(24px,3vw,40px)}
 .sp-post .sp-bar{height:5px;background:linear-gradient(90deg,var(--tone),var(--xero))}
 .sp-post .sp-post-in{display:flex;flex-direction:column;gap:12px;padding:26px;flex:1}
 .sp-post h2,.sp-post h3{font-size:20px;line-height:1.3}

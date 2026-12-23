@@ -36,9 +36,9 @@ export const faqs = [
   // Questions and answers 1-10 are word for word from the live page (Dec 2026); the rest are additions.
   ['How long does a QuickBooks Desktop to Xero migration take?', 'Most conversions complete in 1 to 3 business days from upload. File size and complexity affect timing. Multiple files run in parallel — there is no queue.'],
   ['Will my historical data transfer to Xero?', 'Yes. When you move from QuickBooks to Xero with WOW BookSwitch, the standard $399 conversion includes the current fiscal year plus three prior years of historical data. Additional years are available at $100 per year, up to 10 years total.'],
-  ['What exactly gets migrated from QuickBooks Desktop?', 'We migrate 22 data types including your Chart of Accounts, Customers, Vendors, Item/Product List, Sales Tax Codes, Invoices, Bills, Bill Payments, Sales Receipts, Credit Memos, Estimates, Purchase Orders, Transfers, Deposits, Journal Entries, Inventory Assemblies, Classes, and more. Items that do not transfer include bank feeds, payroll history, attachments, memorised transactions, reconciled status, and custom reports.'],
+  ['Which records transfer when you convert QuickBooks to Xero?', 'We migrate 22 data types including your Chart of Accounts, Customers, Vendors, Item/Product List, Sales Tax Codes, Invoices, Bills, Bill Payments, Sales Receipts, Credit Memos, Estimates, Purchase Orders, Transfers, Deposits, Journal Entries, Inventory Assemblies, Classes, and more. Items that do not transfer include bank feeds, payroll history, attachments, memorised transactions, reconciled status, and custom reports.'],
   ['Is my data safe during the migration?', 'Data is securely processed in AWS regions. It is encrypted in transit (TLS 1.3) and at rest (AES-256), and heavily protected.'],
-  ['What if the conversion is not accurate?', 'Every conversion is backed by a 95% accuracy guarantee. If we miss the threshold, the conversion is refunded in full. Accuracy is measured against three reports: trial balance, balance sheet, and P&L.'],
+  ['How do you check the accuracy of a QuickBooks to Xero conversion?', 'Every conversion is backed by a 95% accuracy guarantee. If we miss the threshold, the conversion is refunded in full. Accuracy is measured against three reports: trial balance, balance sheet, and P&L.'],
   ['Can I keep working in QuickBooks Desktop during migration?', 'No. Once submitted, new transactions should be recorded in Xero going forward. We recommend batching files for accounting firms with multiple clients to minimise downtime.'],
   ['Do classes and locations transfer to Xero?', 'Yes. Classes and location tracking are fully mapped and preserved during the conversion. Xero supports both features natively.'],
   ['What is the difference between DIY migration tools and WOW BookSwitch?', 'Free DIY tools run automated scripts with no validation. WOW BookSwitch combines AI validation (matching trial balance, balance sheet, and P&L) with a trained accountant who reviews the output and applies correcting entries before delivery.'],
@@ -104,7 +104,7 @@ export const copy = {
     review: 'An accountant reviews discrepancies before your books move to Xero.',
   },
   // Section heading word for word from the live page (Dec 2026).
-  processIntro: 'Four Steps to a Perfect QuickBooks to Xero Migration',
+  processIntro: 'How to Migrate QuickBooks to Xero in Four Steps',
   steps: [
     { title: 'Prepare your file', lead: 'A clean file migrates cleanly.', body: 'Reconcile bank and card accounts, clear duplicates, save your core reports, and lock the period.', ui: 'prepare' },
     { title: 'Upload and map', lead: 'Secure upload, mapped by AI.', body: 'Upload your .QBW backup, or share a cloud link for files over 2 GB. Accounts, classes, and tax codes are mapped to Xero.', ui: 'upload' },

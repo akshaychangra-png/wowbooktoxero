@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { phone, quoteUrl } from '@/lib/site';
+import { phone, portalUrl, quoteUrl } from '@/lib/site';
 
 // The live wowbookswitch.com header: gradient helpline strip, logo, centred site menu,
 // Mobile keeps Get quote in the header and Get started in the drawer.
@@ -89,7 +89,7 @@ export default function SiteHeader() {
           ? <a key={link.label} href={link.href} className={mega === link.label ? 'lh-nav-open' : undefined} aria-expanded={mega === link.label} aria-controls="lh-mega" onMouseEnter={() => showMega(link.label)} onMouseLeave={hideMega} onFocus={() => showMega(link.label)}>{link.label}<Chevron /></a>
           : <a key={link.label} href={link.href} onMouseEnter={() => setMega(false)}>{link.label}{link.more && <Chevron />}</a>)}</nav>
         <div className="lh-cta">
-          <a className="lh-btn lh-btn-secondary lh-start" href="/portal">Get started</a>
+          <a className="lh-btn lh-btn-secondary lh-start" href={portalUrl}>Get started</a>
           <a className="lh-btn lh-btn-primary" href={quoteUrl}>Get quote</a>
           <a className="lh-call" href={phone.href} aria-label={'Call ' + phone.label}><Phone /></a>
           <button ref={menuButton} className="lh-menu" type="button" aria-label="Menu" aria-expanded={open} aria-controls="lh-drawer" onClick={() => setOpen(!open)}><span /><span /><span /></button>
@@ -130,7 +130,7 @@ export default function SiteHeader() {
             </details>;
           })}
         </div>
-        <a className="lh-btn lh-btn-primary lh-mobile-start" href="/portal" onClick={() => setOpen(false)}>Get started</a>
+        <a className="lh-btn lh-btn-primary lh-mobile-start" href={portalUrl} onClick={() => setOpen(false)}>Get started</a>
       </div>
     </header>
   </div>;

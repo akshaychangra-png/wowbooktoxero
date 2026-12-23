@@ -1,3 +1,5 @@
+import { portalUrl } from '@/lib/site';
+
 // Homepage copy. It started word for word from the live wowbookswitch.com homepage (Dec 2026); on 17 Dec 2026
 // the client's meeting notes asked for clearer, direction-specific wording (migrate from QuickBooks to Xero and
 // back, not "QuickBooks conversion"), fixed grammar, no 24/7 or zero-data-loss claims, and a renamed process.
@@ -127,7 +129,7 @@ export const pricing = {
   unit: 'per file (USD)',
   features: ['Class tracking & formatting preserved', 'Multi-currency transaction support', 'AI-validated to the penny', 'Reviewed by a certified accountant', '6 months free WOW Backup included'],
   label: 'Get started',
-  href: '/portal',
+  href: portalUrl,
   // The four paths the flat rate covers, shown as logo chips under the lead: [from, to, label, link].
   routes: [
     ['qb', 'xero', 'QuickBooks Desktop to Xero', '/quickbooks-desktop-to-xero'],

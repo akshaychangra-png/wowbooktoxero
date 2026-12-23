@@ -1,3 +1,5 @@
+import { portalUrl } from './lib/site.js';
+
 // The dev "issues" badge is hidden because the only issue in review was a hydration
 // warning caused by a browser extension, not by this code. Remove to see dev indicators again.
 export default {
@@ -7,6 +9,7 @@ export default {
     // Live wowbookswitch.com redirects, kept so old links and rankings carry over (checked Dec 2026).
     const team = { mark: 'mark-kennedy', vincenzo: 'vincenzo-schembri', amit: 'amit-gupta', jeff: 'jeff-felsinger', deepak: 'deepak-vinayak', akshay: 'akshay-srivastava', akshat: 'akshat-gurani', prakash: 'prakash-chandra' };
     return [
+      { source: '/portal/:path*', destination: portalUrl, permanent: true },
       { source: '/quickbooks-desktop-to-xero/plan', destination: '/get-quote', permanent: true },
       { source: '/blog', destination: '/resources/blog', permanent: true },
       { source: '/blog/:slug', destination: '/resources/blog/:slug', permanent: true },

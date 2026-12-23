@@ -210,8 +210,19 @@ html{scroll-padding-top:125px}
 .lh-drawer a:not(.lh-btn){padding:12px 8px;color:#1B223C;font-weight:600;text-decoration:none;border-bottom:1px solid #f1f3fb}
 .lh-drawer .lh-btn{margin-top:10px}
 @media(min-width:1200px){.lh-drawer{display:none!important}}
-@media(max-width:1199px){.lh-nav,.lh-desk{display:none}.lh-menu{display:inline-flex}.lh-cta{gap:8px}.lh-cta .lh-call{order:-1}}
-@media(max-width:768px){.lh-inner{height:60px;padding:0 16px}.lh-logo img{height:32px}.lh-cta .lh-btn{padding:6px 12px;font-size:13px}}
+@media(max-width:1199px){
+  .lh-cta .lh-start{display:none}
+  .lh-cta .lh-btn-primary,.lh-drawer .lh-mobile-start{min-height:48px;margin-top:0;box-sizing:border-box}
+  .lh-cta .lh-menu,.lh-cta .lh-call{width:48px;height:48px}
+  .lh-nav{display:none}.lh-menu{display:inline-flex}.lh-cta{gap:8px}.lh-cta .lh-call{order:-1}}
+@media(max-width:768px){.lh-inner{height:60px;padding:0 16px}.lh-logo img{height:32px}.lh-cta .lh-btn{padding:8px 14px;font-size:14px}}
+@media(max-width:520px){
+  .lh-inner{gap:8px;padding-inline:12px}
+}
+@media(max-width:369px){
+  .lh-cta .lh-call{display:none}
+  .lh-logo img{height:28px}
+}
 @media(max-width:480px){.lh-help{font-size:13px;gap:8px}.lh-tag{display:none}}
 @keyframes hx-up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 @keyframes hx-underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -314,3 +325,15 @@ video:is(:fullscreen, :-webkit-full-screen) {
 .eyebrow,.guide-heading .eyebrow,.story-head .eyebrow,.sec-head .eyebrow{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:8px 16px 8px 12px;border-radius:999px;font-size:clamp(14px,calc(12px + .3vw),16px);font-weight:800;line-height:1.25;letter-spacing:.12em;text-transform:uppercase;background:color-mix(in srgb,currentColor 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 22%,transparent)}
 .eyebrow::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
 @media (max-width:480px){.eyebrow,.guide-heading .eyebrow,.story-head .eyebrow,.sec-head .eyebrow{letter-spacing:.06em;padding:7px 13px 7px 10px;gap:8px}}
+
+/* Keep the mobile navigation inside the available space below the header. */
+.lh-drawer{max-height:calc(100dvh - 110px);grid-template-rows:minmax(0,1fr) auto;gap:12px;box-sizing:border-box;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.lh-drawer-links{display:grid;gap:4px;overflow-y:auto;overscroll-behavior:contain}
+.lh-drawer .lh-group{margin:0;padding:0;border-bottom:1px solid #f1f3fb}
+.lh-group summary,.lh-drawer-links>a:not(.lh-btn){display:flex;align-items:center;justify-content:space-between;padding:12px 8px;min-height:48px;box-sizing:border-box;color:#1b223c;font:600 16px/1.4 Inter,system-ui,sans-serif;list-style:none}
+.lh-group summary::-webkit-details-marker{display:none}
+.lh-group summary .lh-chev{width:16px;height:16px;color:#1a3297}
+.lh-group[open] summary{color:#1a3297}
+.lh-group[open] summary .lh-chev{transform:rotate(180deg)}
+.lh-group .lh-drawer-sub a{display:flex;align-items:center;min-height:48px;box-sizing:border-box}
+@media(prefers-reduced-motion:no-preference){.lh-group .lh-chev{transition:transform .2s ease}}

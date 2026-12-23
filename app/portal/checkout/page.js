@@ -1,2 +1,5 @@
-import Portal from '@/components/portal/portal';
-export default function Page(){return <Portal view="checkout"/>;}
+import { redirect } from 'next/navigation';
+
+export default function Page() {
+  redirect('/portal');
+}

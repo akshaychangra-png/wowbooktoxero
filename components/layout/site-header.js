@@ -1,11 +1,11 @@
 'use client';
 
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { phone, quoteUrl } from '@/lib/site';
 
 // The live wowbookswitch.com header: gradient helpline strip, logo, centred site menu,
-// "Get started" + "Get quote" + call button on desktop, and call + quote + menu on mobile.
+// Mobile keeps Get quote in the header and Get started in the drawer.
 const links = [
   { label: 'Services', href: '/services', more: true },
   { label: 'Solutions', href: '/solutions' },
@@ -49,6 +49,7 @@ const Phone = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10
 const Chevron = () => <svg className="lh-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>;
 
 export default function SiteHeader() {
+  const menuButton = useRef(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState(false);
@@ -71,7 +72,9 @@ export default function SiteHeader() {
   }, []);
   useEffect(() => {
     if (!open) return;
-    const onKey = event => event.key === 'Escape' && setOpen(false);
+    const onKey = event => {
+      if (event.key === 'Escape') { setOpen(false); menuButton.current?.focus(); }
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
@@ -86,10 +89,10 @@ export default function SiteHeader() {
           ? <a key={link.label} href={link.href} className={mega === link.label ? 'lh-nav-open' : undefined} aria-expanded={mega === link.label} aria-controls="lh-mega" onMouseEnter={() => showMega(link.label)} onMouseLeave={hideMega} onFocus={() => showMega(link.label)}>{link.label}<Chevron /></a>
           : <a key={link.label} href={link.href} onMouseEnter={() => setMega(false)}>{link.label}{link.more && <Chevron />}</a>)}</nav>
         <div className="lh-cta">
-          <a className="lh-btn lh-btn-secondary lh-desk" href="/portal">Get started</a>
+          <a className="lh-btn lh-btn-secondary lh-start" href="/portal">Get started</a>
           <a className="lh-btn lh-btn-primary" href={quoteUrl}>Get quote</a>
           <a className="lh-call" href={phone.href} aria-label={'Call ' + phone.label}><Phone /></a>
-          <button className="lh-menu" type="button" aria-label="Menu" aria-expanded={open} aria-controls="lh-drawer" onClick={() => setOpen(!open)}><span /><span /><span /></button>
+          <button ref={menuButton} className="lh-menu" type="button" aria-label="Menu" aria-expanded={open} aria-controls="lh-drawer" onClick={() => setOpen(!open)}><span /><span /><span /></button>
         </div>
       </div>
       <div id="lh-mega" className="lh-mega" data-open={mega ? '1' : undefined} data-menu={mega || undefined} onMouseEnter={() => showMega(mega)} onMouseLeave={hideMega} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) hideMega(); }}>
@@ -107,11 +110,27 @@ export default function SiteHeader() {
         </div>)}
       </div>
       <div id="lh-drawer" className="lh-drawer" hidden={!open}>
-        {links.map(link => <Fragment key={link.label}>
-          <a href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
-          {menus[link.label] && <div className="lh-drawer-sub" aria-label={menus[link.label].title}>{menus[link.label].items.map(([title, , href, icon]) => <a key={href} href={href} aria-current={path === href ? 'page' : undefined} onClick={() => setOpen(false)}>{icon.includes('>') ? <><Route route={icon} /><span className="lh-dr-text"><small>{title.split(' to ')[0]}</small><strong>to {title.split(' to ')[1]}</strong></span></> : title}</a>)}</div>}
-        </Fragment>)}
-        <a className="lh-btn lh-btn-secondary" href="/portal">Get started</a>
+        <div className="lh-drawer-links">
+          {open && links.map(({label, href}) => {
+            const menu = menus[label];
+            if (!menu) return <a key={label} href={href}>{label}</a>;
+            return <details key={label} name="mobile-navigation" className="lh-group">
+              <summary>{label}<Chevron /></summary>
+              <div className="lh-drawer-sub">
+                <a href={href} aria-current={path === href ? 'page' : undefined}>All {label.toLowerCase()}</a>
+                {menu.items.map(([title, , url, icon]) => (
+                  <a key={url} href={url} aria-current={path === url ? 'page' : undefined}>
+                    {icon.includes('>') ? <>
+                      <Route route={icon} />
+                      <span className="lh-dr-text"><small>{title.split(' to ')[0]}</small><strong>to {title.split(' to ')[1]}</strong></span>
+                    </> : title}
+                  </a>
+                ))}
+              </div>
+            </details>;
+          })}
+        </div>
+        <a className="lh-btn lh-btn-primary lh-mobile-start" href="/portal" onClick={() => setOpen(false)}>Get started</a>
       </div>
     </header>
   </div>;

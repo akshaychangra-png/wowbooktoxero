@@ -7,7 +7,6 @@ import { phone, callUrl } from '@/lib/site';
 const prompts = {
   '/portal': 'Questions before you switch?',
   '/portal/dashboard': 'Ready to move your books?',
-  '/portal/checkout': 'Unsure how many files to order?',
 };
 
 export default function Assistant() {

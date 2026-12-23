@@ -1,2 +1,2 @@
 import Portal from '@/components/portal/portal';
-export default function Page(){return <Portal view="welcome"/>;}
+export default function Page(){return <Portal/>;}

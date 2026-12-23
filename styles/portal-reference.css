@@ -1,10 +1,8 @@
 .hp.portal{background:radial-gradient(ellipse at 48% 35%,white,transparent 65%),#edf4ff;min-height:100svh;display:flex;flex-direction:column}
-.portal .p-header,.portal .p-footer{background:#fffe;padding:10px 7%;min-height:72px}
-.portal .p-footer{margin-top:auto}
+.portal .p-header{background:#fffe;padding:10px 7%;min-height:72px}
 .portal .p-header nav>a:first-of-type{border:1px solid #cfddfc;border-radius:16px;padding:8px 20px}
 .portal main:is(.p-dashboard,.p-onboard){width:min(1180px,90%);padding:36px 0;position:relative}
 .portal:has(.p-dashboard,.p-onboard){overflow:clip;isolation:isolate;position:relative}
-.portal:has(.p-dashboard,.p-onboard):before{content:"";position:absolute;z-index:-1;inset:72px 0 auto;height:clamp(380px,38vw,650px);background:radial-gradient(ellipse 28% 42% at 0 52%,#a1eddf88,transparent),radial-gradient(ellipse 38% 70% at 100% 30%,#a7d6ffad,transparent)}
 .portal main.p-onboard{margin:auto;grid-template-columns:1.08fr 1fr;gap:5%;min-height:0;align-items:center}
 .portal .p-onboard-main{grid-column:2;grid-row:1}
 .portal .p-help{grid-area:1/1;padding:7%;background:radial-gradient(ellipse at 90% 95%,#108cc6,transparent 35%),radial-gradient(ellipse at 85% 5%,#225abe,transparent 65%),#102959;border:0}
@@ -218,12 +216,11 @@
   --portal-edge:max(24px,calc((100% - 1180px)/2));
   --assistant-bottom:calc(20px + env(safe-area-inset-bottom));
 }
-.hp.portal :is(.p-header,.p-footer){padding-inline:var(--portal-edge)}
+.hp.portal .p-header{padding-inline:var(--portal-edge)}
 .hp.portal main:is(.p-dashboard,.p-onboard,.p-checkout){
   width:calc(100% - 2 * var(--portal-edge));max-width:none;margin-inline:auto;padding-inline:0;
 }
 .hp.portal .p-dashboard-title{padding-inline:0}
-.hp.portal .p-footer{padding-bottom:96px}
 @media(max-width:768px){
   .hp.portal{--portal-edge:16px}
 }
@@ -278,3 +275,18 @@
 .bs-assistant .bs-chat-launcher{touch-action:none;user-select:none;cursor:grab}
 .bs-assistant .bs-chat-launcher:active{cursor:grabbing}
 .bs-assistant #bs-contact{position:fixed;width:min(300px,calc(100vw - 32px))}
+.p-inbox .p-icon{margin-bottom:16px}
+.p-inbox strong{display:block;font-size:clamp(18px,2vw,24px);color:#1049bf;overflow-wrap:anywhere}
+.portal .p-change-email{min-height:48px;border:0;background:none;padding:0;color:#124bc2;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.p-inbox + .p-change-email + .p-choices{margin-top:16px}
+
+.hp.portal:has(.p-onboard){
+  min-height:100dvh;
+  background:
+    radial-gradient(ellipse 52% 55% at 0 58%,#dcf7f3,transparent),
+    radial-gradient(ellipse 56% 65% at 100% 32%,#dfedff,transparent),
+    linear-gradient(155deg,#f2f7ff,#fcfdff 54%,#eef5ff);
+}
+@media(max-width:760px){
+  .hp.portal main.p-onboard{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+}

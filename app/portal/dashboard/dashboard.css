@@ -7,7 +7,9 @@
 .org-balance{margin-left:auto;background:#f1f6ff;border-radius:10px;padding:6px 12px;font-size:14px;font-weight:600}
 .org-balance b,.org-page summary b,.org-add b,.org-toggle button[aria-pressed=true]{color:var(--blue);background:#e9f1ff;border-radius:16px;padding:2px 8px}
 .org-balance b{background:none;padding:0}
-.org-page .org-balance a,.org-page form button:last-child{background:var(--blue);color:white;border-radius:6px;padding:5px 12px;font-weight:650}
+.org-page .org-balance button:disabled{cursor:not-allowed;opacity:1;color:#405781;background:#dce6f8;border-radius:8px;padding:7px 12px;font-size:14px;white-space:nowrap}
+.org-page .org-balance{flex-wrap:wrap;gap:8px}
+.org-page form button:last-child{background:var(--blue);color:white;border-radius:6px;padding:5px 12px;font-weight:650}
 .org-page details{position:relative;border:0;padding:0;margin:0}
 .org-page summary{cursor:pointer;font-weight:600;min-height:48px}
 .org-page summary::-webkit-details-marker{display:none}
@@ -88,25 +90,25 @@
 .org-support span{white-space:nowrap}
 .org-guide{margin-top:24px;padding:clamp(16px,2.2vw,32px);border:1px solid #d6e5fa;border-radius:20px;background:linear-gradient(115deg,#e9f1ff,#f2f7ff 55%,#e2f8f6)}
 .org-guide h2{font-size:clamp(21px,2vw,26px);letter-spacing:-.6px;line-height:1.25}
-.org-guide p{margin-top:6px;font-size:15px;color:#435776}
-.org-guide ul{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.org-guide li{padding:20px;border:1px solid #dce6f7;border-radius:16px;background:white;color:#44597b;box-shadow:0 4px 12px #16387906}
-.org-guide strong{display:block;font-size:17px;letter-spacing:-.25px;color:#10234d;margin:12px 0 4px}
-.org-guide .org-symbol{display:flex;align-items:center;gap:6px;height:40px;color:#0848dc}
-.org-symbol .hp-qb{width:32px;height:32px}
-.org-symbol svg:only-child{width:40px;height:40px;padding:8px;background:#edf4ff;border-radius:12px;stroke-linejoin:round}
-.org-guide li:last-child svg{color:#087764;background:#e3f8f1}
-@media(max-width:800px){
-  .org-guide ul{grid-template-columns:1fr;gap:12px;margin-top:16px}
-  .org-guide li{padding:16px}
+.org-planning{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;margin-top:24px}
+.org-planning ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.org-planning strong{display:block;font-size:16px;line-height:1.35;color:#10234d}
+.org-facts li{padding:8px 12px 8px 0}
+.org-facts b{display:flex;align-items:center;gap:10px;font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;color:#0848dc;line-height:1.15;margin-bottom:6px}
+.org-facts span{display:block;color:#44597b;margin-top:4px;font-size:14px}
+.org-facts img{object-fit:contain;width:clamp(32px,4vw,44px);height:auto}
+.org-planning .org-routes{grid-template-columns:1fr;gap:8px}
+.org-routes li{display:flex;align-items:center;gap:16px;background:white;border:1px solid #cadbfa;border-radius:12px;padding:10px 16px;color:#334f7a;font-weight:500}
+.org-routes .hp-qb,.org-routes li>img{width:32px;height:32px;flex:none}
+@media(max-width:1000px){.org-planning{grid-template-columns:1fr;gap:20px}}
+@media(max-width:540px){
+  .org-planning ul{gap:10px}
+  .org-planning strong{font-size:15px}
+  .org-facts li{padding:4px 0}
+  .org-routes li{gap:12px;padding:10px 12px;font-size:14px}
+  .org-facts b{gap:6px;font-size:clamp(22px,6.5vw,28px)}
 }
-
-@media (hover:hover) and (pointer:fine){
-  .org-guide li:hover{border-color:#aec9fa;box-shadow:0 10px 24px -10px #14499733}
-}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .org-guide li,.org-guide .org-symbol{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
-  .org-guide li:hover{transform:translateY(-4px)}
-  .org-guide .org-symbol{width:fit-content;transform-origin:left center}
-  .org-guide li:hover .org-symbol{transform:scale(1.06)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .org-routes li{transition:transform .24s ease,box-shadow .24s ease}
+  .org-routes li:hover{transform:translateY(-4px);box-shadow:0 10px 24px -10px #14499733}
 }

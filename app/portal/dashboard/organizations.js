@@ -8,6 +8,32 @@ const columns = ['Organization', 'Region', 'Year-end', 'Add-on selected', 'Conve
 // Sample account for the local UI. Drafts never consume paid credits.
 const available = 7;
 
+const migrationTopics = [
+  {
+    title: "Accounting software",
+    detail: "Which version of QuickBooks or Xero do you use, and which platform are you moving to?",
+    icon: <span className="org-symbol" aria-hidden="true">
+      <span className="hp-qb"><img src="/quickbooks-brand.svg" alt="" width="777" height="205"/></span>
+      <svg viewBox="0 0 24 24"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg>
+      <img src="/xero-brand.svg" alt="" width="32" height="32"/>
+    </span>,
+  },
+  {
+    title: "Files and history",
+    detail: "How many organizations are you moving, and how many years of records do you need for each?",
+    icon: <span className="org-symbol" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M10 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v2"/><circle cx="17" cy="17" r="5"/><path d="M17 14.5V17l1.6 1"/></svg>
+    </span>,
+  },
+  {
+    title: "Switch date",
+    detail: "When would you like to switch? Are there any reporting deadlines to plan around?",
+    icon: <span className="org-symbol" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>
+    </span>,
+  },
+];
+
 export default function Organizations() {
   const dialog = useRef(null);
   const [grid, setGrid] = useState(false);
@@ -66,25 +92,15 @@ export default function Organizations() {
       <div className="org-support"><a href={callUrl}>Set up a meeting</a><a href={phone.href}>Conversion Helpline · <span>{phone.label}</span></a></div>
       <section className="org-guide" aria-labelledby="guide-title">
         <h2 id="guide-title">Planning your migration?</h2>
-        <p>Bring these details to your meeting so we can help you plan the move.</p>
+        <p>These details help us plan your move during the meeting.</p>
         <ul>
-          <li>
-            <span className="org-symbol" aria-hidden="true">
-              <span className="hp-qb"><img src="/quickbooks-brand.svg" alt="" width="777" height="205"/></span>
-              <svg viewBox="0 0 24 24"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg>
-              <img src="/xero-brand.svg" alt="" width="32" height="32"/>
-            </span>
-            <strong>Accounting software</strong>Which version of QuickBooks or Xero do you use, and where are you moving?</li>
-          <li>
-            <span className="org-symbol" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M10 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v2"/><circle cx="17" cy="17" r="5"/><path d="M17 14.5V17l1.6 1"/></svg>
-            </span>
-            <strong>Files and history</strong>How many organizations are you moving, and how many years of records do you need?</li>
-          <li>
-            <span className="org-symbol" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>
-            </span>
-            <strong>Timing</strong>When do you want to switch? Let us know about any upcoming reporting deadlines.</li>
+          {migrationTopics.map(({title, detail, icon}) => (
+            <li key={title}>
+              {icon}
+              <strong>{title}</strong>
+              <span>{detail}</span>
+            </li>
+          ))}
         </ul>
       </section>
     </main>

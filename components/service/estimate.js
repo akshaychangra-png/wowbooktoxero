@@ -3,6 +3,7 @@
 import { RevealText } from '@/components/motion/reveal';
 
 import { useState } from 'react';
+import { sendQuoteRequest } from '@/lib/form-email';
 import { callUrl, email as supportEmail } from '@/lib/site';
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -14,39 +15,15 @@ function estimateTotal(pricing, files, priorYears) {
   return { perFile, subtotal, discount, total: subtotal - discount };
 }
 
-// Quote requests go to a HubSpot form when these are set (Vercel env vars), otherwise to a prepared email.
-const hubspotPortal = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID;
-const hubspotForm = process.env.NEXT_PUBLIC_HUBSPOT_QUOTE_FORM_ID;
-
-// Sends a quote request the same way everywhere on the site: to the HubSpot form when it is configured, otherwise
-// it prepares an email to support. Returns { state: 'sent' | 'error' | 'draft', draft? }.
-export async function sendQuoteRequest({ name, email, phone, summary, subject }) {
-  if (hubspotPortal && hubspotForm) {
-    const fields = [['firstname', name], ['email', email], ['phone', phone], ['message', summary]]
-      .filter(([, value]) => value).map(([field, value]) => ({ name: field, value: String(value) }));
-    try {
-      const response = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${hubspotPortal}/${hubspotForm}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fields, context: { pageUri: location.href, pageName: document.title } }),
-      });
-      return { state: response.ok ? 'sent' : 'error' };
-    } catch { return { state: 'error' }; }
-  }
-  const body = ['Name: ' + name, 'Email: ' + email, 'Phone: ' + (phone || '—'), '', summary].join('\n');
-  return { state: 'draft', draft: 'mailto:' + supportEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) };
-}
-
-function QuoteForm({ route, files, years, total }) {
+function QuoteForm({ route, files, years, discount, total }) {
   const [state, setState] = useState('idle');
-  const [draft, setDraft] = useState('');
   async function submit(event) {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
-    const summary = `${route.source} → ${route.target}, ${files} file${files === 1 ? '' : 's'}, ${years} year${years === 1 ? '' : 's'} of history, estimate ${total}`;
-    if (hubspotPortal && hubspotForm) setState('sending');
-    const result = await sendQuoteRequest({ name: values.get('name'), email: values.get('email'), phone: values.get('phone'), summary, subject: `${route.source} to ${route.target} quote request` });
-    if (result.draft) setDraft(result.draft);
-    setState(result.state);
+    setState('sending');
+    setState(await sendQuoteRequest(values, {
+      path: `${route.source} → ${route.target}`, files, years, discount, total,
+    }));
   }
   if (state === 'sent') return <div className="quote-form quote-done" role="status"><strong>Thanks, your request is in.</strong><p>We’ll email a formal quote within 2 business hours.</p></div>;
   return <form className="quote-form" onSubmit={submit}>
@@ -56,12 +33,10 @@ function QuoteForm({ route, files, years, total }) {
       <label><span className="quote-label">Phone <small>(optional)</small></span><input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="+1 555 000 0000" /></label>
     </div>
     <div className="estimate-actions">
-      {state === 'draft' ? <a className="btn primary" href={draft}>Open email to send <span aria-hidden="true">↗</span></a>
-        : <button className="btn primary" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Get my quote'}</button>}
+      <button className="btn primary" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Get my quote'}</button>
       <a className="btn outline" href={callUrl}>Talk it through first</a>
     </div>
     <p className="estimate-note" aria-live="polite">{state === 'error' ? 'That didn’t go through. Please try again, or email ' + supportEmail + '.'
-      : state === 'draft' ? 'Your request is ready in your email app. Review it there and send.'
       : 'We’ll email a formal quote within 2 business hours. No spam, ever. No upload needed.'}</p>
   </form>;
 }
@@ -109,7 +84,7 @@ export default function Estimate({ route, pricing, title = ['Know your cost', 'b
         <strong>{!valid ? '—' : agreement ? 'Custom pricing' : usd.format(total)}</strong>
       </div>
       <p>{agreement ? `For ${pricing.volumeAgreementFrom} or more files, the team confirms pricing within two business hours.` : valid ? `${usd.format(perFile)} per file before any volume discount. Your formal quote confirms the final scope.` : 'Estimates cover the migration fee only.'}</p>
-      <QuoteForm route={route} files={valid ? count : 1} years={prior + 1} total={!valid ? '—' : agreement ? 'custom pricing (volume agreement)' : usd.format(total)} />
+      <QuoteForm route={route} files={valid ? count : 1} years={prior} discount={discount ? pricing.volumeDiscount : 0} total={!valid ? '—' : agreement ? 'custom pricing (volume agreement)' : usd.format(total)} />
     </div>
   </section>;
 }

@@ -39,11 +39,14 @@ export default function Footer() {
           <li><Icon d={icons.mail} /><a href="mailto:support@wowzer.tech">support@wowzer.tech</a></li>
           <li><Icon d={icons.pin} /><address>45 – 15898 27 Avenue,<br />Surrey, BC  V3Z 0T2<br />Canada</address></li>
         </ul>
-        <div className="footer-social">
-          {social.map(([name, href, d]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={'WOW BookSwitch on ' + name} title={name}><Icon d={d} /></a>)}
-        </div>
       </div>
       {Object.entries(groups).map(([title, links]) => <nav key={title} aria-label={'Footer ' + title}><h3>{title}</h3>{links.map(([label, path]) => <a key={label} href={path}>{label}</a>)}</nav>)}
+    </div>
+    <div className="wrap footer-social-row">
+      <div className="footer-social">
+        {social.map(([name, href, d]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={'WOW BookSwitch on ' + name} title={name}><Icon d={d} /></a>)}
+      </div>
+      <span className="footer-credit">Crafted by <a href="https://metadesignsolutions.com/">MetaDesign Solutions</a></span>
     </div>
     <div className="wrap footer-legal"><p>© 2026 WOWzer Technologies Inc. All rights reserved. WOW BookSwitch is operated by WOWzer Technologies Inc. WOW BookSwitch is not affiliated with Intuit Inc. Intuit and QuickBooks are registered trademarks of Intuit Inc., used with permission. Xero is a trademark of Xero Limited.</p><a href="/sitemap">Sitemap</a></div>
   </footer>;

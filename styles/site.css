@@ -90,10 +90,6 @@ a.sp-tile:hover .sp-go::after{transform:rotate(-45deg);background:var(--cobalt)}
 
 /* Team: photo cards that fly in */
 .sp-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;perspective:1400px;max-width:960px;margin-inline:auto}
-@media (max-width:640px){
-  .sp-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .sp-team>.sp-person:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc((100% - 14px)/2)}
-}
 .sp-person{position:relative;overflow:hidden;border-radius:28px;background:#fff;border:1px solid #dfe8f7;box-shadow:0 40px 80px -50px rgba(11,26,68,.5)}
 .sp-person img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:top;background:var(--ice-2);transition:transform .8s var(--ease)}
 .sp-person:hover img{transform:scale(1.05)}
@@ -104,6 +100,15 @@ a.sp-tile:hover .sp-go::after{transform:rotate(-45deg);background:var(--cobalt)}
 .sp-team-title:first-of-type{margin-top:0}
 .sp-team-title::after{content:'';flex:1;height:1px;background:#d5e1f5}
 .sp-section.is-dark .sp-team-title{color:#fff}.sp-section.is-dark .sp-team-title::after{background:rgba(150,190,255,.22)}
+@media (max-width:640px){
+  .sp-team{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:12px;padding:0}
+  .sp-person{display:grid;grid-template-columns:clamp(80px,24vw,112px) minmax(0,1fr);align-items:center;gap:16px;padding:12px;border-radius:22px}
+  .sp-person img{height:auto;aspect-ratio:1;border-radius:14px}
+  .sp-person div{padding:0;text-align:left;overflow-wrap:anywhere}
+  .sp-person h4{font-size:17px;line-height:1.3}
+  .sp-person p{line-height:1.4}
+  .sp-team-title{margin:36px 0 16px}
+}
 
 /* Product pair: two big cards, one navy */
 .sp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;perspective:1400px}
